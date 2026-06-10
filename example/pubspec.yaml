@@ -1,0 +1,17 @@
+name: ice_example
+description: ICE connectivity demo with WebSocket signaling.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  ice:
+    path: ../
+
+dev_dependencies:
+  lints: ^6.0.0
+
+executables:
+  ice_demo:
