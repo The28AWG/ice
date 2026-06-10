@@ -19,9 +19,8 @@ final class SignalingClient {
   final String url;
 
   WebSocket? _socket;
-  final _messages = StreamController<Map<String, Object?>>.broadcast();
-
-  Stream<Map<String, Object?>> get messages => _messages.stream;
+  final _inbox = <Map<String, Object?>>[];
+  var _inboxNotify = Completer<void>();
 
   Future<void> connect() async {
     _socket = await WebSocket.connect(url);
@@ -32,13 +31,26 @@ final class SignalingClient {
         }
         final decoded = jsonDecode(message);
         if (decoded is Map<String, Object?>) {
-          _messages.add(decoded);
+          _enqueue(decoded);
         }
       },
       onError: (Object error) => logger.error('WebSocket error: $error'),
+      onDone: () {
+        if (!_inboxNotify.isCompleted) {
+          _inboxNotify.complete();
+        }
+      },
     );
     await send({'type': 'register', 'role': role});
     logger.info('Connected to $url as $role');
+  }
+
+  void _enqueue(Map<String, Object?> message) {
+    _inbox.add(message);
+    if (!_inboxNotify.isCompleted) {
+      _inboxNotify.complete();
+    }
+    _inboxNotify = Completer<void>();
   }
 
   Future<void> send(Map<String, Object?> message) {
@@ -46,27 +58,29 @@ final class SignalingClient {
     return Future<void>.value();
   }
 
-  Future<void> sendOffer(IceParameters params) => send({
-        'type': 'offer',
-        'parameters': encodeIceParameters(params),
-      });
+  Future<void> sendOffer(IceParameters params) =>
+      send({'type': 'offer', 'parameters': encodeIceParameters(params)});
 
-  Future<void> sendAnswer(IceParameters params) => send({
-        'type': 'answer',
-        'parameters': encodeIceParameters(params),
-      });
+  Future<void> sendAnswer(IceParameters params) =>
+      send({'type': 'answer', 'parameters': encodeIceParameters(params)});
 
   Future<Map<String, Object?>> waitFor(String type) async {
-    await for (final message in messages) {
-      if (message['type'] == type) {
-        return message;
+    while (true) {
+      for (var i = 0; i < _inbox.length; i++) {
+        final message = _inbox[i];
+        if (message['type'] == type) {
+          _inbox.removeAt(i);
+          return message;
+        }
       }
+      await _inboxNotify.future;
     }
-    throw StateError('Signaling stream closed before $type');
   }
 
   Future<void> close() async {
     await _socket?.close();
-    await _messages.close();
+    if (!_inboxNotify.isCompleted) {
+      _inboxNotify.complete();
+    }
   }
 }

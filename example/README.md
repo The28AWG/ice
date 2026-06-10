@@ -49,6 +49,9 @@ dart run :ice_demo answerer --signal ws://192.168.1.10:8765
 dart run :ice_demo caller --signal ws://192.168.1.10:8765
 ```
 
+Порядок запуска `caller` и `answerer` не важен — обмен начнётся, когда оба
+подключатся к signaling. Signaling-сервер (`signal`) должен быть запущен первым.
+
 По умолчанию `--bind auto` собирает host-кандидаты на всех gatherable IPv4
 интерфейсах (без loopback), через `gatherHostCandidates` из библиотеки `ice`.
 
