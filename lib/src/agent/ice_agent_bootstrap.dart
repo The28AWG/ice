@@ -1,0 +1,111 @@
+import 'package:ice/src/agent/agent_state_copy.dart';
+import 'package:ice/src/agent/ice_agent_lists_state.dart';
+import 'package:ice/src/agent/ice_agent_state.dart';
+import 'package:ice/src/agent/ice_agent_state_access.dart';
+import 'package:ice/src/agent/ice_session_state_machine.dart';
+import 'package:ice/src/agent/role_determination.dart';
+import 'package:ice/src/agent/tiebreaker.dart';
+import 'package:ice/src/checklist/checklist.dart';
+import 'package:ice/src/checklist/checklist_builder.dart';
+import 'package:ice/src/checklist/checklist_set.dart';
+import 'package:ice/src/connectivity/check_scheduler.dart';
+import 'package:ice/src/connectivity/triggered_check_queue.dart';
+import 'package:ice/src/connectivity/valid_list.dart';
+import 'package:ice/src/types/candidate.dart';
+import 'package:ice/src/types/checklist_state.dart';
+import 'package:ice/src/types/ice_credentials.dart';
+import 'package:ice/src/types/ice_implementation.dart';
+import 'package:ice/src/types/ice_session_state.dart';
+
+/// Конфигурация full ICE agent (§6).
+final class IceAgentConfig {
+  const IceAgentConfig({
+    required this.streamIds,
+    required this.localImplementation,
+    required this.peerImplementation,
+    required this.isInitiator,
+    this.localCandidates = const [],
+    this.credentials,
+  });
+
+  final List<String> streamIds;
+  final IceImplementation localImplementation;
+  final IceImplementation peerImplementation;
+  final bool isInitiator;
+  final List<Candidate> localCandidates;
+  final IceCredentials? credentials;
+}
+
+/// Создаёт начальное состояние до обмена remote candidates (§6).
+IceAgentState createAgentInitialState(IceAgentConfig config) {
+  final role = determineInitialRole(
+    localImplementation: config.localImplementation,
+    peerImplementation: config.peerImplementation,
+    isInitiator: config.isInitiator,
+  );
+  final credentials = config.credentials ?? IceCredentials.generate();
+  final checklists = <Checklist>[];
+  for (final streamId in config.streamIds) {
+    checklists.add(
+      Checklist(streamId: streamId, pairs: const [], state: ChecklistState.running),
+    );
+  }
+  final checklistSet = ChecklistSet(checklists: checklists);
+  final triggeredQueues = createTriggeredQueues(config.streamIds);
+  final schedulerState = CheckSchedulerState(
+    set: checklistSet,
+    triggeredQueues: triggeredQueues,
+  );
+
+  return IceAgentState(
+    lists: IceAgentListsState(
+      checklistSet: checklistSet,
+      validListSet: const ValidListSet(),
+      schedulerState: schedulerState,
+    ),
+    localCredentials: credentials,
+    localRole: role,
+    tiebreaker: generateTiebreaker(),
+    localImplementation: config.localImplementation,
+    peerImplementation: config.peerImplementation,
+    isInitiator: config.isInitiator,
+    sessionState: IceSessionState.running,
+    localCandidates: List<Candidate>.of(config.localCandidates),
+  );
+}
+
+/// Строит checklists после получения remote candidates (§6.1.2).
+IceAgentState beginAgentConnectivityChecks({
+  required IceAgentState state,
+  required Map<String, List<Candidate>> remoteByStream,
+}) {
+  final streams = <ChecklistStreamInput>[];
+  for (final checklist in state.checklistSet.checklists) {
+    final remote = remoteByStream[checklist.streamId] ?? const [];
+    streams.add(
+      ChecklistStreamInput(
+        streamId: checklist.streamId,
+        local: state.localCandidates,
+        remote: remote,
+      ),
+    );
+  }
+
+  final set = buildChecklistSet(
+    streams: streams,
+    localRole: state.localRole,
+  );
+  final schedulerState = createCheckSchedulerState(set);
+  return copyAgentState(
+    state,
+    AgentStateCopy(
+      lists: AgentListsCopy(
+        checklistSet: set,
+        schedulerState: schedulerState,
+        triggeredQueues: schedulerState.triggeredQueues,
+      ),
+      session: AgentSessionCopy(sessionState: computeIceSessionState(set)),
+      remoteCandidatesByStream: remoteByStream,
+    ),
+  );
+}

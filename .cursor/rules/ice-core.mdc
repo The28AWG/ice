@@ -1,0 +1,30 @@
+---
+description: ICE RFC 8445 — общие правила проекта
+alwaysApply: true
+---
+
+# ICE Core
+
+Нормативный источник: `docs/rfc8445.txt`. Перед кодом — `docs/spec/sections/<section>.md`.
+
+## Спецификация
+
+- Термины RFC (agent, checklist, pair, foundation, Ta, RTO) — имена типов/полей в коде.
+- Каждый публичный API: dartdoc с `/// RFC 8445 §X.Y.Z`.
+- Процедуры RFC — отдельные методы с именами из спецификации (`formChecklist`, `scheduleCheck`, …).
+- MUST/SHALL — обязательны; SHOULD — документировать отклонение; MAY — по умолчанию не реализовывать.
+
+## Стиль Dart
+
+- `for` вместо `.map`/`.where` для побочных эффектов.
+- `prefer_shorthands`, trailing commas, package imports.
+- Без `print`; логирование через инжектируемый `IceLogger` (абстракция).
+
+## Зависимости
+
+- STUN/TURN — через интерфейсы в `lib/src/transport/`; не вшивать сетевой код в state machine.
+- Новые пакеты — только после проверки Sonatype MCP.
+
+## Workflow
+
+1. Spec-контекст → 2. Типы → 3. Логика → 4. Тесты → 5. Чеклист в spec-файле.

@@ -1,0 +1,84 @@
+---
+description: Архитектура и декомпозиция ICE-кода
+globs: lib/**/*.dart
+alwaysApply: false
+---
+
+# Архитектура
+
+## Файлы и классы
+
+- **Один публичный класс/enum/sealed на файл** (`prefer-match-file-name`).
+- `part`/`part of` — запрещены.
+- Файл > 200 LOC — сигнал к разбиению.
+- `IceAgent` — фасад; тяжёлая логика в `gathering/`, `checklist/`, `connectivity/`.
+
+## Композиция vs наследование
+
+```dart
+// ✅ Делегат транспорта
+class ConnectivityChecker {
+  ConnectivityChecker(this._stun, this._clock);
+  final StunClient _stun;
+  final Clock _clock;
+}
+
+// ❌ Глубокая иерархия
+class FullIceAgent extends BaseIceAgent extends IceMixin { }
+```
+
+- `sealed` — для состояний (`PairState`, `ChecklistState`, `IceException`).
+- `mixin` — только для тестовых фейков (`@visibleForTesting`).
+- Глубина наследования ≤ 1.
+
+## Методы
+
+- ≤ 4 параметра; больше — record/class (`CheckParams`, `PairId`).
+- ≤ 40 строк; RFC-процедура из нескольких шагов — приватные `_stepN()` с комментарием шага RFC.
+- Один метод — одна процедура RFC или один переход состояния.
+- ≤ 12 cyclomatic complexity.
+
+## Input/context-классы и метрики
+
+Input-класс (`*Input`, `*Context`, `*Query`) — не способ «обмануть» DCM, а способ
+сгруппировать устойчивую операцию. Вводить только если выполняется хотя бы одно:
+
+1. Один и тот же набор параметров передаётся в **≥ 2** функции или call site.
+2. Класс описывает **доменную операцию** (connectivity check, correlate binding,
+   resolve role on restart), а не случайный список полей одной функции.
+
+Если ни одно не выполняется — рефакторить саму функцию: приватные `_stepN()`,
+выделение подмодуля, уменьшение ответственности. Не создавать `*Input` ради
+`number-of-parameters` alone.
+
+**Input-класс не заменяет** рефакторинг при `lines-of-code`, `cyclomatic-complexity`,
+`coupling-between-object-classes`, `number-of-methods`.
+
+### Проверка после рефакторинга
+
+Рефакторинг считается завершённым только если метрики **не ухудшились** в другом
+месте. После каждого прохода:
+
+```bash
+dart test
+dcm analyze lib test
+dcm calculate-metrics --reporter=console lib
+```
+
+- Сравнить HIGH/VERY HIGH до и после; новые нарушения в соседних файлах — откатить
+  подход и искать другое решение.
+- Рост coupling или LOC в фасаде/соседнем модуле — признак «перекладывания», а не
+  исправления.
+- Цель — уменьшить нарушения по **сути** (меньше сложности), а не перенести их
+  в новый `*_input.dart`.
+
+## State machines
+
+- Состояния — `enum` или `sealed class`, не `String`/`int`.
+- Переходы — явные методы (`void _onResponseSuccess(...)`), не switch на 200 строк.
+- Таблицы переходов RFC — комментарий или ссылка на spec-файл.
+
+## Публичный API
+
+- Экспорт только из `lib/ice.dart`.
+- `src/` — `implementation` import запрещён для потребителей.

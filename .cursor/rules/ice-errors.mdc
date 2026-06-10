@@ -1,0 +1,46 @@
+---
+description: Обработка ошибок ICE
+globs: lib/**/*.dart
+alwaysApply: false
+---
+
+# Ошибки
+
+## Иерархия
+
+```dart
+sealed class IceException implements Exception {
+  const IceException(this.message, {this.rfcSection});
+  final String message;
+  final String? rfcSection;
+}
+
+final class RoleConflictException extends IceException { ... }  // §7.2.5.1
+final class CheckTimeoutException extends IceException { ... }  // §7.2.5.2.3
+```
+
+- Подтипы по **категориям RFC**, не по call site.
+- `rfcSection` обязателен для протокольных ошибок.
+
+## Паттерны
+
+```dart
+// ✅ Явный результат
+Result<PairState, IceException> updatePairState(...);
+
+// ❌ null как ошибка
+PairState? updatePairState(...);
+
+// ❌ Голый catch
+} catch (e) { return; }
+```
+
+- Восстановимые сбои (timeout, retry) — `Result` + состояние пары.
+- Фатальные (ICE failed) — `IceException` + callback `onIceFailed`.
+- `SocketException` — оборачивать в `TransportException`, не глотать.
+
+## Запрещено
+
+- `throw Exception('...')` без типа.
+- `assert` для протокольной логики (только инварианты разработки).
+- Логировать и продолжать при нарушении MUST из RFC.

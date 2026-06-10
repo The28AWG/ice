@@ -1,0 +1,41 @@
+---
+description: Тестирование ICE по RFC 8445
+globs: test/**/*.dart
+alwaysApply: false
+---
+
+# Тесты
+
+## Структура
+
+- `test/unit/` — чистые функции (приоритеты, сортировка, парсинг).
+- `test/spec/` — зеркало `docs/spec/sections/`; имя: `rfc_<section>_<topic>_test.dart`.
+- `test/fixtures/` — данные из RFC §15, STUN-пакеты.
+
+## Обязательное в каждом spec-тесте
+
+```dart
+// RFC 8445 §6.1.2.3 — Computing Pair Priority
+test('pair priority orders local preference correctly', () {
+  // Given: candidates from §15.1
+  // When: computePairPriority(local, remote)
+  // Then: expected value per formula in §6.1.2.3
+});
+```
+
+## Покрытие
+
+- Каждый MUST в spec-файле → ≥ 1 тест.
+- Граничные случаи: frozen/waiting/in-progress, role conflict, prflx, lite agent.
+- Fake clock для Ta/RTO (§14); не `sleep` в unit-тестах.
+
+## Ассерции
+
+- Точные значения приоритетов, не «больше/меньше», если RFC даёт формулу.
+- Порядок пар — полный список, не только первый элемент.
+
+## Запрещено
+
+- Тесты без ссылки на раздел RFC.
+- Один mega-test на весь агент; разбивать по процедурам.
+- Зависимость spec-тестов от реальной сети.
