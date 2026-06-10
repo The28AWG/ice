@@ -8,10 +8,12 @@ import 'package:ice_example/udp_peer_transport.dart';
 Future<PeerTransport> createPeerTransport({
   required PeerTransportMode mode,
   required PeerBindConfig bind,
+  int? icePort,
 }) async {
   final hosts = await resolveBindHosts(bind);
+  final port = icePort ?? 0;
   return switch (mode) {
-    PeerTransportMode.udp => UdpPeerTransport.bind(hosts: hosts),
-    PeerTransportMode.tcp => TcpPeerTransport.bind(hosts: hosts),
+    PeerTransportMode.udp => UdpPeerTransport.bind(hosts: hosts, port: port),
+    PeerTransportMode.tcp => TcpPeerTransport.bind(hosts: hosts, port: port),
   };
 }

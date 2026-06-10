@@ -40,18 +40,19 @@ final class TcpPeerTransport implements PeerTransport {
 
   static Future<TcpPeerTransport> bind({
     required List<String> hosts,
+    int port = 0,
     int componentId = 1,
   }) async {
     if (hosts.isEmpty) {
       throw ArgumentError.value(hosts, 'hosts', 'must not be empty');
     }
-    final bindings = await _bindAllHosts(hosts);
-    final port = bindings.first.server.port;
+    final bindings = await _bindAllHosts(hosts, port: port);
+    final listenPort = bindings.first.server.port;
     return TcpPeerTransport._(
       bindings: bindings,
       candidates: buildHostCandidates(
         hosts: hosts,
-        port: port,
+        port: listenPort,
         protocol: TransportProtocol.tcp,
         componentId: componentId,
       ),
@@ -59,23 +60,24 @@ final class TcpPeerTransport implements PeerTransport {
   }
 
   static Future<List<_TcpListenBinding>> _bindAllHosts(
-    List<String> hosts,
-  ) async {
+    List<String> hosts, {
+    required int port,
+  }) async {
     final bindings = <_TcpListenBinding>[];
-    var port = 0;
+    var listenPort = port;
     for (var i = 0; i < hosts.length; i++) {
       final server = await ServerSocket.bind(
         InternetAddress(hosts[i]),
-        i == 0 ? 0 : port,
+        i == 0 ? port : listenPort,
         shared: i > 0,
       );
-      port = server.port;
+      listenPort = server.port;
       bindings.add(
         _TcpListenBinding(
           server: server,
           address: TransportAddress(
             host: hosts[i],
-            port: port,
+            port: listenPort,
             protocol: TransportProtocol.tcp,
           ),
         ),

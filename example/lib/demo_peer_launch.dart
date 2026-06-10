@@ -9,6 +9,7 @@ final class DemoPeerLaunch {
     required this.signalUrl,
     required this.transportMode,
     required this.bind,
+    this.icePort,
   });
 
   final String role;
@@ -16,4 +17,7 @@ final class DemoPeerLaunch {
   final String signalUrl;
   final PeerTransportMode transportMode;
   final PeerBindConfig bind;
+
+  /// Фиксированный ICE listen-порт; `null` — ephemeral (ОС).
+  final int? icePort;
 }

@@ -34,18 +34,19 @@ final class UdpPeerTransport implements PeerTransport {
 
   static Future<UdpPeerTransport> bind({
     required List<String> hosts,
+    int port = 0,
     int componentId = 1,
   }) async {
     if (hosts.isEmpty) {
       throw ArgumentError.value(hosts, 'hosts', 'must not be empty');
     }
-    final bindings = await _bindAllHosts(hosts);
-    final port = bindings.first.socket.port;
+    final bindings = await _bindAllHosts(hosts, port: port);
+    final listenPort = bindings.first.socket.port;
     return UdpPeerTransport._(
       bindings: bindings,
       candidates: buildHostCandidates(
         hosts: hosts,
-        port: port,
+        port: listenPort,
         protocol: TransportProtocol.udp,
         componentId: componentId,
       ),
@@ -53,24 +54,25 @@ final class UdpPeerTransport implements PeerTransport {
   }
 
   static Future<List<_UdpSocketBinding>> _bindAllHosts(
-    List<String> hosts,
-  ) async {
+    List<String> hosts, {
+    required int port,
+  }) async {
     final bindings = <_UdpSocketBinding>[];
-    var port = 0;
+    var listenPort = port;
     for (var i = 0; i < hosts.length; i++) {
       final socket = await RawDatagramSocket.bind(
         InternetAddress(hosts[i]),
-        i == 0 ? 0 : port,
+        i == 0 ? port : listenPort,
         reuseAddress: i > 0,
       );
       socket.readEventsEnabled = true;
-      port = socket.port;
+      listenPort = socket.port;
       bindings.add(
         _UdpSocketBinding(
           socket: socket,
           address: TransportAddress(
             host: hosts[i],
-            port: port,
+            port: listenPort,
             protocol: TransportProtocol.udp,
           ),
         ),

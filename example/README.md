@@ -57,11 +57,14 @@ dart run :ice_demo caller --signal ws://192.168.1.10:8765
 ```bash
 # Машина A
 dart run :ice_demo signal --host 0.0.0.0 --port 8766
-dart run :ice_demo answerer --transport tcp --signal ws://192.168.1.10:8766
+dart run :ice_demo answerer --transport tcp --ice-port 9000 --signal ws://192.168.1.10:8766
 
 # Машина B
 dart run :ice_demo caller --transport tcp --signal ws://192.168.1.10:8766
 ```
+
+`--ice-port` фиксирует listen-порт ICE (удобно для фаервола и `nc -vz`). Без него ОС
+назначает ephemeral-порт при каждом запуске.
 
 ---
 
@@ -113,6 +116,7 @@ dart run :ice_demo <роль> [опции]
 | `--transport` | `udp` | `udp` или `tcp` |
 | `--host` | `0.0.0.0` | Адрес bind signaling-сервера |
 | `--port` | `8765` | Порт signaling |
+| `--ice-port` | ephemeral | Фиксированный UDP/TCP listen-порт peer'а (caller/answerer) |
 | `--signal` | `ws://<host>:<port>` | URL WebSocket для peer'ов. **Обязателен** с reachable IP, если `--host 0.0.0.0` |
 
 При успехе в логах: `Sent direct udp/tcp: "Hello from …"` и `Received direct …`.
@@ -133,4 +137,4 @@ dart run :ice_demo <роль> [опции]
 
 - **Нет STUN/TURN** — только host-кандидаты; за NAT/интернетом без srflx/relay связь может не установиться.
 - Оба peer'а должны использовать один `--transport`.
-- Фаервол должен пропускать ephemeral UDP/TCP порты ICE.
+- Фаервол должен пропускать UDP/TCP порты ICE (ephemeral или `--ice-port`).
