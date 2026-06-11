@@ -101,11 +101,7 @@ DemoRole parseDemoRole(String raw) => switch (raw) {
 Future<void> runDemoCli(DemoCliConfig config) async {
   switch (config.role) {
     case DemoRole.signal:
-      await runSignalingServer(
-        logger: const ConsoleDemoLogger('signal'),
-        host: config.host,
-        port: config.port,
-      );
+      await runSignalingServer(host: config.host, port: config.port);
     case DemoRole.caller:
       await runDemoPeer(
         DemoPeerLaunch(

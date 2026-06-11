@@ -5,9 +5,9 @@ import 'package:ice_example/demo_logger.dart';
 
 /// Состояние signaling hub: caller + answerer.
 final class SignalingRoom {
-  SignalingRoom(this.logger);
+  SignalingRoom();
 
-  final DemoLogger logger;
+  static const DemoLogger logger = ConsoleDemoLogger('signal');
   WebSocket? caller;
   WebSocket? answerer;
 
