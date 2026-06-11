@@ -36,16 +36,9 @@ final class IceAgentConfig {
   final IceCredentials? credentials;
 }
 
-/// Создаёт начальное состояние до обмена remote candidates (§6).
-IceAgentState createAgentInitialState(IceAgentConfig config) {
-  final role = determineInitialRole(
-    localImplementation: config.localImplementation,
-    peerImplementation: config.peerImplementation,
-    isInitiator: config.isInitiator,
-  );
-  final credentials = config.credentials ?? IceCredentials.generate();
+CheckSchedulerState _initialSchedulerState(List<String> streamIds) {
   final checklists = <Checklist>[];
-  for (final streamId in config.streamIds) {
+  for (final streamId in streamIds) {
     checklists.add(
       Checklist(
         streamId: streamId,
@@ -55,15 +48,25 @@ IceAgentState createAgentInitialState(IceAgentConfig config) {
     );
   }
   final checklistSet = ChecklistSet(checklists: checklists);
-  final triggeredQueues = createTriggeredQueues(config.streamIds);
-  final schedulerState = CheckSchedulerState(
+  return CheckSchedulerState(
     set: checklistSet,
-    triggeredQueues: triggeredQueues,
+    triggeredQueues: createTriggeredQueues(streamIds),
   );
+}
+
+/// Создаёт начальное состояние до обмена remote candidates (§6).
+IceAgentState createAgentInitialState(IceAgentConfig config) {
+  final role = determineInitialRole(
+    localImplementation: config.localImplementation,
+    peerImplementation: config.peerImplementation,
+    isInitiator: config.isInitiator,
+  );
+  final credentials = config.credentials ?? IceCredentials.generate();
+  final schedulerState = _initialSchedulerState(config.streamIds);
 
   return IceAgentState(
     lists: IceAgentListsState(
-      checklistSet: checklistSet,
+      checklistSet: schedulerState.set,
       validListSet: const ValidListSet(),
       schedulerState: schedulerState,
     ),

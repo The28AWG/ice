@@ -1,7 +1,12 @@
 name: ice
-description: A starting point for Dart libraries or applications.
+description: >-
+  RFC 8445 Interactive Connectivity Establishment (ICE) for Dart — gathering,
+  connectivity checks, nomination, restart, and keepalives with transport abstractions.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/The28AWG/ice
+homepage: https://github.com/The28AWG/ice
+issue_tracker: https://github.com/The28AWG/ice/issues
+license: BSD-3-Clause
 
 environment:
   sdk: ^3.12.0

@@ -6,6 +6,30 @@ import 'package:ice/src/nomination/controlled_nomination_scope.dart';
 import 'package:ice/src/nomination/server_nomination_handler.dart';
 import 'package:ice/src/types/candidate_pair.dart';
 
+PostAnswerTriggeredResult _deferControlledNomination(
+  PostAnswerTriggeredResult triggered, {
+  required bool useCandidateNomination,
+  required TriggeredCheckOutcome scheduleOutcome,
+}) => PostAnswerTriggeredResult(
+  checklistSet: triggered.checklistSet,
+  validListSet: triggered.validListSet,
+  cancelledPairs: triggered.cancelledPairs,
+  pendingNomination:
+      useCandidateNomination && !scheduleOutcome.nothingToDo,
+);
+
+PostAnswerTriggeredResult _mergeNominationOutcome(
+  PostAnswerTriggeredResult triggered,
+  ControlledNominationOutcome nominated,
+) => PostAnswerTriggeredResult(
+  checklistSet: nominated.checklistSet,
+  validListSet: nominated.validListSet,
+  cancelledPairs: [
+    ...triggered.cancelledPairs,
+    ...nominated.cancelledInProgress,
+  ],
+);
+
 /// Controlled nomination после triggered check (§7.3.1.5).
 PostAnswerTriggeredResult applyPostAnswerControlledNomination(
   ({
@@ -20,12 +44,10 @@ PostAnswerTriggeredResult applyPostAnswerControlledNomination(
 ) {
   final triggered = args.triggered;
   if (!args.useCandidateNomination || !args.scheduleOutcome.nothingToDo) {
-    return PostAnswerTriggeredResult(
-      checklistSet: triggered.checklistSet,
-      validListSet: triggered.validListSet,
-      cancelledPairs: triggered.cancelledPairs,
-      pendingNomination:
-          args.useCandidateNomination && !args.scheduleOutcome.nothingToDo,
+    return _deferControlledNomination(
+      triggered,
+      useCandidateNomination: args.useCandidateNomination,
+      scheduleOutcome: args.scheduleOutcome,
     );
   }
 
@@ -40,12 +62,5 @@ PostAnswerTriggeredResult applyPostAnswerControlledNomination(
   );
   if (nominated == null) return triggered;
 
-  return PostAnswerTriggeredResult(
-    checklistSet: nominated.checklistSet,
-    validListSet: nominated.validListSet,
-    cancelledPairs: [
-      ...triggered.cancelledPairs,
-      ...nominated.cancelledInProgress,
-    ],
-  );
+  return _mergeNominationOutcome(triggered, nominated);
 }

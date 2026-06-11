@@ -13,9 +13,6 @@
 
 include: package:lints/recommended.yaml
 
-plugins:
-  prefer_shorthands: ^0.4.7
-
 linter:
   rules:
     avoid_types_on_closure_parameters: true

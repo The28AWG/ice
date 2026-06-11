@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+command -v dart >/dev/null || {
+  echo "pre-commit: dart not found in PATH" >&2
+  exit 1
+}
+command -v dcm >/dev/null || {
+  echo "pre-commit: dcm not found in PATH" >&2
+  exit 1
+}
+
+echo "pre-commit: dart pub get"
+dart pub get
+
+echo "pre-commit: dart analyze"
+dart analyze --fatal-infos --fatal-warnings
+
+echo "pre-commit: dcm analyze (lib, test)"
+dcm analyze lib test --fatal-warnings
+
+echo "pre-commit: dcm calculate-metrics (lib)"
+dcm calculate-metrics --fatal-level=high --reporter=console lib
+
+echo "pre-commit: example dart pub get"
+(cd example && dart pub get)
+
+echo "pre-commit: example dart analyze"
+(cd example && dart analyze --fatal-infos --fatal-warnings)
+
+echo "pre-commit: dcm analyze (example/lib)"
+dcm analyze example/lib --fatal-warnings
+
+echo "pre-commit: dcm calculate-metrics (example/lib)"
+dcm calculate-metrics --fatal-level=high --reporter=console example/lib

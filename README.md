@@ -1,39 +1,89 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# ice
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+Dart library implementing [RFC 8445](https://datatracker.ietf.org/doc/html/rfc8445)
+Interactive Connectivity Establishment (ICE): candidate gathering, checklist
+formation, connectivity checks, nomination, ICE restart, and keepalives.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+Normative behavior is traced to spec notes in [`docs/spec/`](docs/spec/index.md);
+the full RFC text is included as [`docs/rfc8445.txt`](docs/rfc8445.txt).
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+- Full and lite ICE agents (`IceAgent`, `LiteIceAgent`)
+- Gathering (host, server-reflexive, relay), pair prioritization, checklist state machine
+- STUN connectivity checks, triggered checks, role conflict handling
+- Nomination (controlling/controlled), ICE conclusion, candidate release
+- ICE restart, Ta/RTO pacing, keepalives
+- Transport abstractions (UDP/STUN/TURN) — no hard-coded sockets in the state machine
+- 330+ spec-oriented tests under `test/spec/`
 
 ## Getting started
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add to `pubspec.yaml`:
+
+```yaml
+dependencies:
+  ice: ^1.0.0
+```
+
+Requires Dart SDK `^3.12.0`.
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+The public API is exported from `package:ice/ice.dart`. Full ICE is a namespace
+of static facades; you hold mutable `IceAgentState` and call procedures on it:
 
 ```dart
-const like = 'sample';
+import 'package:ice/ice.dart';
+
+var state = IceAgent.bootstrap.createInitialState(
+  const IceAgentConfig(
+    streamIds: ['media'],
+    localImplementation: IceImplementation.full,
+    peerImplementation: IceImplementation.full,
+    isInitiator: true,
+    localCandidates: gatheredLocals,
+  ),
+);
+
+state = IceAgent.bootstrap.beginConnectivityChecks(
+  state: state,
+  remoteByStream: {'media': remoteCandidates},
+);
+
+// Scheduling, binding responses, nomination, restart — IceAgent.scheduling, …
 ```
 
-## Additional information
+Lite ICE uses `LiteIceAgent` instance methods
+(`createState`, `concludeLiteToLiteIfReady`, …).
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+Wire your own `GatherTransport`, STUN/TURN clients, and signaling; the library
+implements protocol logic, not a full WebRTC stack. See [`example/`](example/) for
+a full peer loop.
+
+## Example
+
+The [`example/`](example/) package runs a two-peer connectivity demo with
+WebSocket signaling (coordination only). Data flows peer-to-peer over UDP or TCP.
+See [example/README.md](example/README.md) for LAN and loopback instructions.
+
+```bash
+cd example && dart pub get
+dart run :ice_demo signal --host 127.0.0.1
+dart run :ice_demo answerer --bind loopback --signal ws://127.0.0.1:8765
+dart run :ice_demo caller --bind loopback --signal ws://127.0.0.1:8765
+```
+
+## Development
+
+```bash
+dart pub get
+dart test
+dcm analyze lib test
+```
+
+See [AGENTS.md](AGENTS.md) for contributor conventions and RFC workflow.
+
+## License
+
+BSD 3-Clause License — see [LICENSE](LICENSE).
