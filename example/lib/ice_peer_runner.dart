@@ -48,7 +48,7 @@ Future<void> runIcePeer(IcePeer peer) async {
 }
 
 ({IceAgentState state, IcePeerTimers timers, ConnectivityChecker checker})
-    _createPeerRuntime(IcePeer peer) {
+_createPeerRuntime(IcePeer peer) {
   final credentials = IceCredentials.generate();
   final localParams = prepareLocalIceParametersForExchange(
     IceExchangePrepareOptions(
@@ -67,10 +67,10 @@ Future<void> runIcePeer(IcePeer peer) async {
     timers: createPeerTimers(local: localParams),
     checker: ConnectivityChecker(
       send: (request) => peer.transport.sendBytes(
-            request.packet,
-            request.to,
-            from: request.from,
-          ),
+        request.packet,
+        request.to,
+        from: request.from,
+      ),
     ),
   );
 }

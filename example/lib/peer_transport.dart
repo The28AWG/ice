@@ -38,12 +38,12 @@ enum PeerTransportMode {
   tcp;
 
   TransportProtocol get protocol => switch (this) {
-        PeerTransportMode.udp => TransportProtocol.udp,
-        PeerTransportMode.tcp => TransportProtocol.tcp,
-      };
+    PeerTransportMode.udp => TransportProtocol.udp,
+    PeerTransportMode.tcp => TransportProtocol.tcp,
+  };
 
   static PeerTransportMode parse(String? raw) => switch (raw?.toLowerCase()) {
-        'tcp' => PeerTransportMode.tcp,
-        _ => PeerTransportMode.udp,
-      };
+    'tcp' => PeerTransportMode.tcp,
+    _ => PeerTransportMode.udp,
+  };
 }

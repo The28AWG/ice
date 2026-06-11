@@ -5,10 +5,7 @@ import 'package:ice/src/connectivity/ta_rto.dart';
 /// Первый check после init — отдельно через [runAgentInitialConnectivityCheck];
 /// последующие — по истечении Ta после [recordTick].
 final class TaTimer {
-  TaTimer({
-    Duration? ta,
-    this._lastTickAt,
-  })  : _ta = ta ?? defaultTa;
+  TaTimer({Duration? ta, this._lastTickAt}) : _ta = ta ?? defaultTa;
 
   Duration _ta;
   DateTime? _lastTickAt;

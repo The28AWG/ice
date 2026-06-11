@@ -40,7 +40,8 @@ PostAnswerTriggerSchedule? schedulePostAnswerTriggeredPair({
     return null;
   }
 
-  final useCandidateNomination = input.parsed.useCandidate &&
+  final useCandidateNomination =
+      input.parsed.useCandidate &&
       input.localRole == IceRole.controlled &&
       input.context.acceptNomination;
   final outcome = _enqueuePostAnswerTriggeredCheck(
@@ -64,19 +65,19 @@ TriggeredCheckOutcome _enqueuePostAnswerTriggeredCheck({
   required CandidatePair triggeredPair,
   required Map<String, TriggeredCheckQueue> triggeredQueues,
   required bool useCandidateNomination,
-}) =>
-    scheduleTriggeredCheck(
-      TriggeredCheckSchedule(
-        checklistSet: input.state.checklistSet,
-        streamId: input.context.streamId,
-        pair: triggeredPair,
-        localRole: input.localRole,
-        queue: triggeredQueues[input.context.streamId] ?? TriggeredCheckQueue(),
-        pendingControlledNomination: useCandidateNomination &&
-            !pairAlreadySucceededInChecklist(
-              checklistSet: input.state.checklistSet,
-              streamId: input.context.streamId,
-              pair: triggeredPair,
-            ),
-      ),
-    );
+}) => scheduleTriggeredCheck(
+  TriggeredCheckSchedule(
+    checklistSet: input.state.checklistSet,
+    streamId: input.context.streamId,
+    pair: triggeredPair,
+    localRole: input.localRole,
+    queue: triggeredQueues[input.context.streamId] ?? TriggeredCheckQueue(),
+    pendingControlledNomination:
+        useCandidateNomination &&
+        !pairAlreadySucceededInChecklist(
+          checklistSet: input.state.checklistSet,
+          streamId: input.context.streamId,
+          pair: triggeredPair,
+        ),
+  ),
+);

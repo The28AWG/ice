@@ -8,20 +8,16 @@ import 'package:ice/src/types/transport_address.dart';
 typedef StunPacketSender = Future<void> Function(StunSendRequest request);
 
 /// DSCP для connectivity check — тот же, что на data (§7.2.3).
-typedef ConnectivityCheckDscpProvider = IceDscpMarking? Function(
-  CandidatePair pair,
-);
+typedef ConnectivityCheckDscpProvider =
+    IceDscpMarking? Function(CandidatePair pair);
 
 /// CreatePermission для relayed local (§7.2.1).
-typedef TurnPermissionCreator = Future<void> Function(
-  TransportAddress relayBase,
-  String remoteHost,
-);
+typedef TurnPermissionCreator =
+    Future<void> Function(TransportAddress relayBase, String remoteHost);
 
 /// Callback при cancel in-progress check (§7.3.1.4).
-typedef InProgressCheckCancelledHandler = void Function(
-  PendingConnectivityCheck pending,
-);
+typedef InProgressCheckCancelledHandler =
+    void Function(PendingConnectivityCheck pending);
 
 /// Зависимости [ConnectivityChecker] (§7.2).
 final class ConnectivityCheckerDeps {

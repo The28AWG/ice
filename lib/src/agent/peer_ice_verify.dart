@@ -8,7 +8,7 @@ final class PeerIceVerifyResult {
   const PeerIceVerifyResult.success() : this._(supported: true);
 
   const PeerIceVerifyResult.unsupported(String reason)
-      : this._(supported: false, reason: reason);
+    : this._(supported: false, reason: reason);
 
   final bool supported;
   final String? reason;

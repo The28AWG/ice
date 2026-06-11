@@ -61,7 +61,8 @@ StunServerBindingOutcome _routeAfterRoleResolution(
     StunServerState state,
     Uint8List responsePacket,
     ServerRoleResolution role,
-  }) work,
+  })
+  work,
 ) {
   if (work.context.implementation != IceImplementation.full ||
       !work.context.peerAnswerReceived) {

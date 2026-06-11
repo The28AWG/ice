@@ -31,10 +31,7 @@ void main() {
         ),
       );
 
-      expect(
-        checklist.pairs.every((p) => p.state == PairState.frozen),
-        isTrue,
-      );
+      expect(checklist.pairs.every((p) => p.state == PairState.frozen), isTrue);
     });
 
     test('foundation Waiting in first checklist keeps later checklist Frozen '
@@ -242,10 +239,7 @@ void main() {
         target: frozen,
       );
 
-      expect(
-        updated.checklists.first.pairs.first.state,
-        PairState.frozen,
-      );
+      expect(updated.checklists.first.pairs.first.state, PairState.frozen);
     });
 
     test('Failed is terminal', () {
@@ -279,11 +273,7 @@ void main() {
 
     test('Succeeded does not roll back without restart', () {
       var current = onCheckSent(set: set, streamId: 's1', target: target);
-      current = onCheckSucceeded(
-        set: current,
-        streamId: 's1',
-        target: target,
-      );
+      current = onCheckSucceeded(set: current, streamId: 's1', target: target);
       final succeeded = current.checklists.first.pairs.firstWhere(
         (p) => p.local == target.local,
       );
@@ -361,10 +351,7 @@ void main() {
         target: waiting,
       );
 
-      expect(
-        updated.checklists[1].pairs.first.state,
-        PairState.waiting,
-      );
+      expect(updated.checklists[1].pairs.first.state, PairState.waiting);
     });
   });
 }

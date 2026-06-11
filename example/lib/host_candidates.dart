@@ -50,17 +50,14 @@ List<Candidate> _buildLoopbackCandidates({
     localPreference: 65535,
     componentId: componentId,
   );
-  return assignGatheringFoundations(
-    [
-      Candidate(
-        address: address,
-        type: CandidateType.host,
-        priority: priority,
-        foundation: Foundation.create('demo-host'),
-        base: address,
-        componentId: componentId,
-      ),
-    ],
-    {},
-  );
+  return assignGatheringFoundations([
+    Candidate(
+      address: address,
+      type: CandidateType.host,
+      priority: priority,
+      foundation: Foundation.create('demo-host'),
+      base: address,
+      componentId: componentId,
+    ),
+  ], {});
 }

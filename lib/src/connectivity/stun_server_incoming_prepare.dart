@@ -53,15 +53,14 @@ ServerRoleResolution _resolveServerBindingRole({
   required IncomingBindingContext context,
   required ParsedBindingRequest parsed,
   required StunServerState state,
-}) =>
-    resolveBindingRoleAfterConflict(
-      context: context,
-      parsed: parsed,
-      state: state,
-      conflict: detectServerRoleConflict(
-        localRole: context.localRole,
-        localTiebreaker: context.tiebreaker,
-        requestRole: parsed.requestRole,
-        requestTiebreaker: parsed.tiebreaker,
-      ),
-    );
+}) => resolveBindingRoleAfterConflict(
+  context: context,
+  parsed: parsed,
+  state: state,
+  conflict: detectServerRoleConflict(
+    localRole: context.localRole,
+    localTiebreaker: context.tiebreaker,
+    requestRole: parsed.requestRole,
+    requestTiebreaker: parsed.tiebreaker,
+  ),
+);

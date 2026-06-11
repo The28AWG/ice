@@ -35,7 +35,8 @@ void main() {
       },
     );
 
-    await sendConnectivityCheck(checker, 
+    await sendConnectivityCheck(
+      checker,
       ConnectivityBindingRequest(
         pair: CandidatePair(local: local, remote: remote),
         localRole: IceRole.controlling,
@@ -85,7 +86,8 @@ void main() {
       },
     );
 
-    await sendConnectivityCheck(checker, 
+    await sendConnectivityCheck(
+      checker,
       ConnectivityBindingRequest(
         pair: CandidatePair(local: local, remote: remote),
         localRole: IceRole.controlling,
@@ -129,7 +131,8 @@ void main() {
         dscpForCheck: (_) => dscp,
       );
 
-      await sendConnectivityCheck(checker, 
+      await sendConnectivityCheck(
+        checker,
         ConnectivityBindingRequest(
           pair: pair,
           localRole: IceRole.controlling,
@@ -148,14 +151,17 @@ void main() {
       expect(sentDscp, dscp);
     });
 
-    test('selectConnectivityCheckDscp picks one when multiple data markings', () {
-      final markings = [
-        IceDscpMarking.tryCreate(46)!,
-        IceDscpMarking.tryCreate(34)!,
-      ];
-      final selected = selectConnectivityCheckDscp(markings);
-      expect(selected, markings.first);
-    });
+    test(
+      'selectConnectivityCheckDscp picks one when multiple data markings',
+      () {
+        final markings = [
+          IceDscpMarking.tryCreate(46)!,
+          IceDscpMarking.tryCreate(34)!,
+        ];
+        final selected = selectConnectivityCheckDscp(markings);
+        expect(selected, markings.first);
+      },
+    );
 
     test('selectConnectivityCheckDscp returns null when no markings', () {
       expect(selectConnectivityCheckDscp(const []), isNull);

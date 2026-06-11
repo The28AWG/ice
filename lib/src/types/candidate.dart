@@ -36,16 +36,15 @@ final class Candidate {
     TransportAddress? base,
     int? componentId,
     TransportAddress? relatedAddress,
-  }) =>
-      Candidate(
-        address: address ?? this.address,
-        type: type ?? this.type,
-        priority: priority ?? this.priority,
-        foundation: foundation ?? this.foundation,
-        base: base ?? this.base,
-        componentId: componentId ?? this.componentId,
-        relatedAddress: relatedAddress ?? this.relatedAddress,
-      );
+  }) => Candidate(
+    address: address ?? this.address,
+    type: type ?? this.type,
+    priority: priority ?? this.priority,
+    foundation: foundation ?? this.foundation,
+    base: base ?? this.base,
+    componentId: componentId ?? this.componentId,
+    relatedAddress: relatedAddress ?? this.relatedAddress,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -61,12 +60,12 @@ final class Candidate {
 
   @override
   int get hashCode => Object.hash(
-        address,
-        type,
-        priority,
-        foundation,
-        base,
-        componentId,
-        relatedAddress,
-      );
+    address,
+    type,
+    priority,
+    foundation,
+    base,
+    componentId,
+    relatedAddress,
+  );
 }

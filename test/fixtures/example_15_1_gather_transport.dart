@@ -27,6 +27,6 @@ final class Example15_1GatherTransport implements GatherTransport {
 
   @override
   Future<({TurnAllocateOutcome outcome, TurnAllocateGatherResult? result})>
-      turnAllocate(TurnAllocateGatherRequest request) async =>
-          (outcome: TurnAllocateOutcome.failed, result: null);
+  turnAllocate(TurnAllocateGatherRequest request) async =>
+      (outcome: TurnAllocateOutcome.failed, result: null);
 }

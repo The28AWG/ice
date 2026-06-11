@@ -44,10 +44,9 @@ ChecklistState computeChecklistStateFromValidList({
 Checklist applyValidListChecklistState({
   required Checklist checklist,
   required ValidList validList,
-}) =>
-    checklist.copyWith(
-      state: computeChecklistStateFromValidList(
-        checklist: checklist,
-        validList: validList,
-      ),
-    );
+}) => checklist.copyWith(
+  state: computeChecklistStateFromValidList(
+    checklist: checklist,
+    validList: validList,
+  ),
+);

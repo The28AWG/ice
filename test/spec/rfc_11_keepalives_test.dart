@@ -195,7 +195,9 @@ void main() {
         AgentStateCopy(
           lists: AgentListsCopy(
             validListSet: ValidListSet(
-              lists: {'s1': ValidList(pairs: [nominated, other])},
+              lists: {
+                's1': ValidList(pairs: [nominated, other]),
+              },
             ),
           ),
         ),

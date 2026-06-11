@@ -30,7 +30,9 @@ IceAgentState? applyIncomingBindingRequest(IncomingBindingRequestInput input) {
 }
 
 /// Коррелирует и применяет STUN Binding response (§7.2.5).
-IceAgentState? applyIncomingBindingResponse(IncomingBindingResponseInput input) {
+IceAgentState? applyIncomingBindingResponse(
+  IncomingBindingResponseInput input,
+) {
   final correlated = IceAgent.binding.correlateBindingResponse(
     BindingCorrelationRequest(
       pendingChecks: input.rtoTracker.pendingChecks,

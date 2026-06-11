@@ -19,7 +19,9 @@ final class PostAnswerRemoteResult {
 }
 
 /// Обучает/разрешает remote для post-answer Binding (§7.3.1.3).
-PostAnswerRemoteResult resolvePostAnswerRemote(FullPostAnswerBindingInput input) {
+PostAnswerRemoteResult resolvePostAnswerRemote(
+  FullPostAnswerBindingInput input,
+) {
   var remoteCandidates = List<Candidate>.of(input.state.remoteCandidates);
   final localCandidate = findLocalCandidateForReceived(
     localCandidates: input.state.localCandidates,

@@ -76,17 +76,29 @@ void main() {
         pair: inProgress,
         requestSource: local.base,
         requestDestination: remote.address,
-        transactionId: Uint8List.fromList([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
+        transactionId: Uint8List.fromList([
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+        ]),
         requestPriority: 1000,
       );
 
-      tracker.register(
-        pending: pending,
-        checklistSet: checklistSet,
-        now: t0,
-      );
+      tracker.register(pending: pending, checklistSet: checklistSet, now: t0);
 
-      expect(tracker.collectExpired(t0.add(const Duration(milliseconds: 499))), isEmpty);
+      expect(
+        tracker.collectExpired(t0.add(const Duration(milliseconds: 499))),
+        isEmpty,
+      );
       expect(tracker.collectExpired(t0.add(minRto)), [pending]);
     });
   });
@@ -119,7 +131,9 @@ void main() {
       );
       state = IceAgent.bootstrap.beginConnectivityChecks(
         state: state,
-        remoteByStream: {'s1': [remote]},
+        remoteByStream: {
+          's1': [remote],
+        },
       );
 
       final sent = <String>[];
@@ -176,13 +190,13 @@ void main() {
       );
       state = IceAgent.bootstrap.beginConnectivityChecks(
         state: state,
-        remoteByStream: {'s1': [remote]},
+        remoteByStream: {
+          's1': [remote],
+        },
       );
 
       var sendCount = 0;
-      final checker = ConnectivityChecker(
-        send: (_) async => sendCount++,
-      );
+      final checker = ConnectivityChecker(send: (_) async => sendCount++);
       final timer = TaTimer();
       final rtoTracker = ConnectivityRtoTracker(
         ta: defaultTa,

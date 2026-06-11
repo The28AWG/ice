@@ -4,11 +4,7 @@ import 'dart:typed_data';
 
 Uint8List encodeTcpStunFrame(Uint8List payload) {
   final length = payload.length;
-  return Uint8List.fromList([
-    (length >> 8) & 0xff,
-    length & 0xff,
-    ...payload,
-  ]);
+  return Uint8List.fromList([(length >> 8) & 0xff, length & 0xff, ...payload]);
 }
 
 void feedTcpStunFrames(

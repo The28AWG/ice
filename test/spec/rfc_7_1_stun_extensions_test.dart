@@ -175,7 +175,10 @@ void main() {
       final packet = buildBindingSuccessResponse(
         BindingSuccessResponse(
           transactionId: Uint8List.fromList(txId),
-          mappedAddress: const TransportAddress(host: '203.0.113.1', port: 5000),
+          mappedAddress: const TransportAddress(
+            host: '203.0.113.1',
+            port: 5000,
+          ),
           password: password,
         ),
       );
@@ -194,7 +197,10 @@ void main() {
       final packet = buildBindingSuccessResponse(
         BindingSuccessResponse(
           transactionId: Uint8List.fromList(txId),
-          mappedAddress: const TransportAddress(host: '203.0.113.1', port: 5000),
+          mappedAddress: const TransportAddress(
+            host: '203.0.113.1',
+            port: 5000,
+          ),
           password: 'peerpass',
         ),
       );

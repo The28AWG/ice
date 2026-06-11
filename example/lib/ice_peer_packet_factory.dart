@@ -21,12 +21,11 @@ final class IcePeerPacketFactoryContext {
 
 IcePeerPacketHandler createIcePeerPacketHandler(
   IcePeerPacketFactoryContext context,
-) =>
-    IcePeerPacketHandler(
-      checker: context.checker,
-      remoteCredentials: context.timers.remoteCredentials,
-      onStateChanged: context.setState,
-      onAppData: context.onReceived,
-      readState: context.getState,
-      rtoTracker: context.timers.rtoTracker,
-    );
+) => IcePeerPacketHandler(
+  checker: context.checker,
+  remoteCredentials: context.timers.remoteCredentials,
+  onStateChanged: context.setState,
+  onAppData: context.onReceived,
+  readState: context.getState,
+  rtoTracker: context.timers.rtoTracker,
+);

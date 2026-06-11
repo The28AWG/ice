@@ -84,10 +84,7 @@ ChecklistSet concludeChecklistSet({
   for (final checklist in checklistSet.checklists) {
     final validList = validListSet.validListFor(checklist.streamId);
     checklists.add(
-      concludeChecklistIfNominated(
-        checklist: checklist,
-        validList: validList,
-      ),
+      concludeChecklistIfNominated(checklist: checklist, validList: validList),
     );
   }
   return ChecklistSet(checklists: checklists);

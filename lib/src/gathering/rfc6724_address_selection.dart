@@ -42,11 +42,7 @@ CandidatePair pickLitePairByRfc6724({
   return best;
 }
 
-int _compareLitePairs(
-  CandidatePair a,
-  CandidatePair b,
-  IceRole localRole,
-) {
+int _compareLitePairs(CandidatePair a, CandidatePair b, IceRole localRole) {
   final remoteCmp = compareRfc6724Addresses(
     a.remote.address.host,
     b.remote.address.host,

@@ -155,7 +155,10 @@ void main() {
         now: t0.add(postCompleteGracePeriod),
       );
 
-      expect(scheduler.gracePeriodElapsed(t0.add(postCompleteGracePeriod)), isFalse);
+      expect(
+        scheduler.gracePeriodElapsed(t0.add(postCompleteGracePeriod)),
+        isFalse,
+      );
     });
   });
 

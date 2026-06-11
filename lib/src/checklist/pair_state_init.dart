@@ -57,10 +57,7 @@ Checklist initChecklistPairStates({
     localRole: localRole,
     waitingFoundations: waitingFoundations,
   );
-  return checklist.copyWith(
-    pairs: pairs,
-    state: ChecklistState.running,
-  );
+  return checklist.copyWith(pairs: pairs, state: ChecklistState.running);
 }
 
 CandidatePair? pickPairForUnfreeze(

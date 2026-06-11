@@ -10,8 +10,7 @@ String gatheringFoundationKey({
   required String baseHost,
   required TransportProtocol protocol,
   String? serverHost,
-}) =>
-    '${type.name}:$baseHost:${serverHost ?? ''}:${protocol.name}';
+}) => '${type.name}:$baseHost:${serverHost ?? ''}:${protocol.name}';
 
 /// Метаданные server-кандидата для foundation (§5.1.1.3).
 final class ServerCandidateMeta {
@@ -52,9 +51,7 @@ List<Candidate> assignGatheringFoundations(
       protocol: candidate.base.protocol,
       serverHost: serverHost,
     );
-    result.add(
-      candidate.copyWith(foundation: keyToFoundation[key]!),
-    );
+    result.add(candidate.copyWith(foundation: keyToFoundation[key]!));
   }
   return result;
 }

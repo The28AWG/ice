@@ -6,10 +6,7 @@ import 'package:ice/src/connectivity/ta_rto.dart';
 
 /// Запись pending check с динамическим RTO (§14.3).
 final class PendingCheckRtoEntry {
-  const PendingCheckRtoEntry({
-    required this.pending,
-    required this.deadline,
-  });
+  const PendingCheckRtoEntry({required this.pending, required this.deadline});
 
   final PendingConnectivityCheck pending;
   final DateTime deadline;
@@ -17,10 +14,7 @@ final class PendingCheckRtoEntry {
 
 /// Отслеживает RTO для in-flight connectivity checks (§14.3).
 final class ConnectivityRtoTracker {
-  ConnectivityRtoTracker({
-    required this.ta,
-    this.totalChecks = 0,
-  });
+  ConnectivityRtoTracker({required this.ta, this.totalChecks = 0});
 
   Duration ta;
   int totalChecks;
@@ -40,10 +34,7 @@ final class ConnectivityRtoTracker {
       numInProgress: active.inProgress,
     );
     _entries.add(
-      PendingCheckRtoEntry(
-        pending: pending,
-        deadline: now.add(rto),
-      ),
+      PendingCheckRtoEntry(pending: pending, deadline: now.add(rto)),
     );
   }
 
@@ -96,10 +87,7 @@ final class ConnectivityRtoTracker {
     _entries.clear();
   }
 
-  bool _samePending(
-    PendingConnectivityCheck a,
-    PendingConnectivityCheck b,
-  ) =>
+  bool _samePending(PendingConnectivityCheck a, PendingConnectivityCheck b) =>
       a.streamId == b.streamId &&
       a.pair.local == b.pair.local &&
       a.pair.remote == b.pair.remote &&

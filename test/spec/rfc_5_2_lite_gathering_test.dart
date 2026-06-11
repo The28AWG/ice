@@ -6,10 +6,7 @@ import 'package:test/test.dart';
 void main() {
   group('filterGatherableHosts', () {
     test('excludes loopback', () {
-      expect(
-        filterGatherableHosts(['127.0.0.1', '10.0.0.1']),
-        ['10.0.0.1'],
-      );
+      expect(filterGatherableHosts(['127.0.0.1', '10.0.0.1']), ['10.0.0.1']);
     });
 
     test('excludes link-local when privacy address gathered (§5.1.1.1)', () {
@@ -132,10 +129,7 @@ void main() {
 
     test('type preference 126 for host', () {
       final result = gatherLiteCandidates(
-        LiteGatherInput(
-          hosts: ['10.0.0.1'],
-          componentIds: [1],
-        ),
+        LiteGatherInput(hosts: ['10.0.0.1'], componentIds: [1]),
       );
       final hostPref = result.candidates.first.priority >> 24;
       expect(hostPref, 126);
@@ -200,10 +194,7 @@ void main() {
     test('returns IceParameters and default candidates (§5.2 + §5.3)', () {
       final outcome = prepareLiteIceParametersForExchange(
         const LiteExchangePrepare(
-          gatherInput: LiteGatherInput(
-            hosts: ['10.0.0.1'],
-            componentIds: [1],
-          ),
+          gatherInput: LiteGatherInput(hosts: ['10.0.0.1'], componentIds: [1]),
           credentials: IceCredentials(
             usernameFragment: 'lite',
             password: 'secret',

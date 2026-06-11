@@ -69,7 +69,8 @@ bool isBindingIndication(Uint8List message) {
 }
 
 /// Готовит keepalive для пары (§11).
-KeepaliveSendPath buildKeepaliveForPair(CandidatePair pair) => KeepaliveSendPath(
+KeepaliveSendPath buildKeepaliveForPair(CandidatePair pair) =>
+    KeepaliveSendPath(
       pair: pair,
       source: pair.local.base,
       destination: pair.remote.address,

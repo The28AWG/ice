@@ -53,7 +53,9 @@ void main() {
 
       state = IceAgent.bootstrap.beginConnectivityChecks(
         state: state,
-        remoteByStream: {'s1': [remote]},
+        remoteByStream: {
+          's1': [remote],
+        },
       );
 
       expect(state.checklistSet.checklists.first.pairs, isNotEmpty);
@@ -74,7 +76,9 @@ void main() {
       );
       state = IceAgent.bootstrap.beginConnectivityChecks(
         state: state,
-        remoteByStream: {'s1': [remote]},
+        remoteByStream: {
+          's1': [remote],
+        },
       );
 
       final nominated = CandidatePair(
@@ -86,7 +90,11 @@ void main() {
         state,
         AgentStateCopy(
           lists: AgentListsCopy(
-            validListSet: ValidListSet(lists: {'s1': ValidList(pairs: [nominated])}),
+            validListSet: ValidListSet(
+              lists: {
+                's1': ValidList(pairs: [nominated]),
+              },
+            ),
           ),
         ),
       );
@@ -96,8 +104,10 @@ void main() {
       expect(restarted.state.sessionState, IceSessionState.running);
       expect(restarted.state.validListSet.lists, isEmpty);
       expect(restarted.state.checklistSet.checklists.first.pairs, isEmpty);
-      expect(restarted.state.localCredentials.usernameFragment,
-          isNot(state.localCredentials.usernameFragment));
+      expect(
+        restarted.state.localCredentials.usernameFragment,
+        isNot(state.localCredentials.usernameFragment),
+      );
       expect(restarted.state.preservedSelectedPairs['s1']![1], nominated);
     });
   });

@@ -49,8 +49,7 @@ TransportAddress resolveRelayBindingMappedAddress({
   required bool viaRelay,
   required TransportAddress mappedAddress,
   required TransportAddress peerSource,
-}) =>
-    viaRelay ? peerSource : mappedAddress;
+}) => viaRelay ? peerSource : mappedAddress;
 
 /// Кодирует XOR-PEER-ADDRESS attribute (тесты, TURN fixtures).
 List<int> encodeXorPeerAddressAttribute(

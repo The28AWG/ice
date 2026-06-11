@@ -50,58 +50,97 @@ final class CallFlowMismatch {
 /// Эталонный call flow и matcher (RFC 8445 §15.1, Figure 8).
 abstract final class Example15_1CallFlow {
   static List<CallFlowTraceEntry> gatheringFlow() => [
-        _req(1, Example15_1Ipv4.lPriv1, Example15_1Ipv4.stunPub1),
-        _req(2, Example15_1Ipv4.natPub1, Example15_1Ipv4.stunPub1),
-        _res(3, Example15_1Ipv4.stunPub1, Example15_1Ipv4.natPub1,
-            mapped: Example15_1Ipv4.natPub1),
-        _res(4, Example15_1Ipv4.stunPub1, Example15_1Ipv4.lPriv1,
-            mapped: Example15_1Ipv4.natPub1),
-        const CallFlowTraceEntry(
-          step: 5,
-          kind: CallFlowMessageKind.candidateSignaling,
-        ),
-        _req(6, Example15_1Ipv4.rPub1, Example15_1Ipv4.stunPub1),
-        _res(7, Example15_1Ipv4.stunPub1, Example15_1Ipv4.rPub1,
-            mapped: Example15_1Ipv4.rPub1),
-        const CallFlowTraceEntry(
-          step: 8,
-          kind: CallFlowMessageKind.candidateSignaling,
-        ),
-      ];
+    _req(1, Example15_1Ipv4.lPriv1, Example15_1Ipv4.stunPub1),
+    _req(2, Example15_1Ipv4.natPub1, Example15_1Ipv4.stunPub1),
+    _res(
+      3,
+      Example15_1Ipv4.stunPub1,
+      Example15_1Ipv4.natPub1,
+      mapped: Example15_1Ipv4.natPub1,
+    ),
+    _res(
+      4,
+      Example15_1Ipv4.stunPub1,
+      Example15_1Ipv4.lPriv1,
+      mapped: Example15_1Ipv4.natPub1,
+    ),
+    const CallFlowTraceEntry(
+      step: 5,
+      kind: CallFlowMessageKind.candidateSignaling,
+    ),
+    _req(6, Example15_1Ipv4.rPub1, Example15_1Ipv4.stunPub1),
+    _res(
+      7,
+      Example15_1Ipv4.stunPub1,
+      Example15_1Ipv4.rPub1,
+      mapped: Example15_1Ipv4.rPub1,
+    ),
+    const CallFlowTraceEntry(
+      step: 8,
+      kind: CallFlowMessageKind.candidateSignaling,
+    ),
+  ];
 
   static List<CallFlowTraceEntry> connectivityFlow() => [
-        const CallFlowTraceEntry(
-          step: 9,
-          kind: CallFlowMessageKind.droppedCheck,
-          source: Example15_1Ipv4.rPub1,
-          destination: Example15_1Ipv4.lPriv1,
-        ),
-        _req(10, Example15_1Ipv4.lPriv1, Example15_1Ipv4.rPub1),
-        _req(11, Example15_1Ipv4.natPub1, Example15_1Ipv4.rPub1),
-        _res(12, Example15_1Ipv4.rPub1, Example15_1Ipv4.natPub1,
-            mapped: Example15_1Ipv4.natPub1),
-        _res(13, Example15_1Ipv4.rPub1, Example15_1Ipv4.lPriv1,
-            mapped: Example15_1Ipv4.natPub1),
-        _req(14, Example15_1Ipv4.rPub1, Example15_1Ipv4.natPub1),
-        _req(15, Example15_1Ipv4.rPub1, Example15_1Ipv4.lPriv1),
-        _res(16, Example15_1Ipv4.lPriv1, Example15_1Ipv4.rPub1,
-            mapped: Example15_1Ipv4.rPub1),
-        _res(17, Example15_1Ipv4.natPub1, Example15_1Ipv4.rPub1,
-            mapped: Example15_1Ipv4.rPub1),
-        _req(18, Example15_1Ipv4.lPriv1, Example15_1Ipv4.rPub1,
-            useCandidate: true),
-        _req(19, Example15_1Ipv4.natPub1, Example15_1Ipv4.rPub1,
-            useCandidate: true),
-        _res(20, Example15_1Ipv4.rPub1, Example15_1Ipv4.natPub1,
-            mapped: Example15_1Ipv4.natPub1),
-        _res(21, Example15_1Ipv4.rPub1, Example15_1Ipv4.lPriv1,
-            mapped: Example15_1Ipv4.natPub1),
-      ];
+    const CallFlowTraceEntry(
+      step: 9,
+      kind: CallFlowMessageKind.droppedCheck,
+      source: Example15_1Ipv4.rPub1,
+      destination: Example15_1Ipv4.lPriv1,
+    ),
+    _req(10, Example15_1Ipv4.lPriv1, Example15_1Ipv4.rPub1),
+    _req(11, Example15_1Ipv4.natPub1, Example15_1Ipv4.rPub1),
+    _res(
+      12,
+      Example15_1Ipv4.rPub1,
+      Example15_1Ipv4.natPub1,
+      mapped: Example15_1Ipv4.natPub1,
+    ),
+    _res(
+      13,
+      Example15_1Ipv4.rPub1,
+      Example15_1Ipv4.lPriv1,
+      mapped: Example15_1Ipv4.natPub1,
+    ),
+    _req(14, Example15_1Ipv4.rPub1, Example15_1Ipv4.natPub1),
+    _req(15, Example15_1Ipv4.rPub1, Example15_1Ipv4.lPriv1),
+    _res(
+      16,
+      Example15_1Ipv4.lPriv1,
+      Example15_1Ipv4.rPub1,
+      mapped: Example15_1Ipv4.rPub1,
+    ),
+    _res(
+      17,
+      Example15_1Ipv4.natPub1,
+      Example15_1Ipv4.rPub1,
+      mapped: Example15_1Ipv4.rPub1,
+    ),
+    _req(18, Example15_1Ipv4.lPriv1, Example15_1Ipv4.rPub1, useCandidate: true),
+    _req(
+      19,
+      Example15_1Ipv4.natPub1,
+      Example15_1Ipv4.rPub1,
+      useCandidate: true,
+    ),
+    _res(
+      20,
+      Example15_1Ipv4.rPub1,
+      Example15_1Ipv4.natPub1,
+      mapped: Example15_1Ipv4.natPub1,
+    ),
+    _res(
+      21,
+      Example15_1Ipv4.rPub1,
+      Example15_1Ipv4.lPriv1,
+      mapped: Example15_1Ipv4.natPub1,
+    ),
+  ];
 
   static List<CallFlowTraceEntry> fullFlow() => [
-        ...gatheringFlow(),
-        ...connectivityFlow(),
-      ];
+    ...gatheringFlow(),
+    ...connectivityFlow(),
+  ];
 }
 
 CallFlowTraceEntry _req(
@@ -109,35 +148,35 @@ CallFlowTraceEntry _req(
   TransportAddress source,
   TransportAddress destination, {
   bool useCandidate = false,
-}) =>
-    CallFlowTraceEntry(
-      step: step,
-      kind: CallFlowMessageKind.stunBindingRequest,
-      source: source,
-      destination: destination,
-      useCandidate: useCandidate,
-    );
+}) => CallFlowTraceEntry(
+  step: step,
+  kind: CallFlowMessageKind.stunBindingRequest,
+  source: source,
+  destination: destination,
+  useCandidate: useCandidate,
+);
 
 CallFlowTraceEntry _res(
   int step,
   TransportAddress source,
   TransportAddress destination, {
   required TransportAddress mapped,
-}) =>
-    CallFlowTraceEntry(
-      step: step,
-      kind: CallFlowMessageKind.stunBindingResponse,
-      source: source,
-      destination: destination,
-      mappedAddress: mapped,
-    );
+}) => CallFlowTraceEntry(
+  step: step,
+  kind: CallFlowMessageKind.stunBindingResponse,
+  source: source,
+  destination: destination,
+  mappedAddress: mapped,
+);
 
 /// Возвращает первое расхождение trace с эталоном (§15 prompt).
 CallFlowMismatch? findFirstCallFlowMismatch({
   required List<CallFlowTraceEntry> expected,
   required List<CallFlowTraceEntry> actual,
 }) {
-  final limit = expected.length < actual.length ? expected.length : actual.length;
+  final limit = expected.length < actual.length
+      ? expected.length
+      : actual.length;
   for (var i = 0; i < limit; i++) {
     final reason = _mismatchReason(expected[i], actual[i]);
     if (reason != null) {
@@ -163,10 +202,12 @@ CallFlowMismatch? findFirstCallFlowMismatch({
 bool callFlowTracesMatch({
   required List<CallFlowTraceEntry> expected,
   required List<CallFlowTraceEntry> actual,
-}) =>
-    findFirstCallFlowMismatch(expected: expected, actual: actual) == null;
+}) => findFirstCallFlowMismatch(expected: expected, actual: actual) == null;
 
-String? _mismatchReason(CallFlowTraceEntry expected, CallFlowTraceEntry actual) {
+String? _mismatchReason(
+  CallFlowTraceEntry expected,
+  CallFlowTraceEntry actual,
+) {
   if (expected.step != actual.step) {
     return 'step ${actual.step} != ${expected.step}';
   }

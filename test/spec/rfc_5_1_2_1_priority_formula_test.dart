@@ -114,7 +114,10 @@ void main() {
         () => TypePreferenceDefaults.validateTypePreference(200),
         throwsA(isA<InvalidPriorityException>()),
       );
-      expect(TypePreferenceDefaults.recommended.forType(CandidateType.host), 126);
+      expect(
+        TypePreferenceDefaults.recommended.forType(CandidateType.host),
+        126,
+      );
     });
   });
 

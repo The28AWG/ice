@@ -50,19 +50,18 @@ final class LiteAgentSession {
     Map<String, List<Candidate>>? remoteCandidatesByStream,
     IceCredentials? remoteCredentials,
     Map<int, Candidate>? defaultCandidates,
-  }) =>
-      LiteAgentSession(
-        isInitiator: isInitiator ?? this.isInitiator,
-        agentState: agentState ?? this.agentState,
-        localCredentials: localCredentials ?? this.localCredentials,
-        localCandidates: localCandidates ?? this.localCandidates,
-        validListSet: validListSet ?? this.validListSet,
-        checklistSet: checklistSet ?? this.checklistSet,
-        remoteCandidatesByStream:
-            remoteCandidatesByStream ?? this.remoteCandidatesByStream,
-        remoteCredentials: remoteCredentials ?? this.remoteCredentials,
-        defaultCandidates: defaultCandidates ?? this.defaultCandidates,
-      );
+  }) => LiteAgentSession(
+    isInitiator: isInitiator ?? this.isInitiator,
+    agentState: agentState ?? this.agentState,
+    localCredentials: localCredentials ?? this.localCredentials,
+    localCandidates: localCandidates ?? this.localCandidates,
+    validListSet: validListSet ?? this.validListSet,
+    checklistSet: checklistSet ?? this.checklistSet,
+    remoteCandidatesByStream:
+        remoteCandidatesByStream ?? this.remoteCandidatesByStream,
+    remoteCredentials: remoteCredentials ?? this.remoteCredentials,
+    defaultCandidates: defaultCandidates ?? this.defaultCandidates,
+  );
 }
 
 /// Результат peer exchange для lite (§6.2).
@@ -96,7 +95,11 @@ LiteAgentSession createLiteAgentFromLocalExchange({
   final checklists = <Checklist>[];
   for (final streamId in streamIds) {
     checklists.add(
-      Checklist(streamId: streamId, pairs: const [], state: ChecklistState.running),
+      Checklist(
+        streamId: streamId,
+        pairs: const [],
+        state: ChecklistState.running,
+      ),
     );
   }
   return LiteAgentSession(
@@ -134,7 +137,7 @@ LitePeerExchangeResult beginLitePeerExchange({
 }
 
 (LiteAgentSession session, LiteIceAgentState agentState, LiteConclusionOutcome?)
-    _applyLitePeerExchange({
+_applyLitePeerExchange({
   required LiteAgentSession session,
   required String streamId,
   required IceParameters peerParameters,
@@ -174,14 +177,13 @@ LitePeerExchangeResult beginLitePeerExchange({
 LiteAgentSession applyLiteConclusionToSession({
   required LiteAgentSession session,
   required LiteConclusionOutcome conclusion,
-}) =>
-    session.copyWith(
-      agentState: session.agentState.copyWith(
-        sessionState: conclusion.sessionState,
-      ),
-      validListSet: conclusion.validListSet,
-      checklistSet: conclusion.checklistSet,
-    );
+}) => session.copyWith(
+  agentState: session.agentState.copyWith(
+    sessionState: conclusion.sessionState,
+  ),
+  validListSet: conclusion.validListSet,
+  checklistSet: conclusion.checklistSet,
+);
 
 /// Обрабатывает входящий Binding на lite controlled (§7.3.2).
 LiteIncomingBindingResult? handleLiteIncomingBinding({

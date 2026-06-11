@@ -8,10 +8,7 @@ import 'package:ice/src/types/transport_address.dart';
 
 /// Long-term credentials TURN server (RFC 5766).
 final class TurnServerCredentials {
-  const TurnServerCredentials({
-    required this.username,
-    required this.password,
-  });
+  const TurnServerCredentials({required this.username, required this.password});
 
   final String username;
   final String password;

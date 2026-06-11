@@ -121,7 +121,11 @@ ChecklistSet _markMirrorSucceeded(
   if (!_shouldNominate(ctx.pending, ctx.localRole)) {
     return (validListSet: validListSet, component: null);
   }
-  final updated = _setNominated(validListSet, target.streamId, target.pairToAdd);
+  final updated = _setNominated(
+    validListSet,
+    target.streamId,
+    target.pairToAdd,
+  );
   return (
     validListSet: updated,
     component: NominatedComponentInfo(
@@ -164,10 +168,7 @@ ChecklistSet _applyValidListStates(ChecklistSet set, ValidListSet validLists) {
   for (final checklist in set.checklists) {
     final validList = validLists.validListFor(checklist.streamId);
     checklists.add(
-      applyValidListChecklistState(
-        checklist: checklist,
-        validList: validList,
-      ),
+      applyValidListChecklistState(checklist: checklist, validList: validList),
     );
   }
   return ChecklistSet(checklists: checklists);

@@ -99,14 +99,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
         ),
       );
 
@@ -125,14 +125,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: TransportAddress(host: '192.0.2.1', port: 5001),
-        responseDestination: pending.requestSource,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: TransportAddress(host: '192.0.2.1', port: 5001),
+          responseDestination: pending.requestSource,
         ),
       );
 
@@ -166,15 +166,15 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
-        remotePassword: 'wrong-password',
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
+          remotePassword: 'wrong-password',
         ),
       );
 
@@ -196,15 +196,15 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
-        remotePassword: password,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
+          remotePassword: password,
         ),
       );
 
@@ -217,7 +217,9 @@ void main() {
     test('triggered USE-CANDIDATE failure fails checklist (§7.3.1.5)', () {
       final validPair = pending.pair;
       final validListSet = ValidListSet(
-        lists: {'s1': ValidList(pairs: [validPair])},
+        lists: {
+          's1': ValidList(pairs: [validPair]),
+        },
       );
       final nominationPending = PendingConnectivityCheck(
         streamId: pending.streamId,
@@ -239,10 +241,7 @@ void main() {
         outcome.checklistSet.checklists.first.state,
         ChecklistState.failed,
       );
-      expect(
-        outcome.validListSet.validListFor('s1').pairs,
-        isEmpty,
-      );
+      expect(outcome.validListSet.validListFor('s1').pairs, isEmpty);
     });
 
     test('ignores response with mismatched transaction ID (§7.2.5 R1)', () {
@@ -253,14 +252,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
         ),
       );
 
@@ -278,14 +277,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
         ),
       );
 
@@ -317,14 +316,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: nominationPending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
+          pending: nominationPending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
         ),
       );
 
@@ -415,14 +414,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: multiPending,
-        checklistSet: multiSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [localAudio, localVideo],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: multiPending.requestDestination,
-        responseDestination: multiPending.requestSource,
+          pending: multiPending,
+          checklistSet: multiSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [localAudio, localVideo],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: multiPending.requestDestination,
+          responseDestination: multiPending.requestSource,
         ),
       );
 
@@ -432,90 +431,92 @@ void main() {
       );
     });
 
-    test('failure does not change other pairs with same foundation (§7.2.5.2)',
-        () {
-      final localHigh = testCandidate(
-        host: '10.0.0.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'shared',
-      );
-      final localLow = testCandidate(
-        host: '10.0.0.2',
-        port: 5000,
-        componentId: 1,
-        priority: 200,
-        foundation: 'shared',
-      );
-      final remote = testCandidate(
-        host: '192.0.2.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'r',
-      );
-      final remoteAlt = testCandidate(
-        host: '192.0.2.2',
-        port: 5000,
-        componentId: 1,
-        priority: 250,
-        foundation: 'r',
-      );
-      final set = buildChecklistSet(
-        streams: [
-          ChecklistStreamInput(
-            streamId: 's1',
-            local: [localHigh, localLow],
-            remote: [remote, remoteAlt],
-          ),
-        ],
-        localRole: IceRole.controlling,
-      );
-      var failureSet = initializePairStates(
-        set: set,
-        localRole: IceRole.controlling,
-      );
-      final inProgress = failureSet.checklists.first.pairs.first.copyWith(
-        state: PairState.inProgress,
-      );
-      final frozenSibling = failureSet.checklists.first.pairs[1];
-      expect(frozenSibling.state, PairState.frozen);
-      expect(
-        computePairFoundation(inProgress),
-        computePairFoundation(frozenSibling),
-      );
-      failureSet = ChecklistSet(
-        checklists: [
-          failureSet.checklists.first.copyWith(
-            pairs: [inProgress, frozenSibling],
-          ),
-        ],
-      );
-      final failurePending = PendingConnectivityCheck(
-        streamId: 's1',
-        pair: inProgress,
-        requestSource: localHigh.base,
-        requestDestination: remote.address,
-        transactionId: Uint8List.fromList(txId),
-        requestPriority: 1000,
-      );
+    test(
+      'failure does not change other pairs with same foundation (§7.2.5.2)',
+      () {
+        final localHigh = testCandidate(
+          host: '10.0.0.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'shared',
+        );
+        final localLow = testCandidate(
+          host: '10.0.0.2',
+          port: 5000,
+          componentId: 1,
+          priority: 200,
+          foundation: 'shared',
+        );
+        final remote = testCandidate(
+          host: '192.0.2.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'r',
+        );
+        final remoteAlt = testCandidate(
+          host: '192.0.2.2',
+          port: 5000,
+          componentId: 1,
+          priority: 250,
+          foundation: 'r',
+        );
+        final set = buildChecklistSet(
+          streams: [
+            ChecklistStreamInput(
+              streamId: 's1',
+              local: [localHigh, localLow],
+              remote: [remote, remoteAlt],
+            ),
+          ],
+          localRole: IceRole.controlling,
+        );
+        var failureSet = initializePairStates(
+          set: set,
+          localRole: IceRole.controlling,
+        );
+        final inProgress = failureSet.checklists.first.pairs.first.copyWith(
+          state: PairState.inProgress,
+        );
+        final frozenSibling = failureSet.checklists.first.pairs[1];
+        expect(frozenSibling.state, PairState.frozen);
+        expect(
+          computePairFoundation(inProgress),
+          computePairFoundation(frozenSibling),
+        );
+        failureSet = ChecklistSet(
+          checklists: [
+            failureSet.checklists.first.copyWith(
+              pairs: [inProgress, frozenSibling],
+            ),
+          ],
+        );
+        final failurePending = PendingConnectivityCheck(
+          streamId: 's1',
+          pair: inProgress,
+          requestSource: localHigh.base,
+          requestDestination: remote.address,
+          transactionId: Uint8List.fromList(txId),
+          requestPriority: 1000,
+        );
 
-      final outcome = handleBindingTimeout(
-        pending: failurePending,
-        checklistSet: failureSet,
-        validListSet: const ValidListSet(),
-      );
+        final outcome = handleBindingTimeout(
+          pending: failurePending,
+          checklistSet: failureSet,
+          validListSet: const ValidListSet(),
+        );
 
-      expect(
-        outcome.checklistSet.checklists.first.pairs.first.state,
-        PairState.failed,
-      );
-      expect(
-        outcome.checklistSet.checklists.first.pairs[1].state,
-        PairState.frozen,
-      );
-    });
+        expect(
+          outcome.checklistSet.checklists.first.pairs.first.state,
+          PairState.failed,
+        );
+        expect(
+          outcome.checklistSet.checklists.first.pairs[1].state,
+          PairState.frozen,
+        );
+      },
+    );
 
     test('487 delegates to role conflict handler without failing pair '
         '(§7.2.5.1)', () {
@@ -529,14 +530,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
         ),
       );
 
@@ -556,14 +557,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: const ValidListSet(),
-        localCandidates: [pending.pair.local],
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: pending.requestDestination,
-        responseDestination: pending.requestSource,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: const ValidListSet(),
+          localCandidates: [pending.pair.local],
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: pending.requestDestination,
+          responseDestination: pending.requestSource,
         ),
       );
 
@@ -670,29 +671,31 @@ void main() {
       );
     });
 
-    test('hard ICMP sets pair Failed when embedded UDP matches (§7.2.5.2.2)',
-        () {
-      final outcome = handleBindingIcmpFailure(
-        BindingIcmpFailureContext(
-          pending: pending,
-          checklistSet: checklistSet,
-          validListSet: const ValidListSet(),
-          icmp: ConnectivityIcmpError(
-            type: 3,
-            code: 3,
-            payloadAfterHeader: _embeddedUdpPayload(
-              source: pending.requestSource,
-              destination: pending.requestDestination,
+    test(
+      'hard ICMP sets pair Failed when embedded UDP matches (§7.2.5.2.2)',
+      () {
+        final outcome = handleBindingIcmpFailure(
+          BindingIcmpFailureContext(
+            pending: pending,
+            checklistSet: checklistSet,
+            validListSet: const ValidListSet(),
+            icmp: ConnectivityIcmpError(
+              type: 3,
+              code: 3,
+              payloadAfterHeader: _embeddedUdpPayload(
+                source: pending.requestSource,
+                destination: pending.requestDestination,
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(
-        outcome.checklistSet.checklists.first.pairs.first.state,
-        PairState.failed,
-      );
-    });
+        expect(
+          outcome.checklistSet.checklists.first.pairs.first.state,
+          PairState.failed,
+        );
+      },
+    );
 
     test('ignores ICMP when embedded UDP does not match', () {
       final outcome = handleBindingIcmpFailure(

@@ -9,10 +9,7 @@ import 'package:ice/src/types/transport_address.dart';
 
 /// Результат server gathering (§5.1.1.2).
 final class ServerGatherResult {
-  const ServerGatherResult({
-    required this.candidates,
-    required this.meta,
-  });
+  const ServerGatherResult({required this.candidates, required this.meta});
 
   final List<Candidate> candidates;
   final Map<Candidate, ServerCandidateMeta> meta;
@@ -36,7 +33,9 @@ final class ServerGatherInput {
 }
 
 /// Собирает srflx/relayed через [GatherTransport] (§5.1.1.2).
-Future<ServerGatherResult> gatherServerCandidates(ServerGatherInput input) async {
+Future<ServerGatherResult> gatherServerCandidates(
+  ServerGatherInput input,
+) async {
   final candidates = <Candidate>[];
   final meta = <Candidate, ServerCandidateMeta>{};
 
@@ -124,16 +123,10 @@ Future<Map<Candidate, ServerCandidateMeta>> _turnAllocate(
 }
 
 /// Relayed ≡ host → discard (§5.1.1.2 R8).
-bool isRelayedIdenticalToHost(
-  TransportAddress relayed,
-  Candidate host,
-) =>
+bool isRelayedIdenticalToHost(TransportAddress relayed, Candidate host) =>
     relayed == host.address;
 
-Candidate _buildServerReflexive(
-  Candidate host,
-  TransportAddress mapped,
-) {
+Candidate _buildServerReflexive(Candidate host, TransportAddress mapped) {
   final priority = computeCandidatePriorityForType(
     type: CandidateType.serverReflexive,
     localPreference: (host.priority >> 8) & 0xFFFF,

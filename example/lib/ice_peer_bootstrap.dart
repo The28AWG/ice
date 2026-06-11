@@ -23,7 +23,8 @@ IcePeerTimers createPeerTimers({
   return IcePeerTimers(
     taTimer: TaTimer(ta: ta),
     rtoTracker: ConnectivityRtoTracker(ta: ta),
-    remoteCredentials: remote?.credentials ??
+    remoteCredentials:
+        remote?.credentials ??
         const IceCredentials(usernameFragment: 'pending', password: 'pending'),
   );
 }
@@ -33,23 +34,21 @@ IceAgentState createPeerInitialState({
   required List<Candidate> localCandidates,
   required IceCredentials credentials,
   IceImplementation peerImplementation = IceImplementation.full,
-}) =>
-    IceAgent.bootstrap.createInitialState(
-      IceAgentConfig(
-        streamIds: const [demoStreamId],
-        localImplementation: IceImplementation.full,
-        peerImplementation: peerImplementation,
-        isInitiator: isInitiator,
-        localCandidates: localCandidates,
-        credentials: credentials,
-      ),
-    );
+}) => IceAgent.bootstrap.createInitialState(
+  IceAgentConfig(
+    streamIds: const [demoStreamId],
+    localImplementation: IceImplementation.full,
+    peerImplementation: peerImplementation,
+    isInitiator: isInitiator,
+    localCandidates: localCandidates,
+    credentials: credentials,
+  ),
+);
 
 IceAgentState beginPeerConnectivityChecks({
   required IceAgentState state,
   required List<Candidate> remoteCandidates,
-}) =>
-    IceAgent.bootstrap.beginConnectivityChecks(
-      state: state,
-      remoteByStream: {demoStreamId: remoteCandidates},
-    );
+}) => IceAgent.bootstrap.beginConnectivityChecks(
+  state: state,
+  remoteByStream: {demoStreamId: remoteCandidates},
+);

@@ -53,8 +53,7 @@ bool shouldHandleLiteUseCandidate({
   required bool useCandidate,
   required bool acceptNomination,
   required bool isControlled,
-}) =>
-    useCandidate && acceptNomination && isControlled;
+}) => useCandidate && acceptNomination && isControlled;
 
 /// Обрабатывает USE-CANDIDATE на lite controlled agent (§7.3.2).
 LiteUseCandidateResult? handleLiteUseCandidate({
@@ -116,15 +115,14 @@ Candidate _buildLiteRemoteCandidate({
   required TransportAddress source,
   required int priority,
   required int componentId,
-}) =>
-    Candidate(
-      address: source,
-      type: CandidateType.host,
-      priority: priority,
-      foundation: Foundation.create('lite-remote'),
-      base: source,
-      componentId: componentId,
-    );
+}) => Candidate(
+  address: source,
+  type: CandidateType.host,
+  priority: priority,
+  foundation: Foundation.create('lite-remote'),
+  base: source,
+  componentId: componentId,
+);
 
 /// Lite USE-CANDIDATE ветка входящего Binding (§7.3.2).
 StunServerBindingOutcome? tryLiteIncomingBinding(
@@ -135,7 +133,8 @@ StunServerBindingOutcome? tryLiteIncomingBinding(
     ServerBindingAddresses addresses,
     Uint8List responsePacket,
     ServerRoleResolution role,
-  }) work,
+  })
+  work,
 ) {
   if (work.context.implementation != IceImplementation.lite ||
       !shouldHandleLiteUseCandidate(
@@ -169,7 +168,8 @@ StunServerBindingOutcome _liteBindingOutcome({
     ServerBindingAddresses addresses,
     Uint8List responsePacket,
     ServerRoleResolution role,
-  }) work,
+  })
+  work,
   required LiteUseCandidateResult liteResult,
 }) {
   final role = work.role;
@@ -191,7 +191,11 @@ ChecklistSet _ensureChecklist(ChecklistSet set, String streamId) {
   return ChecklistSet(
     checklists: [
       ...set.checklists,
-      Checklist(streamId: streamId, pairs: const [], state: ChecklistState.running),
+      Checklist(
+        streamId: streamId,
+        pairs: const [],
+        state: ChecklistState.running,
+      ),
     ],
   );
 }

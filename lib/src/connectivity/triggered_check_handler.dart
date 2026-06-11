@@ -106,8 +106,9 @@ Candidate? findLocalCandidateForReceived({
 
 /// Планирует triggered check по state пары (§7.3.1.4).
 TriggeredCheckOutcome scheduleTriggeredCheck(TriggeredCheckSchedule schedule) {
-  final checklistIndex = schedule.checklistSet.checklists
-      .indexWhere((c) => c.streamId == schedule.streamId);
+  final checklistIndex = schedule.checklistSet.checklists.indexWhere(
+    (c) => c.streamId == schedule.streamId,
+  );
   if (checklistIndex < 0) {
     return _enqueueNewChecklistPair(schedule);
   }
@@ -129,7 +130,9 @@ TriggeredCheckOutcome scheduleTriggeredCheck(TriggeredCheckSchedule schedule) {
   );
 }
 
-TriggeredCheckOutcome _enqueueNewChecklistPair(TriggeredCheckSchedule schedule) {
+TriggeredCheckOutcome _enqueueNewChecklistPair(
+  TriggeredCheckSchedule schedule,
+) {
   final waiting = schedule.pair.copyWith(state: PairState.waiting);
   final inserted = _insertPairIntoNewChecklist(
     set: schedule.checklistSet,
@@ -168,7 +171,10 @@ TriggeredCheckOutcome _enqueueIntoExistingChecklist(
 
 TriggeredCheckOutcome _handleExistingPair(TriggeredExistingPairContext ctx) {
   if (ctx.pair.state == PairState.succeeded) {
-    return TriggeredCheckOutcome(checklistSet: ctx.checklistSet, nothingToDo: true);
+    return TriggeredCheckOutcome(
+      checklistSet: ctx.checklistSet,
+      nothingToDo: true,
+    );
   }
 
   final waiting = ctx.pair.copyWith(state: PairState.waiting);
@@ -200,10 +206,7 @@ TriggeredCheckOutcome _handleExistingPair(TriggeredExistingPairContext ctx) {
     waiting,
     pendingControlledNomination: ctx.pendingControlledNomination,
   );
-  return TriggeredCheckOutcome(
-    checklistSet: updated,
-    enqueuedPair: waiting,
-  );
+  return TriggeredCheckOutcome(checklistSet: updated, enqueuedPair: waiting);
 }
 
 ChecklistSet _insertPairIntoChecklist({
@@ -232,10 +235,7 @@ ChecklistSet _insertPairIntoNewChecklist({
 }) {
   final checklists = [
     ...set.checklists,
-    Checklist(
-      streamId: streamId,
-      pairs: [pair],
-    ),
+    Checklist(streamId: streamId, pairs: [pair]),
   ];
   return ChecklistSet(checklists: checklists);
 }

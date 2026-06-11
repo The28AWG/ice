@@ -18,17 +18,16 @@ void main() {
       expect(flow[3].mappedAddress?.host, Example15_1Ipv4.natPublicHost);
     });
 
-    test('canonical connectivity flow has steps 9–21 with USE-CAND at 18–19',
-        () {
-      final flow = Example15_1CallFlow.connectivityFlow();
-      expect(flow.first.step, 9);
-      expect(flow.first.kind, CallFlowMessageKind.droppedCheck);
-      expect(flow.last.step, 21);
-      expect(
-        flow.where((e) => e.useCandidate).map((e) => e.step),
-        [18, 19],
-      );
-    });
+    test(
+      'canonical connectivity flow has steps 9–21 with USE-CAND at 18–19',
+      () {
+        final flow = Example15_1CallFlow.connectivityFlow();
+        expect(flow.first.step, 9);
+        expect(flow.first.kind, CallFlowMessageKind.droppedCheck);
+        expect(flow.last.step, 21);
+        expect(flow.where((e) => e.useCandidate).map((e) => e.step), [18, 19]);
+      },
+    );
 
     test('full flow matches itself', () {
       final canonical = Example15_1CallFlow.fullFlow();
@@ -127,10 +126,14 @@ void main() {
       );
 
       expect(set.checklists.first.pairs, hasLength(1));
-      expect(set.checklists.first.pairs.first.local.address.host,
-          Example15_1Ipv4.agentLHost);
-      expect(set.checklists.first.pairs.first.remote.address.host,
-          Example15_1Ipv4.agentRHost);
+      expect(
+        set.checklists.first.pairs.first.local.address.host,
+        Example15_1Ipv4.agentLHost,
+      );
+      expect(
+        set.checklists.first.pairs.first.remote.address.host,
+        Example15_1Ipv4.agentRHost,
+      );
     });
 
     test('R has pairs R1 and R2 (§15.1)', () {
@@ -150,10 +153,13 @@ void main() {
       for (final pair in set.checklists.first.pairs) {
         remotes.add(pair.remote.address.host);
       }
-      expect(remotes, containsAll([
-        Example15_1Ipv4.agentLHost,
-        Example15_1Ipv4.natPublicHost,
-      ]));
+      expect(
+        remotes,
+        containsAll([
+          Example15_1Ipv4.agentLHost,
+          Example15_1Ipv4.natPublicHost,
+        ]),
+      );
     });
   });
 
@@ -176,10 +182,7 @@ void main() {
       final pairR1 = initialized.checklists.first.pairs.firstWhere(
         (p) => p.remote.address.host == Example15_1Ipv4.agentLHost,
       );
-      expect(
-        isExample15_1CheckDropped(pairR1.remote.address),
-        isTrue,
-      );
+      expect(isExample15_1CheckDropped(pairR1.remote.address), isTrue);
 
       final inProgressSet = markPairInProgress(
         set: initialized,
@@ -206,7 +209,9 @@ void main() {
 
       expect(
         outcome.checklistSet.checklists.first.pairs
-            .firstWhere((p) => p.remote.address.host == Example15_1Ipv4.agentLHost)
+            .firstWhere(
+              (p) => p.remote.address.host == Example15_1Ipv4.agentLHost,
+            )
             .state,
         PairState.failed,
       );
@@ -243,14 +248,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: set,
-        validListSet: const ValidListSet(),
-        localCandidates: local,
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: Example15_1Ipv4.rPub1,
-        responseDestination: Example15_1Ipv4.lPriv1,
+          pending: pending,
+          checklistSet: set,
+          validListSet: const ValidListSet(),
+          localCandidates: local,
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: Example15_1Ipv4.rPub1,
+          responseDestination: Example15_1Ipv4.lPriv1,
         ),
       );
 
@@ -279,11 +284,11 @@ void main() {
       final queue = TriggeredCheckQueue();
       final triggered = scheduleTriggeredCheck(
         TriggeredCheckSchedule(
-        checklistSet: set,
-        streamId: 's1',
-        pair: pairR2,
-        localRole: IceRole.controlled,
-        queue: queue,
+          checklistSet: set,
+          streamId: 's1',
+          pair: pairR2,
+          localRole: IceRole.controlled,
+          queue: queue,
         ),
       );
       final entry = queue.popEntry();
@@ -315,14 +320,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: triggeredSet,
-        validListSet: const ValidListSet(),
-        localCandidates: Example15_1Ipv4.localCandidatesR(),
-        localRole: IceRole.controlled,
-        responsePacket: response,
-        responseSource: Example15_1Ipv4.natPub1,
-        responseDestination: Example15_1Ipv4.rPub1,
+          pending: pending,
+          checklistSet: triggeredSet,
+          validListSet: const ValidListSet(),
+          localCandidates: Example15_1Ipv4.localCandidatesR(),
+          localRole: IceRole.controlled,
+          responsePacket: response,
+          responseSource: Example15_1Ipv4.natPub1,
+          responseDestination: Example15_1Ipv4.rPub1,
         ),
       );
 
@@ -371,14 +376,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: validListSet,
-        localCandidates: Example15_1Ipv4.localCandidatesL(),
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: Example15_1Ipv4.rPub1,
-        responseDestination: Example15_1Ipv4.natPub1,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: validListSet,
+          localCandidates: Example15_1Ipv4.localCandidatesL(),
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: Example15_1Ipv4.rPub1,
+          responseDestination: Example15_1Ipv4.natPub1,
         ),
       );
 

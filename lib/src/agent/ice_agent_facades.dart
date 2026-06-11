@@ -29,8 +29,10 @@ final class IceAgentBootstrapFacade {
   IceAgentState beginConnectivityChecks({
     required IceAgentState state,
     required Map<String, List<Candidate>> remoteByStream,
-  }) =>
-      beginAgentConnectivityChecks(state: state, remoteByStream: remoteByStream);
+  }) => beginAgentConnectivityChecks(
+    state: state,
+    remoteByStream: remoteByStream,
+  );
 }
 
 /// ICE restart и regather (§9).
@@ -40,31 +42,27 @@ final class IceAgentRestartFacade {
   IceAgentRestartResult perform({
     required IceAgentState state,
     IceAgentRestartOptions options = const IceAgentRestartOptions(),
-  }) =>
-      performAgentRestart(state: state, options: options);
+  }) => performAgentRestart(state: state, options: options);
 
   Future<IceAgentState> regatherCandidates({
     required IceAgentState state,
     required FullGatherInput input,
-  }) =>
-      regatherFullCandidates(state: state, input: input);
+  }) => regatherFullCandidates(state: state, input: input);
 
   IceAgentState regatherLiteCandidates({
     required IceAgentState state,
     required LiteGatherInput input,
-  }) =>
-      regatherLiteCandidatesAfterRestart(state: state, input: input);
+  }) => regatherLiteCandidatesAfterRestart(state: state, input: input);
 
   Future<IceAgentRestartResult> restartAndRegather({
     required IceAgentState state,
     IceAgentRestartOptions options = const IceAgentRestartOptions(),
     required FullGatherInput gatherInput,
-  }) =>
-      restartAndRegatherFull(
-        state: state,
-        options: options,
-        gatherInput: gatherInput,
-      );
+  }) => restartAndRegatherFull(
+    state: state,
+    options: options,
+    gatherInput: gatherInput,
+  );
 }
 
 /// Binding response client-side (§7.2.5).
@@ -74,30 +72,26 @@ final class IceAgentBindingFacade {
   IceAgentState applyBindingResponse({
     required IceAgentState state,
     required IceAgentBindingResponseInput input,
-  }) =>
-      applyAgentBindingResponse(state: state, input: input);
+  }) => applyAgentBindingResponse(state: state, input: input);
 
   IceAgentState applyBindingTimeout({
     required IceAgentState state,
     required PendingConnectivityCheck pending,
-  }) =>
-      applyAgentBindingTimeout(state: state, pending: pending);
+  }) => applyAgentBindingTimeout(state: state, pending: pending);
 
   CorrelatedBindingResponseInput? correlateBindingResponse(
     BindingCorrelationRequest request,
-  ) =>
-      correlateAgentBindingResponse(request);
+  ) => correlateAgentBindingResponse(request);
 
   IceAgentState applyCorrelatedBindingResponse({
     required IceAgentState state,
     required CorrelatedBindingResponseInput input,
     ConnectivityRtoTracker? rtoTracker,
-  }) =>
-      applyAgentCorrelatedBindingResponse(
-        state: state,
-        input: input,
-        rtoTracker: rtoTracker,
-      );
+  }) => applyAgentCorrelatedBindingResponse(
+    state: state,
+    input: input,
+    rtoTracker: rtoTracker,
+  );
 
   IceAgentState applyBindingIcmpFailure(AgentBindingIcmpFailureInput input) =>
       applyAgentBindingIcmpFailure(input);
@@ -112,13 +106,12 @@ final class IceAgentIncomingBindingFacade {
     required IncomingBindingContext context,
     ConnectivityChecker? checker,
     BindingResponseDscpProvider? dscpForResponse,
-  }) =>
-      handleAgentIncomingBinding(
-        state: state,
-        context: context,
-        checker: checker,
-        dscpForResponse: dscpForResponse,
-      );
+  }) => handleAgentIncomingBinding(
+    state: state,
+    context: context,
+    checker: checker,
+    dscpForResponse: dscpForResponse,
+  );
 }
 
 /// Scheduled checks и Ta/RTO (§6.1.4, §14).
@@ -131,31 +124,27 @@ final class IceAgentSchedulingFacade {
   IceAgentState markConnectivityCheckInProgress({
     required IceAgentState state,
     required ScheduledCheck scheduled,
-  }) =>
-      markAgentCheckInProgress(state: state, scheduled: scheduled);
+  }) => markAgentCheckInProgress(state: state, scheduled: scheduled);
 
   Future<IceAgentCheckOutcome?> runInitialConnectivityCheck(
     AgentConnectivityCheckInput input,
-  ) =>
-      runAgentInitialConnectivityCheckWithSync(input);
+  ) => runAgentInitialConnectivityCheckWithSync(input);
 
   Future<IceAgentTaTickResult> runTaConnectivityCheck(
     AgentConnectivityCheckInput input,
-  ) =>
-      runAgentTaConnectivityCheck(input);
+  ) => runAgentTaConnectivityCheck(input);
 
   IceAgentState applyRtoTimeouts({
     required IceAgentState state,
     required ConnectivityRtoTracker rtoTracker,
     required DateTime now,
     ConnectivityChecker? checker,
-  }) =>
-      applyAgentRtoTimeouts(
-        state: state,
-        rtoTracker: rtoTracker,
-        now: now,
-        inFlight: checker?.inFlight,
-      );
+  }) => applyAgentRtoTimeouts(
+    state: state,
+    rtoTracker: rtoTracker,
+    now: now,
+    inFlight: checker?.inFlight,
+  );
 }
 
 /// Data transport path (§12).
@@ -167,13 +156,12 @@ final class IceAgentTransportFacade {
     required String streamId,
     required int componentId,
     Set<String> iceOptions = const {},
-  }) =>
-      resolveAgentDataSendPath(
-        state: state,
-        streamId: streamId,
-        componentId: componentId,
-        iceOptions: iceOptions,
-      );
+  }) => resolveAgentDataSendPath(
+    state: state,
+    streamId: streamId,
+    componentId: componentId,
+    iceOptions: iceOptions,
+  );
 }
 
 /// Session lifecycle: checklist sync, keepalives (§6.1.3, §11).
@@ -183,13 +171,11 @@ final class IceAgentLifecycleFacade {
   IceAgentState onChecklistStateChanged({
     required IceAgentState state,
     required ChecklistSet checklistSet,
-  }) =>
-      onAgentChecklistStateChanged(state: state, checklistSet: checklistSet);
+  }) => onAgentChecklistStateChanged(state: state, checklistSet: checklistSet);
 
   KeepaliveTickResult tickKeepalives({
     required IceAgentState state,
     required KeepaliveManager manager,
     required DateTime now,
-  }) =>
-      tickAgentKeepalives(manager: manager, state: state, now: now);
+  }) => tickAgentKeepalives(manager: manager, state: state, now: now);
 }

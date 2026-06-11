@@ -306,8 +306,10 @@ void main() {
       );
 
       expect(set.totalPairs, 2);
-      expect(set.checklists.firstWhere((c) => c.streamId == 'video').pairs,
-          isEmpty);
+      expect(
+        set.checklists.firstWhere((c) => c.streamId == 'video').pairs,
+        isEmpty,
+      );
       expect(
         set.checklists.firstWhere((c) => c.streamId == 'audio').pairs.length,
         2,

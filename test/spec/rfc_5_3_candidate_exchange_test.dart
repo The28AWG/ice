@@ -43,10 +43,7 @@ void main() {
           ),
         ],
         implementation: IceImplementation.full,
-        credentials: IceCredentials(
-          usernameFragment: 'abc',
-          password: 'def',
-        ),
+        credentials: IceCredentials(usernameFragment: 'abc', password: 'def'),
         options: {IceParameters.ice2Option},
       );
 
@@ -68,10 +65,7 @@ void main() {
           ),
         ],
         implementation: IceImplementation.full,
-        credentials: IceCredentials(
-          usernameFragment: 'abc',
-          password: 'def',
-        ),
+        credentials: IceCredentials(usernameFragment: 'abc', password: 'def'),
       );
 
       expect(
@@ -154,10 +148,7 @@ void main() {
         foundation: 'h',
       );
 
-      expect(
-        requiredReceiveEndpoints([host]),
-        {host.address},
-      );
+      expect(requiredReceiveEndpoints([host]), {host.address});
     });
 
     test('relayed candidate requires base and relay address', () {
@@ -171,10 +162,7 @@ void main() {
         base: const TransportAddress(host: '10.0.0.5', port: 50000),
       );
 
-      expect(
-        requiredReceiveEndpoints([relay]),
-        {relay.address, relay.base},
-      );
+      expect(requiredReceiveEndpoints([relay]), {relay.address, relay.base});
     });
 
     test('isReceiveReadyAfterExchange true when all endpoints bound', () {
@@ -219,10 +207,7 @@ void main() {
         isFalse,
       );
       expect(
-        missingReceiveEndpoints(
-          localCandidates: [host],
-          listeningOn: const {},
-        ),
+        missingReceiveEndpoints(localCandidates: [host], listeningOn: const {}),
         [host.address],
       );
     });

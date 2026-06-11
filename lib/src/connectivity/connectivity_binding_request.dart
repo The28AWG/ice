@@ -26,16 +26,15 @@ final class ConnectivityBindingRequest {
     required IceCredentials remoteCredentials,
     required int tiebreaker,
     required Uint8List transactionId,
-  }) =>
-      ConnectivityBindingRequest(
-        pair: pair,
-        localRole: localRole,
-        localCredentials: localCredentials,
-        remoteCredentials: remoteCredentials,
-        tiebreaker: tiebreaker,
-        nominate: scheduled.nominate,
-        transactionId: transactionId,
-      );
+  }) => ConnectivityBindingRequest(
+    pair: pair,
+    localRole: localRole,
+    localCredentials: localCredentials,
+    remoteCredentials: remoteCredentials,
+    tiebreaker: tiebreaker,
+    nominate: scheduled.nominate,
+    transactionId: transactionId,
+  );
 
   final CandidatePair pair;
   final IceRole localRole;

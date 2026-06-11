@@ -193,7 +193,10 @@ ScheduledCheck? _pickWaitingFromChecklist({
     streamId: streamId,
     localRole: localRole,
   );
-  final waiting = pickHighestWaitingPair(state.set.checklists[index], localRole);
+  final waiting = pickHighestWaitingPair(
+    state.set.checklists[index],
+    localRole,
+  );
   if (waiting == null) {
     return null;
   }

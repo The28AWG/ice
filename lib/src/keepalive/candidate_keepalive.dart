@@ -10,8 +10,7 @@ bool shouldMaintainCandidateBinding({
       sessionState == IceSessionState.failed) {
     return false;
   }
-  return type == CandidateType.serverReflexive ||
-      type == CandidateType.relayed;
+  return type == CandidateType.serverReflexive || type == CandidateType.relayed;
 }
 
 /// Пора ли отправить refresh keepalive для кандидата.
@@ -19,5 +18,4 @@ bool shouldRefreshCandidateBinding({
   required DateTime lastRefreshAt,
   required DateTime now,
   required Duration refreshInterval,
-}) =>
-    now.difference(lastRefreshAt) >= refreshInterval;
+}) => now.difference(lastRefreshAt) >= refreshInterval;

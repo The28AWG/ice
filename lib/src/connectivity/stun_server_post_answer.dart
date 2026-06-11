@@ -28,7 +28,9 @@ StunServerBindingOutcome handleFullPostAnswerBinding(
     ),
     newLocalRole: input.roleChanged ? input.localRole : null,
     newTiebreaker: input.roleChanged ? input.tiebreaker : null,
-    newRemoteCandidates: remote.newPrflx != null ? [remote.newPrflx!] : const [],
+    newRemoteCandidates: remote.newPrflx != null
+        ? [remote.newPrflx!]
+        : const [],
     pendingNomination: triggered.pendingNomination,
     cancelledInProgressPairs: triggered.cancelledPairs,
   );

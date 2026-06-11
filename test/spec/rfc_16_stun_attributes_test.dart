@@ -55,64 +55,66 @@ void main() {
   });
 
   group('session tiebreaker', () {
-    test('same tiebreaker in multiple binding requests per session (§16.1 R5)',
-        () {
-      const tiebreaker = 0x0000000100000002;
-      final transactionId = Uint8List.fromList([
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-      ]);
-      final local = testCandidate(
-        host: '10.0.0.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'l',
-      );
-      final remote = testCandidate(
-        host: '192.0.2.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'r',
-      );
-      const credentials = IceCredentials(
-        usernameFragment: 'L',
-        password: 'pass',
-      );
-      const remoteCredentials = IceCredentials(
-        usernameFragment: 'R',
-        password: 'peer',
-      );
-      final request = ConnectivityBindingRequest(
-        pair: CandidatePair(local: local, remote: remote),
-        localRole: IceRole.controlling,
-        localCredentials: credentials,
-        remoteCredentials: remoteCredentials,
-        tiebreaker: tiebreaker,
-        transactionId: transactionId,
-      );
+    test(
+      'same tiebreaker in multiple binding requests per session (§16.1 R5)',
+      () {
+        const tiebreaker = 0x0000000100000002;
+        final transactionId = Uint8List.fromList([
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+        ]);
+        final local = testCandidate(
+          host: '10.0.0.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'l',
+        );
+        final remote = testCandidate(
+          host: '192.0.2.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'r',
+        );
+        const credentials = IceCredentials(
+          usernameFragment: 'L',
+          password: 'pass',
+        );
+        const remoteCredentials = IceCredentials(
+          usernameFragment: 'R',
+          password: 'peer',
+        );
+        final request = ConnectivityBindingRequest(
+          pair: CandidatePair(local: local, remote: remote),
+          localRole: IceRole.controlling,
+          localCredentials: credentials,
+          remoteCredentials: remoteCredentials,
+          tiebreaker: tiebreaker,
+          transactionId: transactionId,
+        );
 
-      final first = parseStunBindingRequest(
-        buildConnectivityBindingRequest(request),
-      );
-      final second = parseStunBindingRequest(
-        buildConnectivityBindingRequest(request),
-      );
+        final first = parseStunBindingRequest(
+          buildConnectivityBindingRequest(request),
+        );
+        final second = parseStunBindingRequest(
+          buildConnectivityBindingRequest(request),
+        );
 
-      expect(first?.tiebreaker, tiebreaker);
-      expect(second?.tiebreaker, tiebreaker);
-    });
+        expect(first?.tiebreaker, tiebreaker);
+        expect(second?.tiebreaker, tiebreaker);
+      },
+    );
   });
 
   group('§16.2 error codes', () {

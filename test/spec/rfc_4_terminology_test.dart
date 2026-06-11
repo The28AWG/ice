@@ -17,17 +17,20 @@ void main() {
       expect(checklist, isNot(isA<ValidList>()));
     });
 
-    test('Checklist carries stream state; ValidList carries nominated pairs', () {
-      const checklist = Checklist(
-        streamId: 's1',
-        pairs: [],
-        state: ChecklistState.running,
-      );
-      const valid = ValidList(pairs: []);
+    test(
+      'Checklist carries stream state; ValidList carries nominated pairs',
+      () {
+        const checklist = Checklist(
+          streamId: 's1',
+          pairs: [],
+          state: ChecklistState.running,
+        );
+        const valid = ValidList(pairs: []);
 
-      expect(checklist.state, ChecklistState.running);
-      expect(valid.pairs, isEmpty);
-    });
+        expect(checklist.state, ChecklistState.running);
+        expect(valid.pairs, isEmpty);
+      },
+    );
   });
 
   group('CandidatePair semantics', () {

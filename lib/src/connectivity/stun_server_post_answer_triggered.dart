@@ -41,18 +41,16 @@ PostAnswerTriggeredResult runPostAnswerTriggeredFlow({
     );
   }
 
-  return applyPostAnswerControlledNomination(
-    (
-      input: input,
-      triggered: PostAnswerTriggeredResult(
-        checklistSet: schedule.checklistSet,
-        validListSet: input.state.validListSet,
-        cancelledPairs: schedule.cancelledPairs,
-      ),
-      useCandidateNomination: schedule.useCandidateNomination,
-      scheduleOutcome: schedule.scheduleOutcome,
-      triggeredQueues: triggeredQueues,
-      triggeredPair: schedule.triggeredPair,
+  return applyPostAnswerControlledNomination((
+    input: input,
+    triggered: PostAnswerTriggeredResult(
+      checklistSet: schedule.checklistSet,
+      validListSet: input.state.validListSet,
+      cancelledPairs: schedule.cancelledPairs,
     ),
-  );
+    useCandidateNomination: schedule.useCandidateNomination,
+    scheduleOutcome: schedule.scheduleOutcome,
+    triggeredQueues: triggeredQueues,
+    triggeredPair: schedule.triggeredPair,
+  ));
 }

@@ -26,7 +26,8 @@ CandidatePair? findValidPairForNomination({
   required CandidatePair checklistPair,
 }) {
   for (final pair in validList.pairs) {
-    if (pair.local == checklistPair.local && pair.remote == checklistPair.remote) {
+    if (pair.local == checklistPair.local &&
+        pair.remote == checklistPair.remote) {
       return pair;
     }
   }

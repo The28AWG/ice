@@ -17,7 +17,10 @@ void main() {
 
   group('Foundation', () {
     test('rejects empty and too long values', () {
-      expect(() => Foundation.create(''), throwsA(isA<InvalidIceParametersException>()));
+      expect(
+        () => Foundation.create(''),
+        throwsA(isA<InvalidIceParametersException>()),
+      );
       expect(
         () => Foundation.create('x' * 33),
         throwsA(isA<InvalidIceParametersException>()),

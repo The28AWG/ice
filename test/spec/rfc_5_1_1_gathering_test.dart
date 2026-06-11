@@ -6,10 +6,7 @@ import 'package:test/test.dart';
 // RFC 8445 §5.1.1 — Gathering Candidates
 
 final class FakeGatherTransport implements GatherTransport {
-  FakeGatherTransport({
-    this.bindings = const {},
-    this.turnOutcomes = const {},
-  });
+  FakeGatherTransport({this.bindings = const {}, this.turnOutcomes = const {}});
 
   final Map<String, StunBindingGatherResult> bindings;
   final Map<String, TurnAllocateOutcome> turnOutcomes;
@@ -27,21 +24,18 @@ final class FakeGatherTransport implements GatherTransport {
 
   @override
   Future<({TurnAllocateOutcome outcome, TurnAllocateGatherResult? result})>
-      turnAllocate(TurnAllocateGatherRequest request) async {
+  turnAllocate(TurnAllocateGatherRequest request) async {
     callLog.add('allocate:${request.localBase.host}');
     final outcome =
         turnOutcomes[_key(request.localBase.host, request.turnServer.host)] ??
-            TurnAllocateOutcome.failed;
+        TurnAllocateOutcome.failed;
     if (outcome != TurnAllocateOutcome.success) {
       return (outcome: outcome, result: null);
     }
     return (
       outcome: outcome,
       result: TurnAllocateGatherResult(
-        mappedAddress: const TransportAddress(
-          host: '203.0.113.1',
-          port: 5000,
-        ),
+        mappedAddress: const TransportAddress(host: '203.0.113.1', port: 5000),
         relayedAddress: const TransportAddress(
           host: '198.51.100.1',
           port: 50000,
@@ -57,26 +51,19 @@ void main() {
 
   group('filterGatherableHosts', () {
     test('excludes deprecated IPv6 addresses (§5.1.1.1)', () {
-      expect(
-        filterGatherableHosts([
-          '::192.0.2.1',
-          'fec0::1',
-          '2001:db8::1',
-        ]),
-        ['2001:db8::1'],
-      );
+      expect(filterGatherableHosts(['::192.0.2.1', 'fec0::1', '2001:db8::1']), [
+        '2001:db8::1',
+      ]);
     });
 
     test('excludes IPv4-mapped unless ipv6-only app', () {
+      expect(filterGatherableHosts(['::ffff:192.0.2.1', '2001:db8::1']), [
+        '2001:db8::1',
+      ]);
       expect(
-        filterGatherableHosts(['::ffff:192.0.2.1', '2001:db8::1']),
-        ['2001:db8::1'],
-      );
-      expect(
-        filterGatherableHosts(
-          ['::ffff:192.0.2.1'],
-          policy: const HostGatherFilterPolicy(ipv6OnlyApp: true),
-        ),
+        filterGatherableHosts([
+          '::ffff:192.0.2.1',
+        ], policy: const HostGatherFilterPolicy(ipv6OnlyApp: true)),
         ['::ffff:192.0.2.1'],
       );
     });
@@ -160,26 +147,26 @@ void main() {
   group('isRelayedIdenticalToHost', () {
     test('discards identical relayed address', () {
       final host = testHost('10.0.0.1');
-      expect(
-        isRelayedIdenticalToHost(host.address, host),
-        isTrue,
-      );
+      expect(isRelayedIdenticalToHost(host.address, host), isTrue);
     });
   });
 
   group('gather STUN Binding (§5.1.1.2 R7)', () {
-    test('buildGatherStunBindingRequest is unauthenticated RFC 5389 Binding', () {
-      const txId = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-      final packet = buildGatherStunBindingRequest(
-        transactionId: Uint8List.fromList(txId),
-      );
+    test(
+      'buildGatherStunBindingRequest is unauthenticated RFC 5389 Binding',
+      () {
+        const txId = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        final packet = buildGatherStunBindingRequest(
+          transactionId: Uint8List.fromList(txId),
+        );
 
-      expect(packet.length, greaterThan(20));
-      expect(parseStunMessageClass(packet.first), StunClass.request);
-      final attrs = decodeStunAttributes(packet);
-      expect(attrs.containsKey(StunAttributeType.messageIntegrity), isFalse);
-      expect(attrs.containsKey(StunAttributeType.fingerprint), isTrue);
-    });
+        expect(packet.length, greaterThan(20));
+        expect(parseStunMessageClass(packet.first), StunClass.request);
+        final attrs = decodeStunAttributes(packet);
+        expect(attrs.containsKey(StunAttributeType.messageIntegrity), isFalse);
+        expect(attrs.containsKey(StunAttributeType.fingerprint), isTrue);
+      },
+    );
 
     test('parseGatherBindingMappedAddress accepts XOR-MAPPED-ADDRESS', () {
       const txId = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
@@ -188,10 +175,7 @@ void main() {
         mappedAddress: const TransportAddress(host: '203.0.113.1', port: 5000),
       );
 
-      expect(
-        parseGatherBindingMappedAddress(response)?.host,
-        '203.0.113.1',
-      );
+      expect(parseGatherBindingMappedAddress(response)?.host, '203.0.113.1');
     });
 
     test('parseGatherBindingMappedAddress accepts legacy MAPPED-ADDRESS', () {
@@ -201,10 +185,7 @@ void main() {
         mappedAddress: const TransportAddress(host: '203.0.113.2', port: 5001),
       );
 
-      expect(
-        parseGatherBindingMappedAddress(response)?.host,
-        '203.0.113.2',
-      );
+      expect(parseGatherBindingMappedAddress(response)?.host, '203.0.113.2');
     });
 
     test('ignores ALTERNATE-SERVER when mapped address present', () {
@@ -218,10 +199,7 @@ void main() {
         ),
       );
 
-      expect(
-        parseGatherBindingMappedAddress(response)?.host,
-        '203.0.113.3',
-      );
+      expect(parseGatherBindingMappedAddress(response)?.host, '203.0.113.3');
     });
   });
 

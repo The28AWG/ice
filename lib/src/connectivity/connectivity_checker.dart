@@ -15,21 +15,18 @@ final class ConnectivityChecker {
     ConnectivityCheckDscpProvider? dscpForCheck,
     InProgressCheckCancelledHandler? onInProgressCancelled,
     InFlightCheckRegistry? inFlight,
-  }) =>
-      ConnectivityChecker._(
-        deps: ConnectivityCheckerDeps(
-          send: send,
-          createTurnPermission: createTurnPermission,
-          dscpForCheck: dscpForCheck,
-          onInProgressCancelled: onInProgressCancelled,
-        ),
-        inFlight: inFlight,
-      );
+  }) => ConnectivityChecker._(
+    deps: ConnectivityCheckerDeps(
+      send: send,
+      createTurnPermission: createTurnPermission,
+      dscpForCheck: dscpForCheck,
+      onInProgressCancelled: onInProgressCancelled,
+    ),
+    inFlight: inFlight,
+  );
 
-  ConnectivityChecker._({
-    required this.deps,
-    InFlightCheckRegistry? inFlight,
-  }) : inFlight = inFlight ?? InFlightCheckRegistry();
+  ConnectivityChecker._({required this.deps, InFlightCheckRegistry? inFlight})
+    : inFlight = inFlight ?? InFlightCheckRegistry();
 
   final ConnectivityCheckerDeps deps;
   final InFlightCheckRegistry inFlight;

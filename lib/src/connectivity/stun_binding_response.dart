@@ -88,10 +88,7 @@ Uint8List _buildResponse({
     builder.add(attribute);
   }
   builder.add(
-    encodeStunAttribute(
-      StunAttributeType.messageIntegrity,
-      Uint8List(20),
-    ),
+    encodeStunAttribute(StunAttributeType.messageIntegrity, Uint8List(20)),
   );
 
   return finalizeStunResponseWithIntegrityAndFingerprint(
@@ -112,4 +109,3 @@ Uint8List _encodeErrorCode(int code, String reason) {
     ..add(reasonBytes);
   return value.toBytes();
 }
-

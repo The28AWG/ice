@@ -29,9 +29,7 @@ ChecklistSet applyPairStateTransition(PairStateTransition transition) {
       continue;
     }
     checklists.add(
-      checklist.copyWith(
-        pairs: _transitionPairs(checklist.pairs, transition),
-      ),
+      checklist.copyWith(pairs: _transitionPairs(checklist.pairs, transition)),
     );
   }
   return ChecklistSet(checklists: checklists);

@@ -15,7 +15,8 @@ PostAnswerTriggeredResult applyPostAnswerControlledNomination(
     TriggeredCheckOutcome scheduleOutcome,
     Map<String, TriggeredCheckQueue> triggeredQueues,
     CandidatePair triggeredPair,
-  }) args,
+  })
+  args,
 ) {
   final triggered = args.triggered;
   if (!args.useCandidateNomination || !args.scheduleOutcome.nothingToDo) {
@@ -42,6 +43,9 @@ PostAnswerTriggeredResult applyPostAnswerControlledNomination(
   return PostAnswerTriggeredResult(
     checklistSet: nominated.checklistSet,
     validListSet: nominated.validListSet,
-    cancelledPairs: [...triggered.cancelledPairs, ...nominated.cancelledInProgress],
+    cancelledPairs: [
+      ...triggered.cancelledPairs,
+      ...nominated.cancelledInProgress,
+    ],
   );
 }

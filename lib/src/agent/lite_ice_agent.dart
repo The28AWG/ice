@@ -26,13 +26,12 @@ final class LiteIceAgentState {
     IceImplementation? peerImplementation,
     IceSessionState? sessionState,
     bool? peerSupportsIce,
-  }) =>
-      LiteIceAgentState(
-        role: role ?? this.role,
-        peerImplementation: peerImplementation ?? this.peerImplementation,
-        sessionState: sessionState ?? this.sessionState,
-        peerSupportsIce: peerSupportsIce ?? this.peerSupportsIce,
-      );
+  }) => LiteIceAgentState(
+    role: role ?? this.role,
+    peerImplementation: peerImplementation ?? this.peerImplementation,
+    sessionState: sessionState ?? this.sessionState,
+    peerSupportsIce: peerSupportsIce ?? this.peerSupportsIce,
+  );
 
   bool get peerIsLite => peerImplementation == IceImplementation.lite;
 

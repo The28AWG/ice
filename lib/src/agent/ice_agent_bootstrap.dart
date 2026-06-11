@@ -47,7 +47,11 @@ IceAgentState createAgentInitialState(IceAgentConfig config) {
   final checklists = <Checklist>[];
   for (final streamId in config.streamIds) {
     checklists.add(
-      Checklist(streamId: streamId, pairs: const [], state: ChecklistState.running),
+      Checklist(
+        streamId: streamId,
+        pairs: const [],
+        state: ChecklistState.running,
+      ),
     );
   }
   final checklistSet = ChecklistSet(checklists: checklists);
@@ -91,10 +95,7 @@ IceAgentState beginAgentConnectivityChecks({
     );
   }
 
-  final set = buildChecklistSet(
-    streams: streams,
-    localRole: state.localRole,
-  );
+  final set = buildChecklistSet(streams: streams, localRole: state.localRole);
   final schedulerState = createCheckSchedulerState(set);
   return copyAgentState(
     state,

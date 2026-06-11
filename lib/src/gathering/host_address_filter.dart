@@ -37,10 +37,7 @@ bool isIpv6SiteLocal(String host) {
 }
 
 /// Privacy/temporary IPv6 по U/L bit IID (RFC 4941) или явной метке.
-bool isIpv6PrivacyHost(
-  String host, {
-  Set<String> knownPrivacy = const {},
-}) {
+bool isIpv6PrivacyHost(String host, {Set<String> knownPrivacy = const {}}) {
   if (knownPrivacy.contains(host)) {
     return true;
   }
@@ -199,11 +196,7 @@ List<int>? _expandIpv6WithEmbeddedIpv4(String host) {
   if (v6 == null || v6.length != 6) {
     return null;
   }
-  return [
-    ...v6,
-    (v4.first << 8) | v4[1],
-    (v4[2] << 8) | v4[3],
-  ];
+  return [...v6, (v4.first << 8) | v4[1], (v4[2] << 8) | v4[3]];
 }
 
 List<int>? _parseHextets(String part) {

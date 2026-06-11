@@ -9,21 +9,20 @@ import 'package:ice/src/connectivity/check_scheduler.dart';
 IceAgentState onAgentChecklistStateChanged({
   required IceAgentState state,
   required ChecklistSet checklistSet,
-}) =>
-    copyAgentState(
-      state,
-      AgentStateCopy(
-        lists: AgentListsCopy(
-          checklistSet: checklistSet,
-          schedulerState: CheckSchedulerState(
-            set: checklistSet,
-            triggeredQueues: state.triggeredQueues,
-            checklistIndex: state.schedulerState.checklistIndex,
-            initialCheckPerformed: state.schedulerState.initialCheckPerformed,
-          ),
-        ),
-        session: AgentSessionCopy(
-          sessionState: computeIceSessionState(checklistSet),
-        ),
+}) => copyAgentState(
+  state,
+  AgentStateCopy(
+    lists: AgentListsCopy(
+      checklistSet: checklistSet,
+      schedulerState: CheckSchedulerState(
+        set: checklistSet,
+        triggeredQueues: state.triggeredQueues,
+        checklistIndex: state.schedulerState.checklistIndex,
+        initialCheckPerformed: state.schedulerState.initialCheckPerformed,
       ),
-    );
+    ),
+    session: AgentSessionCopy(
+      sessionState: computeIceSessionState(checklistSet),
+    ),
+  ),
+);

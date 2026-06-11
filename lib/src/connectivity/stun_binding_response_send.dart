@@ -10,10 +10,4 @@ StunSendRequest buildBindingResponseSendRequest({
   required TransportAddress from,
   required TransportAddress to,
   IceDscpMarking? dscp,
-}) =>
-    StunSendRequest(
-      packet: packet,
-      from: from,
-      to: to,
-      dscp: dscp,
-    );
+}) => StunSendRequest(packet: packet, from: from, to: to, dscp: dscp);

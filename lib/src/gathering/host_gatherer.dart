@@ -28,10 +28,7 @@ final class HostGatherInput {
 
 /// Собирает host candidates (§5.1.1.1).
 List<Candidate> gatherHostCandidates(HostGatherInput input) {
-  final hosts = filterGatherableHosts(
-    input.hosts,
-    policy: input.hostFilter,
-  );
+  final hosts = filterGatherableHosts(input.hosts, policy: input.hostFilter);
   final componentIds = _resolveComponentIds(input);
 
   var localPref = 65535;

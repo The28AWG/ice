@@ -9,11 +9,7 @@ import 'package:ice/src/types/transport_address.dart';
 CandidatePair constructValidPair({
   required Candidate localCandidate,
   required Candidate remoteCandidate,
-}) =>
-    CandidatePair(
-      local: localCandidate,
-      remote: remoteCandidate,
-    );
+}) => CandidatePair(local: localCandidate, remote: remoteCandidate);
 
 /// Ищет пару в checklist set по local/remote кандидатам.
 ({String streamId, CandidatePair pair})? findPairInChecklistSet({

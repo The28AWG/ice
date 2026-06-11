@@ -128,10 +128,7 @@ void main() {
         ),
       );
 
-      expect(
-        nextComponentForNomination(ValidList(pairs: [pair])),
-        2,
-      );
+      expect(nextComponentForNomination(ValidList(pairs: [pair])), 2);
     });
 
     test('returns null when every component nominated', () {
@@ -319,7 +316,10 @@ void main() {
       );
 
       expect(outcome.checklistSet.checklists.first.pairs, hasLength(1));
-      expect(outcome.checklistSet.checklists.first.pairs.first.local.componentId, 2);
+      expect(
+        outcome.checklistSet.checklists.first.pairs.first.local.componentId,
+        2,
+      );
       expect(queues['s1']!.isEmpty, isTrue);
       expect(outcome.cancelledInProgress, hasLength(1));
     });
@@ -529,8 +529,16 @@ void main() {
       );
       final set = ChecklistSet(
         checklists: [
-          Checklist(streamId: 'audio', state: ChecklistState.running, pairs: []),
-          Checklist(streamId: 'video', state: ChecklistState.running, pairs: []),
+          Checklist(
+            streamId: 'audio',
+            state: ChecklistState.running,
+            pairs: [],
+          ),
+          Checklist(
+            streamId: 'video',
+            state: ChecklistState.running,
+            pairs: [],
+          ),
         ],
       );
       final validLists = ValidListSet(
@@ -561,10 +569,7 @@ void main() {
         ],
       );
 
-      expect(
-        computeSessionStateAfterNomination(set),
-        IceSessionState.running,
-      );
+      expect(computeSessionStateAfterNomination(set), IceSessionState.running);
     });
 
     test('session Completed when all checklists completed', () {

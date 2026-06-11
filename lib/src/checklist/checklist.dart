@@ -17,10 +17,9 @@ final class Checklist {
     String? streamId,
     List<CandidatePair>? pairs,
     ChecklistState? state,
-  }) =>
-      Checklist(
-        streamId: streamId ?? this.streamId,
-        pairs: pairs ?? this.pairs,
-        state: state ?? this.state,
-      );
+  }) => Checklist(
+    streamId: streamId ?? this.streamId,
+    pairs: pairs ?? this.pairs,
+    state: state ?? this.state,
+  );
 }

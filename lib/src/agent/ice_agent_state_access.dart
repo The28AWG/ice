@@ -30,10 +30,7 @@ IceAgentState copyAgentState(IceAgentState state, AgentStateCopy patch) =>
       preservedSelectedPairs: patch.preservedSelectedPairs,
     );
 
-IceAgentListsState _copyLists(
-  IceAgentListsState lists,
-  AgentListsCopy patch,
-) {
+IceAgentListsState _copyLists(IceAgentListsState lists, AgentListsCopy patch) {
   if (patch.checklistSet == null &&
       patch.validListSet == null &&
       patch.schedulerState == null &&
@@ -41,15 +38,15 @@ IceAgentListsState _copyLists(
     return lists;
   }
 
-  final nextScheduler = patch.schedulerState ??
+  final nextScheduler =
+      patch.schedulerState ??
       (patch.triggeredQueues == null
           ? lists.schedulerState
           : CheckSchedulerState(
               set: patch.checklistSet ?? lists.checklistSet,
               triggeredQueues: patch.triggeredQueues!,
               checklistIndex: lists.schedulerState.checklistIndex,
-              initialCheckPerformed:
-                  lists.schedulerState.initialCheckPerformed,
+              initialCheckPerformed: lists.schedulerState.initialCheckPerformed,
             ));
 
   return lists.copyWith(

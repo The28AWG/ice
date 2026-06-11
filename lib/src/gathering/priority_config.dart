@@ -18,11 +18,11 @@ final class TypePreferenceDefaults {
   static const recommended = TypePreferenceDefaults();
 
   int forType(CandidateType type) => switch (type) {
-        CandidateType.host => host,
-        CandidateType.peerReflexive => peerReflexive,
-        CandidateType.serverReflexive => serverReflexive,
-        CandidateType.relayed => relayed,
-      };
+    CandidateType.host => host,
+    CandidateType.peerReflexive => peerReflexive,
+    CandidateType.serverReflexive => serverReflexive,
+    CandidateType.relayed => relayed,
+  };
 
   /// MUST §5.1.2.1: prflx typePref > srflx typePref (работает в release).
   void validateOrdering() {

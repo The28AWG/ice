@@ -32,11 +32,7 @@ void main() {
     pair = CandidatePair(local: local, remote: remote);
     set = buildChecklistSet(
       streams: [
-        ChecklistStreamInput(
-          streamId: 's1',
-          local: [local],
-          remote: [remote],
-        ),
+        ChecklistStreamInput(streamId: 's1', local: [local], remote: [remote]),
       ],
       localRole: IceRole.controlling,
     );
@@ -68,14 +64,14 @@ void main() {
     final queue = TriggeredCheckQueue();
 
     final outcome = scheduleTriggeredCheck(
-        TriggeredCheckSchedule(
-      checklistSet: checklistSet,
-      streamId: 's1',
-      pair: succeeded,
-      localRole: IceRole.controlling,
-      queue: queue,
-        ),
-      );
+      TriggeredCheckSchedule(
+        checklistSet: checklistSet,
+        streamId: 's1',
+        pair: succeeded,
+        localRole: IceRole.controlling,
+        queue: queue,
+      ),
+    );
 
     expect(outcome.nothingToDo, isTrue);
     expect(queue.isEmpty, isTrue);
@@ -88,14 +84,14 @@ void main() {
     final queue = TriggeredCheckQueue();
 
     final outcome = scheduleTriggeredCheck(
-        TriggeredCheckSchedule(
-      checklistSet: checklistSet,
-      streamId: 's1',
-      pair: inProgress,
-      localRole: IceRole.controlling,
-      queue: queue,
-        ),
-      );
+      TriggeredCheckSchedule(
+        checklistSet: checklistSet,
+        streamId: 's1',
+        pair: inProgress,
+        localRole: IceRole.controlling,
+        queue: queue,
+      ),
+    );
 
     expect(outcome.cancelInProgress, isTrue);
     expect(queue.length, 1);
@@ -107,25 +103,24 @@ void main() {
 
   test('Failed pair re-evaluates checklist to Running', () {
     final failed = pair.copyWith(state: PairState.failed);
-    final checklist = set.checklists.first
-        .copyWith(pairs: [failed], state: ChecklistState.failed);
+    final checklist = set.checklists.first.copyWith(
+      pairs: [failed],
+      state: ChecklistState.failed,
+    );
     final checklistSet = ChecklistSet(checklists: [checklist]);
     final queue = TriggeredCheckQueue();
 
     final outcome = scheduleTriggeredCheck(
-        TriggeredCheckSchedule(
-      checklistSet: checklistSet,
-      streamId: 's1',
-      pair: failed,
-      localRole: IceRole.controlling,
-      queue: queue,
-        ),
-      );
-
-    expect(
-      outcome.checklistSet.checklists.first.state,
-      ChecklistState.running,
+      TriggeredCheckSchedule(
+        checklistSet: checklistSet,
+        streamId: 's1',
+        pair: failed,
+        localRole: IceRole.controlling,
+        queue: queue,
+      ),
     );
+
+    expect(outcome.checklistSet.checklists.first.state, ChecklistState.running);
     expect(
       outcome.checklistSet.checklists.first.pairs.first.state,
       PairState.waiting,
@@ -145,14 +140,14 @@ void main() {
     final queue = TriggeredCheckQueue();
 
     final outcome = scheduleTriggeredCheck(
-        TriggeredCheckSchedule(
-      checklistSet: set,
-      streamId: 's1',
-      pair: newPair,
-      localRole: IceRole.controlling,
-      queue: queue,
-        ),
-      );
+      TriggeredCheckSchedule(
+        checklistSet: set,
+        streamId: 's1',
+        pair: newPair,
+        localRole: IceRole.controlling,
+        queue: queue,
+      ),
+    );
 
     expect(outcome.checklistSet.checklists.first.pairs.length, 2);
     expect(queue.length, 1);
@@ -172,7 +167,9 @@ void main() {
       );
       agentState = IceAgent.bootstrap.beginConnectivityChecks(
         state: agentState,
-        remoteByStream: {'s1': [remote]},
+        remoteByStream: {
+          's1': [remote],
+        },
       );
 
       final inProgress = pair.copyWith(state: PairState.inProgress);
@@ -198,9 +195,20 @@ void main() {
         pair: inProgress,
         requestSource: local.base,
         requestDestination: remote.address,
-        transactionId: Uint8List.fromList(
-          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        ),
+        transactionId: Uint8List.fromList([
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+        ]),
         requestPriority: 1000,
       );
 
@@ -208,11 +216,7 @@ void main() {
       final inFlight = InFlightCheckRegistry();
       final t0 = DateTime.utc(2020, 1, 1);
 
-      tracker.register(
-        pending: pending,
-        checklistSet: checklistSet,
-        now: t0,
-      );
+      tracker.register(pending: pending, checklistSet: checklistSet, now: t0);
       inFlight
         ..register(pending)
         ..cancelPair(streamId: 's1', pair: inProgress);
@@ -244,9 +248,20 @@ void main() {
         pair: pair,
         requestSource: local.base,
         requestDestination: remote.address,
-        transactionId: Uint8List.fromList(
-          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        ),
+        transactionId: Uint8List.fromList([
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+        ]),
         requestPriority: 1000,
       );
       inFlight.register(pending);

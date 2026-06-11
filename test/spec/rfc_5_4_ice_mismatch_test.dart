@@ -21,10 +21,7 @@ void main() {
   group('dispatchIceMismatch', () {
     test('invokes handler with detected true', () {
       IceMismatchInfo? received;
-      dispatchIceMismatch(
-        (info) => received = info,
-        reason: 'address rewrite',
-      );
+      dispatchIceMismatch((info) => received = info, reason: 'address rewrite');
 
       expect(received?.detected, isTrue);
       expect(received?.reason, 'address rewrite');

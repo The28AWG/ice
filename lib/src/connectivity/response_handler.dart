@@ -58,15 +58,14 @@ BindingResponseOutcome handleBindingTimeout({
   required PendingConnectivityCheck pending,
   required ChecklistSet checklistSet,
   required ValidListSet validListSet,
-}) =>
-    applyBindingCheckFailure(
-      BindingCheckFailureContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: validListSet,
-        nominationFailure: _isNominationCheck(pending),
-      ),
-    );
+}) => applyBindingCheckFailure(
+  BindingCheckFailureContext(
+    pending: pending,
+    checklistSet: checklistSet,
+    validListSet: validListSet,
+    nominationFailure: _isNominationCheck(pending),
+  ),
+);
 
 /// Обрабатывает Binding response (§7.2.5).
 BindingResponseOutcome handleBindingResponse(BindingResponseContext ctx) {
@@ -122,11 +121,10 @@ BindingResponseOutcome _handleErrorResponse(
   return _fail(ctx);
 }
 
-bool _transactionMatches(BindingResponseContext ctx) =>
-    stunTransactionIdsEqual(
-      extractStunTransactionId(ctx.responsePacket),
-      ctx.pending.transactionId,
-    );
+bool _transactionMatches(BindingResponseContext ctx) => stunTransactionIdsEqual(
+  extractStunTransactionId(ctx.responsePacket),
+  ctx.pending.transactionId,
+);
 
 bool _authValid(BindingResponseContext ctx) {
   final password = ctx.remotePassword;
@@ -215,10 +213,7 @@ ChecklistSet _applyValidListStates(ChecklistSet set, ValidListSet validLists) {
   for (final checklist in set.checklists) {
     final validList = validLists.validListFor(checklist.streamId);
     checklists.add(
-      applyValidListChecklistState(
-        checklist: checklist,
-        validList: validList,
-      ),
+      applyValidListChecklistState(checklist: checklist, validList: validList),
     );
   }
   return ChecklistSet(checklists: checklists);

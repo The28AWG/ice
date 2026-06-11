@@ -16,19 +16,13 @@ abstract final class Example15_1Ipv4 {
   static const natPub1 = TransportAddress(host: natPublicHost, port: port);
 
   /// Host + srflx после gathering L (messages 1–4).
-  static List<Candidate> localCandidatesL() => [
-        _hostL(),
-        _srflxL(),
-      ];
+  static List<Candidate> localCandidatesL() => [_hostL(), _srflxL()];
 
   /// Host R; srflx ≡ host → redundant (messages 6–7).
   static List<Candidate> localCandidatesR() => [_hostR()];
 
   /// Candidate info от L к R (message 5).
-  static List<Candidate> remoteCandidatesFromL() => [
-        _hostL(),
-        _srflxL(),
-      ];
+  static List<Candidate> remoteCandidatesFromL() => [_hostL(), _srflxL()];
 
   /// Candidate info от R к L (message 8).
   static List<Candidate> remoteCandidatesFromR() => [_hostR()];

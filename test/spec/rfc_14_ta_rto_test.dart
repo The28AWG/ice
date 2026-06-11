@@ -26,10 +26,7 @@ void main() {
 
   group('computeGatheringRto', () {
     test('minimum 500ms', () {
-      expect(
-        computeGatheringRto(defaultTa, 1),
-        minRto,
-      );
+      expect(computeGatheringRto(defaultTa, 1), minRto);
     });
 
     test('scales with candidate count', () {
@@ -90,9 +87,20 @@ void main() {
         pair: pair,
         requestSource: local.base,
         requestDestination: remote.address,
-        transactionId: Uint8List.fromList(
-          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-        ),
+        transactionId: Uint8List.fromList([
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+        ]),
         requestPriority: 1000,
       );
       final pendingHigh = PendingConnectivityCheck(
@@ -100,9 +108,20 @@ void main() {
         pair: pair.copyWith(state: PairState.inProgress),
         requestSource: local.base,
         requestDestination: remote.address,
-        transactionId: Uint8List.fromList(
-          [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-        ),
+        transactionId: Uint8List.fromList([
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+        ]),
         requestPriority: 1000,
       );
 
@@ -128,16 +147,8 @@ void main() {
       );
 
       final tracker = ConnectivityRtoTracker(ta: defaultTa, totalChecks: 10)
-        ..register(
-          pending: pendingLow,
-          checklistSet: setLowActive,
-          now: t0,
-        )
-        ..register(
-          pending: pendingHigh,
-          checklistSet: setHighActive,
-          now: t0,
-        );
+        ..register(pending: pendingLow, checklistSet: setLowActive, now: t0)
+        ..register(pending: pendingHigh, checklistSet: setHighActive, now: t0);
 
       expect(
         tracker.collectExpired(t0.add(const Duration(milliseconds: 500))),

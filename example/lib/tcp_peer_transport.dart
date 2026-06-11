@@ -205,5 +205,6 @@ final class TcpPeerTransport implements PeerTransport {
     }
   }
 
-  String _peerKey(TransportAddress address) => '${address.host}:${address.port}';
+  String _peerKey(TransportAddress address) =>
+      '${address.host}:${address.port}';
 }

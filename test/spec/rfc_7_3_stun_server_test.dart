@@ -47,17 +47,19 @@ void main() {
       expect(result.sendError487, isTrue);
     });
 
-    test('controlling vs controlling: smaller tiebreaker switches to controlled',
-        () {
-      final result = detectServerRoleConflict(
-        localRole: IceRole.controlling,
-        localTiebreaker: 50,
-        requestRole: IceRole.controlling,
-        requestTiebreaker: 100,
-      );
-      expect(result.sendError487, isFalse);
-      expect(result.newRole, IceRole.controlled);
-    });
+    test(
+      'controlling vs controlling: smaller tiebreaker switches to controlled',
+      () {
+        final result = detectServerRoleConflict(
+          localRole: IceRole.controlling,
+          localTiebreaker: 50,
+          requestRole: IceRole.controlling,
+          requestTiebreaker: 100,
+        );
+        expect(result.sendError487, isFalse);
+        expect(result.newRole, IceRole.controlled);
+      },
+    );
   });
 
   group('handleIncomingBindingRequest', () {
@@ -279,93 +281,97 @@ void main() {
       expect(outcome, isNull);
     });
 
-    test('USE-CANDIDATE nominates valid pair when checklist pair Succeeded (§7.3.1.5)',
-        () {
-      const txId = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6];
-      final local = testCandidate(
-        host: '10.0.0.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'l',
-      );
-      final remote = testCandidate(
-        host: '192.0.2.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'r',
-      );
-      final pair = CandidatePair(
-        local: local,
-        remote: remote,
-        state: PairState.succeeded,
-      );
-      final set = ChecklistSet(
-        checklists: [
-          Checklist(streamId: 's1', pairs: [pair]),
-        ],
-      );
-      final validListSet = ValidListSet(
-        lists: {'s1': ValidList(pairs: [pair])},
-      );
+    test(
+      'USE-CANDIDATE nominates valid pair when checklist pair Succeeded (§7.3.1.5)',
+      () {
+        const txId = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6];
+        final local = testCandidate(
+          host: '10.0.0.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'l',
+        );
+        final remote = testCandidate(
+          host: '192.0.2.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'r',
+        );
+        final pair = CandidatePair(
+          local: local,
+          remote: remote,
+          state: PairState.succeeded,
+        );
+        final set = ChecklistSet(
+          checklists: [
+            Checklist(streamId: 's1', pairs: [pair]),
+          ],
+        );
+        final validListSet = ValidListSet(
+          lists: {
+            's1': ValidList(pairs: [pair]),
+          },
+        );
 
-      final request = buildConnectivityBindingRequest(
-        ConnectivityBindingRequest(
-          pair: CandidatePair(local: remote, remote: local),
-          localRole: IceRole.controlling,
-          localCredentials: const IceCredentials(
-            usernameFragment: 'R',
-            password: 'peerpass',
+        final request = buildConnectivityBindingRequest(
+          ConnectivityBindingRequest(
+            pair: CandidatePair(local: remote, remote: local),
+            localRole: IceRole.controlling,
+            localCredentials: const IceCredentials(
+              usernameFragment: 'R',
+              password: 'peerpass',
+            ),
+            remoteCredentials: const IceCredentials(
+              usernameFragment: 'L',
+              password: 'localpass',
+            ),
+            tiebreaker: 99,
+            nominate: true,
+            transactionId: Uint8List.fromList(txId),
           ),
-          remoteCredentials: const IceCredentials(
-            usernameFragment: 'L',
-            password: 'localpass',
-          ),
-          tiebreaker: 99,
-          nominate: true,
-          transactionId: Uint8List.fromList(txId),
-        ),
-      );
+        );
 
-      final queues = createTriggeredQueues(['s1']);
-      final outcome = handleIncomingBindingRequest(
-        context: IncomingBindingContext(
-          packet: request,
-          receivedOn: local.base,
-          sourceAddress: remote.address,
-          mappedAddress: remote.address,
-          streamId: 's1',
-          localRole: IceRole.controlled,
-          tiebreaker: 1,
-          localCredentials: const IceCredentials(
-            usernameFragment: 'L',
-            password: 'localpass',
+        final queues = createTriggeredQueues(['s1']);
+        final outcome = handleIncomingBindingRequest(
+          context: IncomingBindingContext(
+            packet: request,
+            receivedOn: local.base,
+            sourceAddress: remote.address,
+            mappedAddress: remote.address,
+            streamId: 's1',
+            localRole: IceRole.controlled,
+            tiebreaker: 1,
+            localCredentials: const IceCredentials(
+              usernameFragment: 'L',
+              password: 'localpass',
+            ),
+            remoteCredentials: const IceCredentials(
+              usernameFragment: 'R',
+              password: 'peerpass',
+            ),
+            peerAnswerReceived: true,
           ),
-          remoteCredentials: const IceCredentials(
-            usernameFragment: 'R',
-            password: 'peerpass',
+          state: StunServerState(
+            checklistSet: set,
+            triggeredQueues: queues,
+            localCandidates: [local],
+            remoteCandidates: [remote],
+            validListSet: validListSet,
           ),
-          peerAnswerReceived: true,
-        ),
-        state: StunServerState(
-          checklistSet: set,
-          triggeredQueues: queues,
-          localCandidates: [local],
-          remoteCandidates: [remote],
-          validListSet: validListSet,
-        ),
-      );
+        );
 
-      expect(outcome, isNotNull);
-      expect(queues['s1']!.isEmpty, isTrue);
-      final valid = outcome!.state.validListSet.validListFor('s1');
-      expect(valid.pairs.single.nominated, isTrue);
-      expect(
-        outcome.state.checklistSet.checklists.single.state,
-        ChecklistState.completed,
-      );
-    });
+        expect(outcome, isNotNull);
+        expect(queues['s1']!.isEmpty, isTrue);
+        final valid = outcome!.state.validListSet.validListFor('s1');
+        expect(valid.pairs.single.nominated, isTrue);
+        expect(
+          outcome.state.checklistSet.checklists.single.state,
+          ChecklistState.completed,
+        );
+      },
+    );
 
     test('USE-CANDIDATE enqueues pending controlled nomination (§7.3.1.5)', () {
       const txId = [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7];

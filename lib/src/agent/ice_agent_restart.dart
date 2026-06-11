@@ -40,7 +40,11 @@ IceAgentRestartResult performAgentRestart({
 }) {
   final outcome = performIceRestart(_restartInput(state, options));
   return IceAgentRestartResult(
-    state: _stateAfterAgentRestart(state: state, outcome: outcome, options: options),
+    state: _stateAfterAgentRestart(
+      state: state,
+      outcome: outcome,
+      options: options,
+    ),
     cancelledInProgress: outcome.cancelledInProgress,
   );
 }
@@ -73,28 +77,27 @@ IceAgentState _stateAfterAgentRestart({
   required IceAgentState state,
   required IceRestartOutcome outcome,
   required IceAgentRestartOptions options,
-}) =>
-    copyAgentState(
-      state,
-      AgentStateCopy(
-        lists: AgentListsCopy(
-          checklistSet: outcome.checklistSet,
-          validListSet: outcome.validListSet,
-          triggeredQueues: outcome.triggeredQueues,
-          schedulerState: outcome.schedulerState,
-        ),
-        session: AgentSessionCopy(
-          localCredentials: outcome.newCredentials,
-          localRole: outcome.localRole,
-          tiebreaker: outcome.newTiebreaker,
-          localImplementation:
-              options.newLocalImplementation ?? state.localImplementation,
-          sessionState: outcome.sessionState,
-        ),
-        preservedSelectedPairs: outcome.preservedSelectedPairs,
-        remoteCandidatesByStream: const {},
-      ),
-    );
+}) => copyAgentState(
+  state,
+  AgentStateCopy(
+    lists: AgentListsCopy(
+      checklistSet: outcome.checklistSet,
+      validListSet: outcome.validListSet,
+      triggeredQueues: outcome.triggeredQueues,
+      schedulerState: outcome.schedulerState,
+    ),
+    session: AgentSessionCopy(
+      localCredentials: outcome.newCredentials,
+      localRole: outcome.localRole,
+      tiebreaker: outcome.newTiebreaker,
+      localImplementation:
+          options.newLocalImplementation ?? state.localImplementation,
+      sessionState: outcome.sessionState,
+    ),
+    preservedSelectedPairs: outcome.preservedSelectedPairs,
+    remoteCandidatesByStream: const {},
+  ),
+);
 
 /// Re-gather full local candidates после restart (§9).
 Future<IceAgentState> regatherFullCandidates({

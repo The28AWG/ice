@@ -25,14 +25,13 @@ final class CandidatePair {
     PairState? state,
     bool? nominated,
     bool? isDefault,
-  }) =>
-      CandidatePair(
-        local: local ?? this.local,
-        remote: remote ?? this.remote,
-        state: state ?? this.state,
-        nominated: nominated ?? this.nominated,
-        isDefault: isDefault ?? this.isDefault,
-      );
+  }) => CandidatePair(
+    local: local ?? this.local,
+    remote: remote ?? this.remote,
+    state: state ?? this.state,
+    nominated: nominated ?? this.nominated,
+    isDefault: isDefault ?? this.isDefault,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -45,6 +44,5 @@ final class CandidatePair {
           isDefault == other.isDefault;
 
   @override
-  int get hashCode =>
-      Object.hash(local, remote, state, nominated, isDefault);
+  int get hashCode => Object.hash(local, remote, state, nominated, isDefault);
 }

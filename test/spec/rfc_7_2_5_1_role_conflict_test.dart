@@ -8,54 +8,57 @@ import '../fixtures/candidate_fixtures.dart';
 // RFC 8445 §7.2.5.1 — Role Conflict
 
 void main() {
-  test('487 switches controlling to controlled and enqueues triggered pair', () {
-    final local = testCandidate(
-      host: '10.0.0.1',
-      port: 5000,
-      componentId: 1,
-      priority: 300,
-      foundation: 'l',
-    );
-    final remote = testCandidate(
-      host: '192.0.2.1',
-      port: 5000,
-      componentId: 1,
-      priority: 300,
-      foundation: 'r',
-    );
-    final pair = CandidatePair(
-      local: local,
-      remote: remote,
-      state: PairState.inProgress,
-    );
-    final set = ChecklistSet(
-      checklists: [
-        Checklist(streamId: 's1', pairs: [pair]),
-      ],
-    );
-    final pending = PendingConnectivityCheck(
-      streamId: 's1',
-      pair: pair,
-      requestSource: local.base,
-      requestDestination: remote.address,
-      transactionId: Uint8List(12),
-      requestPriority: 1000,
-    );
+  test(
+    '487 switches controlling to controlled and enqueues triggered pair',
+    () {
+      final local = testCandidate(
+        host: '10.0.0.1',
+        port: 5000,
+        componentId: 1,
+        priority: 300,
+        foundation: 'l',
+      );
+      final remote = testCandidate(
+        host: '192.0.2.1',
+        port: 5000,
+        componentId: 1,
+        priority: 300,
+        foundation: 'r',
+      );
+      final pair = CandidatePair(
+        local: local,
+        remote: remote,
+        state: PairState.inProgress,
+      );
+      final set = ChecklistSet(
+        checklists: [
+          Checklist(streamId: 's1', pairs: [pair]),
+        ],
+      );
+      final pending = PendingConnectivityCheck(
+        streamId: 's1',
+        pair: pair,
+        requestSource: local.base,
+        requestDestination: remote.address,
+        transactionId: Uint8List(12),
+        requestPriority: 1000,
+      );
 
-    final outcome = handleRoleConflictResponse(
-      pending: pending,
-      checklistSet: set,
-      localRole: IceRole.controlling,
-    );
+      final outcome = handleRoleConflictResponse(
+        pending: pending,
+        checklistSet: set,
+        localRole: IceRole.controlling,
+      );
 
-    expect(outcome.newRole, IceRole.controlled);
-    expect(outcome.newTiebreaker, isNonZero);
-    expect(outcome.triggeredPair.state, PairState.waiting);
-    expect(
-      outcome.checklistSet.checklists.first.pairs.first.state,
-      PairState.waiting,
-    );
-  });
+      expect(outcome.newRole, IceRole.controlled);
+      expect(outcome.newTiebreaker, isNonZero);
+      expect(outcome.triggeredPair.state, PairState.waiting);
+      expect(
+        outcome.checklistSet.checklists.first.pairs.first.state,
+        PairState.waiting,
+      );
+    },
+  );
 
   test('reorders checklist pairs after role switch (§7.2.5.1)', () {
     final lowPriorityLocal = testCandidate(
@@ -160,13 +163,7 @@ void main() {
   });
 
   test('switchRoleAfterConflict toggles role', () {
-    expect(
-      switchRoleAfterConflict(IceRole.controlling),
-      IceRole.controlled,
-    );
-    expect(
-      switchRoleAfterConflict(IceRole.controlled),
-      IceRole.controlling,
-    );
+    expect(switchRoleAfterConflict(IceRole.controlling), IceRole.controlled);
+    expect(switchRoleAfterConflict(IceRole.controlled), IceRole.controlling);
   });
 }

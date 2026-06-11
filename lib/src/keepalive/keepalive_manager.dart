@@ -5,9 +5,8 @@ import 'package:ice/src/types/ice_session_state.dart';
 
 /// Менеджер STUN keepalives (§11).
 final class KeepaliveManager {
-  KeepaliveManager({
-    KeepaliveConfig config = const KeepaliveConfig(),
-  }) : _tr = config.resolvedTr();
+  KeepaliveManager({KeepaliveConfig config = const KeepaliveConfig()})
+    : _tr = config.resolvedTr();
 
   final Duration _tr;
   final Map<String, DateTime> _lastPacketAt = {};

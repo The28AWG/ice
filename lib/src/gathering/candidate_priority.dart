@@ -15,9 +15,8 @@ int computeCandidatePriority({
   TypePreferenceDefaults.validateLocalPreference(localPreference);
   TypePreferenceDefaults.validateComponentId(componentId);
 
-  final priority = (typePreference << 24) +
-      (localPreference << 8) +
-      (256 - componentId);
+  final priority =
+      (typePreference << 24) + (localPreference << 8) + (256 - componentId);
 
   if (priority < 1 || priority > 0x7FFFFFFF) {
     throw InvalidPriorityException(

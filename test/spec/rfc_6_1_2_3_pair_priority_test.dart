@@ -94,7 +94,10 @@ void main() {
         localRole: IceRole.controlling,
       );
 
-      expect(priority, (_exampleHostPriority << 32) + (_exampleHostPriority << 1));
+      expect(
+        priority,
+        (_exampleHostPriority << 32) + (_exampleHostPriority << 1),
+      );
     });
 
     test('R1 pair priority exceeds R2 when R is controlled', () {
@@ -124,8 +127,10 @@ void main() {
         localRole: IceRole.controlled,
       );
 
-      expect(set.checklists.first.pairs.first.remote.address.host,
-          Example15_1Ipv4.agentLHost);
+      expect(
+        set.checklists.first.pairs.first.remote.address.host,
+        Example15_1Ipv4.agentLHost,
+      );
     });
   });
 

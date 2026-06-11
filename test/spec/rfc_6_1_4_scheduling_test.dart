@@ -113,69 +113,72 @@ void main() {
       expect(waiting.state, PairState.waiting);
     });
 
-    test('advances to next Running checklist in same pick (§6.1.4.2 шаг 4)', () {
-      final local1 = testCandidate(
-        host: '10.0.0.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'l1',
-      );
-      final remote1 = testCandidate(
-        host: '192.0.2.1',
-        port: 5000,
-        componentId: 1,
-        priority: 300,
-        foundation: 'r1',
-      );
-      final local2 = testCandidate(
-        host: '10.0.0.2',
-        port: 5001,
-        componentId: 1,
-        priority: 200,
-        foundation: 'l2',
-      );
-      final remote2 = testCandidate(
-        host: '192.0.2.2',
-        port: 5001,
-        componentId: 1,
-        priority: 200,
-        foundation: 'r2',
-      );
-      final set = ChecklistSet(
-        checklists: [
-          Checklist(
-            streamId: 's1',
-            pairs: [
-              CandidatePair(
-                local: local1,
-                remote: remote1,
-                state: PairState.succeeded,
-              ),
-            ],
-          ),
-          Checklist(
-            streamId: 's2',
-            pairs: [
-              CandidatePair(
-                local: local2,
-                remote: remote2,
-                state: PairState.waiting,
-              ),
-            ],
-          ),
-        ],
-      );
-      final state = createCheckSchedulerState(set);
+    test(
+      'advances to next Running checklist in same pick (§6.1.4.2 шаг 4)',
+      () {
+        final local1 = testCandidate(
+          host: '10.0.0.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'l1',
+        );
+        final remote1 = testCandidate(
+          host: '192.0.2.1',
+          port: 5000,
+          componentId: 1,
+          priority: 300,
+          foundation: 'r1',
+        );
+        final local2 = testCandidate(
+          host: '10.0.0.2',
+          port: 5001,
+          componentId: 1,
+          priority: 200,
+          foundation: 'l2',
+        );
+        final remote2 = testCandidate(
+          host: '192.0.2.2',
+          port: 5001,
+          componentId: 1,
+          priority: 200,
+          foundation: 'r2',
+        );
+        final set = ChecklistSet(
+          checklists: [
+            Checklist(
+              streamId: 's1',
+              pairs: [
+                CandidatePair(
+                  local: local1,
+                  remote: remote1,
+                  state: PairState.succeeded,
+                ),
+              ],
+            ),
+            Checklist(
+              streamId: 's2',
+              pairs: [
+                CandidatePair(
+                  local: local2,
+                  remote: remote2,
+                  state: PairState.waiting,
+                ),
+              ],
+            ),
+          ],
+        );
+        final state = createCheckSchedulerState(set);
 
-      final scheduled = pickNextScheduledCheck(
-        state: state,
-        localRole: IceRole.controlling,
-      );
+        final scheduled = pickNextScheduledCheck(
+          state: state,
+          localRole: IceRole.controlling,
+        );
 
-      expect(scheduled?.streamId, 's2');
-      expect(scheduled?.pair.local.address.host, '10.0.0.2');
-    });
+        expect(scheduled?.streamId, 's2');
+        expect(scheduled?.pair.local.address.host, '10.0.0.2');
+      },
+    );
 
     test('round-robin rotates Running checklists (§6.1.4.2)', () {
       final local1 = testCandidate(
@@ -345,10 +348,7 @@ void main() {
         localRole: IceRole.controlling,
       );
 
-      expect(
-        updated.checklists[1].pairs.first.state,
-        PairState.waiting,
-      );
+      expect(updated.checklists[1].pairs.first.state, PairState.waiting);
     });
   });
 

@@ -50,20 +50,14 @@ List<List<int>> buildIceStunAttributes(IceBindingAttributes attrs) {
 
   if (attrs.role == IceRole.controlling) {
     attributes.add(
-      encodeUint64Attribute(
-        StunAttributeType.iceControlling,
-        attrs.tiebreaker,
-      ),
+      encodeUint64Attribute(StunAttributeType.iceControlling, attrs.tiebreaker),
     );
     if (attrs.nominate) {
       attributes.add(encodeEmptyAttribute(StunAttributeType.useCandidate));
     }
   } else {
     attributes.add(
-      encodeUint64Attribute(
-        StunAttributeType.iceControlled,
-        attrs.tiebreaker,
-      ),
+      encodeUint64Attribute(StunAttributeType.iceControlled, attrs.tiebreaker),
     );
   }
 

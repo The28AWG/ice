@@ -66,10 +66,7 @@ CandidatePair? _pickByPriorityThenLowestComponent(
 }
 
 /// Выбирает Waiting-пару с наивысшим priority (§6.1.4.2 шаг 3).
-CandidatePair? pickHighestWaitingPair(
-  Checklist checklist,
-  IceRole localRole,
-) {
+CandidatePair? pickHighestWaitingPair(Checklist checklist, IceRole localRole) {
   final waiting = <CandidatePair>[];
   for (final pair in checklist.pairs) {
     if (pair.state == PairState.waiting) {
@@ -134,32 +131,30 @@ ChecklistSet markPairInProgress({
   required ChecklistSet set,
   required String streamId,
   required CandidatePair target,
-}) =>
-    applyPairStateTransition(
-      PairStateTransition(
-        set: set,
-        streamId: streamId,
-        target: target,
-        newState: PairState.inProgress,
-        expectedState: PairState.waiting,
-      ),
-    );
+}) => applyPairStateTransition(
+  PairStateTransition(
+    set: set,
+    streamId: streamId,
+    target: target,
+    newState: PairState.inProgress,
+    expectedState: PairState.waiting,
+  ),
+);
 
 /// Waiting → In-Progress при отправке check (§6.1.2.6).
 ChecklistSet onCheckSent({
   required ChecklistSet set,
   required String streamId,
   required CandidatePair target,
-}) =>
-    applyPairStateTransition(
-      PairStateTransition(
-        set: set,
-        streamId: streamId,
-        target: target,
-        newState: PairState.inProgress,
-        expectedState: PairState.waiting,
-      ),
-    );
+}) => applyPairStateTransition(
+  PairStateTransition(
+    set: set,
+    streamId: streamId,
+    target: target,
+    newState: PairState.inProgress,
+    expectedState: PairState.waiting,
+  ),
+);
 
 /// Переводит пару в Succeeded без проверки предыдущего state (§7.2.5.3.3).
 ChecklistSet markPairSucceeded({
@@ -203,16 +198,15 @@ ChecklistSet onCheckFailed({
   required ChecklistSet set,
   required String streamId,
   required CandidatePair target,
-}) =>
-    applyPairStateTransition(
-      PairStateTransition(
-        set: set,
-        streamId: streamId,
-        target: target,
-        newState: PairState.failed,
-        expectedState: PairState.inProgress,
-      ),
-    );
+}) => applyPairStateTransition(
+  PairStateTransition(
+    set: set,
+    streamId: streamId,
+    target: target,
+    newState: PairState.failed,
+    expectedState: PairState.inProgress,
+  ),
+);
 
 /// Unfreeze одну Frozen пару per foundation (§6.1.4.2 шаг 2).
 ChecklistSet unfreezeNextPairForFoundation({
@@ -253,8 +247,7 @@ bool _hasWaitingOrInProgressForFoundation(
     if (computePairFoundation(pair) != foundation) {
       continue;
     }
-    if (pair.state == PairState.waiting ||
-        pair.state == PairState.inProgress) {
+    if (pair.state == PairState.waiting || pair.state == PairState.inProgress) {
       return true;
     }
   }

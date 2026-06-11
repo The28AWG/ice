@@ -75,10 +75,9 @@ IceAgentState _stateAfterBindingOutcome(_BindingOutcomeApply input) {
 List<Candidate> _mergeLocalCandidates(
   IceAgentState state,
   BindingResponseOutcome outcome,
-) =>
-    outcome.newLocalCandidates.isEmpty
-        ? state.localCandidates
-        : [...state.localCandidates, ...outcome.newLocalCandidates];
+) => outcome.newLocalCandidates.isEmpty
+    ? state.localCandidates
+    : [...state.localCandidates, ...outcome.newLocalCandidates];
 
 ChecklistSet _checklistAfterRoleChange({
   required IceAgentState state,
@@ -91,7 +90,8 @@ ChecklistSet _checklistAfterRoleChange({
   return resortChecklistSetForRole(set: outcome.checklistSet, localRole: role);
 }
 
-({ChecklistSet checklistSet, ValidListSet validListSet}) _applyNominationIfNeeded({
+({ChecklistSet checklistSet, ValidListSet validListSet})
+_applyNominationIfNeeded({
   required BindingResponseOutcome outcome,
   required ChecklistSet checklistSet,
   required ValidListSet validListSet,

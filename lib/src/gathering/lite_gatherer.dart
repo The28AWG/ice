@@ -8,11 +8,7 @@ import 'package:ice/src/types/foundation.dart';
 import 'package:ice/src/types/transport_protocol.dart';
 
 /// IP stack профиль lite-хоста (§5.2).
-enum LiteIpStack {
-  ipv4Only,
-  ipv6Only,
-  dual,
-}
+enum LiteIpStack { ipv4Only, ipv6Only, dual }
 
 /// Вход lite gathering (§5.2).
 final class LiteGatherInput {
@@ -90,10 +86,7 @@ int liteLocalPreferenceForHost(String host, LiteIpStack stack) {
 
 /// Собирает host candidates для lite (§5.2).
 LiteGatherResult gatherLiteCandidates(LiteGatherInput input) {
-  final filtered = filterGatherableHosts(
-    input.hosts,
-    policy: input.hostFilter,
-  );
+  final filtered = filterGatherableHosts(input.hosts, policy: input.hostFilter);
   final selected = selectLiteHostsPerFamily(filtered);
   final foundations = assignLiteFoundations(selected);
 
@@ -143,7 +136,8 @@ Candidate? selectLiteDefaultCandidate({
 
   if (ipStack == LiteIpStack.dual) {
     for (final candidate in forComponent) {
-      final isIpv4 = addressFamily(candidate.address.host) == AddressFamily.ipv4;
+      final isIpv4 =
+          addressFamily(candidate.address.host) == AddressFamily.ipv4;
       if (preferIpv4 && isIpv4) {
         return candidate;
       }

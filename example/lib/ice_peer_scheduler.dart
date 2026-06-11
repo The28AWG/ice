@@ -74,8 +74,7 @@ Future<void> _runInitialCheck({
   required IcePeerSchedulerContext context,
   required AgentConnectivityCheckInput input,
 }) async {
-  final initial =
-      await IceAgent.scheduling.runInitialConnectivityCheck(input);
+  final initial = await IceAgent.scheduling.runInitialConnectivityCheck(input);
   if (initial != null) {
     context.setState(initial.state);
   }

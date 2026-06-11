@@ -46,20 +46,19 @@ final class IceAgentState {
     List<Candidate>? localCandidates,
     Map<String, List<Candidate>>? remoteCandidatesByStream,
     PreservedSelectedPairs? preservedSelectedPairs,
-  }) =>
-      IceAgentState(
-        lists: lists ?? this.lists,
-        localCredentials: localCredentials ?? this.localCredentials,
-        localRole: localRole ?? this.localRole,
-        tiebreaker: tiebreaker ?? this.tiebreaker,
-        localImplementation: localImplementation ?? this.localImplementation,
-        peerImplementation: peerImplementation ?? this.peerImplementation,
-        isInitiator: isInitiator ?? this.isInitiator,
-        sessionState: sessionState ?? this.sessionState,
-        localCandidates: localCandidates ?? this.localCandidates,
-        remoteCandidatesByStream:
-            remoteCandidatesByStream ?? this.remoteCandidatesByStream,
-        preservedSelectedPairs:
-            preservedSelectedPairs ?? this.preservedSelectedPairs,
-      );
+  }) => IceAgentState(
+    lists: lists ?? this.lists,
+    localCredentials: localCredentials ?? this.localCredentials,
+    localRole: localRole ?? this.localRole,
+    tiebreaker: tiebreaker ?? this.tiebreaker,
+    localImplementation: localImplementation ?? this.localImplementation,
+    peerImplementation: peerImplementation ?? this.peerImplementation,
+    isInitiator: isInitiator ?? this.isInitiator,
+    sessionState: sessionState ?? this.sessionState,
+    localCandidates: localCandidates ?? this.localCandidates,
+    remoteCandidatesByStream:
+        remoteCandidatesByStream ?? this.remoteCandidatesByStream,
+    preservedSelectedPairs:
+        preservedSelectedPairs ?? this.preservedSelectedPairs,
+  );
 }

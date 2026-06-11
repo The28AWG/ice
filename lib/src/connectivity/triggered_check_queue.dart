@@ -73,9 +73,7 @@ final class TriggeredCheckQueue {
 }
 
 /// Создаёт пустые triggered-очереди для каждого checklist.
-Map<String, TriggeredCheckQueue> createTriggeredQueues(
-  List<String> streamIds,
-) {
+Map<String, TriggeredCheckQueue> createTriggeredQueues(List<String> streamIds) {
   final queues = <String, TriggeredCheckQueue>{};
   for (final streamId in streamIds) {
     queues[streamId] = TriggeredCheckQueue();

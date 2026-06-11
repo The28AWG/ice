@@ -20,10 +20,7 @@ final class TurnServerTarget extends GatherServerTarget {
 
 /// Элемент очереди gathering (§5.1.1.2).
 final class GatherWorkItem {
-  const GatherWorkItem({
-    required this.hostCandidate,
-    required this.server,
-  });
+  const GatherWorkItem({required this.hostCandidate, required this.server});
 
   final Candidate hostCandidate;
   final GatherServerTarget server;
@@ -52,18 +49,16 @@ List<GatherWorkItem> planGatherWork(GatherWorkPlan plan) {
   for (final host in plan.hostCandidates) {
     if (plan.gatherStun) {
       for (final server in plan.stunServers) {
-        work.add(GatherWorkItem(
-          hostCandidate: host,
-          server: StunServerTarget(server),
-        ));
+        work.add(
+          GatherWorkItem(hostCandidate: host, server: StunServerTarget(server)),
+        );
       }
     }
     if (plan.gatherTurn) {
       for (final server in plan.turnServers) {
-        work.add(GatherWorkItem(
-          hostCandidate: host,
-          server: TurnServerTarget(server),
-        ));
+        work.add(
+          GatherWorkItem(hostCandidate: host, server: TurnServerTarget(server)),
+        );
       }
     }
   }

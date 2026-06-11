@@ -11,9 +11,8 @@ import 'package:ice/src/types/ice_role.dart';
 import 'package:ice/src/types/transport_address.dart';
 
 /// DSCP для Binding response — тот же, что на data (§7.3).
-typedef BindingResponseDscpProvider = IceDscpMarking? Function(
-  IncomingBindingContext context,
-);
+typedef BindingResponseDscpProvider =
+    IceDscpMarking? Function(IncomingBindingContext context);
 
 /// Контекст входящего Binding request (§7.3).
 final class IncomingBindingContext {

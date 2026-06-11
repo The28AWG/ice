@@ -1,8 +1,5 @@
 /// Семейство IP-адреса для правил pairing (§6.1.2.2).
-enum AddressFamily {
-  ipv4,
-  ipv6,
-}
+enum AddressFamily { ipv4, ipv6 }
 
 /// Определяет семейство адреса по строковому представлению.
 AddressFamily addressFamily(String host) {

@@ -22,10 +22,9 @@ final class IceAgentListsState {
     ChecklistSet? checklistSet,
     ValidListSet? validListSet,
     CheckSchedulerState? schedulerState,
-  }) =>
-      IceAgentListsState(
-        checklistSet: checklistSet ?? this.checklistSet,
-        validListSet: validListSet ?? this.validListSet,
-        schedulerState: schedulerState ?? this.schedulerState,
-      );
+  }) => IceAgentListsState(
+    checklistSet: checklistSet ?? this.checklistSet,
+    validListSet: validListSet ?? this.validListSet,
+    schedulerState: schedulerState ?? this.schedulerState,
+  );
 }

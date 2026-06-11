@@ -27,10 +27,7 @@ final class LiteConclusionOutcome {
 }
 
 /// Тип peer для lite-агента (§8.2).
-enum LitePeerKind {
-  full,
-  lite,
-}
+enum LitePeerKind { full, lite }
 
 /// Проверяет допустимость lite-to-lite pairing (§8.2).
 bool canLitePairCandidates(Candidate local, Candidate remote) {
@@ -98,8 +95,9 @@ LiteConclusionOutcome concludeLiteToLite({
   final built = _buildLiteValidList(byComponent, localRole);
   final allComponentsPaired = _allComponentsPaired(byComponent, local);
   final completed = built.allSingle && allComponentsPaired;
-  final checklistState =
-      completed ? ChecklistState.completed : ChecklistState.running;
+  final checklistState = completed
+      ? ChecklistState.completed
+      : ChecklistState.running;
 
   final checklistSet = ChecklistSet(
     checklists: [

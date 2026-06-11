@@ -11,17 +11,16 @@ PendingConnectivityCheck buildPendingConnectivityCheck({
   required ScheduledCheck scheduled,
   required CandidatePair pair,
   required Uint8List transactionId,
-}) =>
-    PendingConnectivityCheck(
-      streamId: scheduled.streamId,
-      pair: pair,
-      requestSource: pair.local.base,
-      requestDestination: pair.remote.address,
-      transactionId: transactionId,
-      requestPriority: priorityForBindingRequest(pair.local),
-      nominate: scheduled.nominate,
-      triggeredByUseCandidate: scheduled.triggeredByUseCandidate,
-    );
+}) => PendingConnectivityCheck(
+  streamId: scheduled.streamId,
+  pair: pair,
+  requestSource: pair.local.base,
+  requestDestination: pair.remote.address,
+  transactionId: transactionId,
+  requestPriority: priorityForBindingRequest(pair.local),
+  nominate: scheduled.nominate,
+  triggeredByUseCandidate: scheduled.triggeredByUseCandidate,
+);
 
 /// Случайный STUN transaction ID (12 байт).
 Uint8List randomStunTransactionId() {

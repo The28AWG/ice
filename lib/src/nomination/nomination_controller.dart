@@ -8,10 +8,7 @@ import 'package:ice/src/types/pair_state.dart';
 
 /// План nomination check с USE-CANDIDATE (§8.1.1).
 final class NominationPlan {
-  const NominationPlan({
-    required this.streamId,
-    required this.pair,
-  });
+  const NominationPlan({required this.streamId, required this.pair});
 
   final String streamId;
   final CandidatePair pair;

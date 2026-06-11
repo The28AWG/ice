@@ -70,10 +70,7 @@ void main() {
 
       expect(outcome.needsCandidateReexchange, isFalse);
       expect(outcome.sessionState, IceSessionState.completed);
-      expect(
-        outcome.validListSet.validListFor('s1').pairs,
-        hasLength(1),
-      );
+      expect(outcome.validListSet.validListFor('s1').pairs, hasLength(1));
     });
 
     test('RFC 6724 prefers global IPv6 remote over Teredo', () {
@@ -99,13 +96,10 @@ void main() {
         foundation: 'r-teredo',
       );
 
-      final pick = pickLiteToLitePair(
-        [
-          CandidatePair(local: local, remote: remoteTeredo),
-          CandidatePair(local: local, remote: remoteGlobal),
-        ],
-        IceRole.controlling,
-      );
+      final pick = pickLiteToLitePair([
+        CandidatePair(local: local, remote: remoteTeredo),
+        CandidatePair(local: local, remote: remoteGlobal),
+      ], IceRole.controlling);
 
       expect(pick?.remote.address.host, '2400:3200::1');
     });
@@ -168,11 +162,17 @@ void main() {
         ),
       );
       final validListSet = ValidListSet(
-        lists: {'s1': ValidList(pairs: [pair])},
+        lists: {
+          's1': ValidList(pairs: [pair]),
+        },
       );
       final checklistSet = ChecklistSet(
         checklists: [
-          Checklist(streamId: 's1', pairs: const [], state: ChecklistState.running),
+          Checklist(
+            streamId: 's1',
+            pairs: const [],
+            state: ChecklistState.running,
+          ),
         ],
       );
 

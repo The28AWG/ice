@@ -96,10 +96,7 @@ void main() {
         credentials: const IceCredentials(usernameFragment: '', password: 'x'),
       );
 
-      expect(
-        verifyPeerIceSupport(params).supported,
-        isFalse,
-      );
+      expect(verifyPeerIceSupport(params).supported, isFalse);
     });
   });
 
@@ -224,10 +221,7 @@ void main() {
     test('createLiteAgentFromLocalExchange holds local candidates', () {
       final exchange = prepareLiteIceParametersForExchange(
         const LiteExchangePrepare(
-          gatherInput: LiteGatherInput(
-            hosts: ['10.0.0.1'],
-            componentIds: [1],
-          ),
+          gatherInput: LiteGatherInput(hosts: ['10.0.0.1'], componentIds: [1]),
           credentials: IceCredentials(
             usernameFragment: 'lite',
             password: 'secret',
@@ -248,14 +242,8 @@ void main() {
     test('beginLitePeerExchange concludes lite+lite without checks', () {
       final localExchange = prepareLiteIceParametersForExchange(
         const LiteExchangePrepare(
-          gatherInput: LiteGatherInput(
-            hosts: ['10.0.0.1'],
-            componentIds: [1],
-          ),
-          credentials: IceCredentials(
-            usernameFragment: 'L',
-            password: 'local',
-          ),
+          gatherInput: LiteGatherInput(hosts: ['10.0.0.1'], componentIds: [1]),
+          credentials: IceCredentials(usernameFragment: 'L', password: 'local'),
         ),
       );
       var session = createLiteAgentFromLocalExchange(
@@ -266,14 +254,8 @@ void main() {
 
       final peerExchange = prepareLiteIceParametersForExchange(
         const LiteExchangePrepare(
-          gatherInput: LiteGatherInput(
-            hosts: ['192.0.2.1'],
-            componentIds: [1],
-          ),
-          credentials: IceCredentials(
-            usernameFragment: 'R',
-            password: 'peer',
-          ),
+          gatherInput: LiteGatherInput(hosts: ['192.0.2.1'], componentIds: [1]),
+          credentials: IceCredentials(usernameFragment: 'R', password: 'peer'),
         ),
       );
       final result = beginLitePeerExchange(
@@ -285,23 +267,14 @@ void main() {
 
       expect(result.liteToLiteConclusion, isNotNull);
       expect(session.sessionState, IceSessionState.completed);
-      expect(
-        session.validListSet.validListFor('s1').pairs,
-        hasLength(1),
-      );
+      expect(session.validListSet.validListFor('s1').pairs, hasLength(1));
     });
 
     test('beginLitePeerExchange keeps Running for lite+full', () {
       final localExchange = prepareLiteIceParametersForExchange(
         const LiteExchangePrepare(
-          gatherInput: LiteGatherInput(
-            hosts: ['10.0.0.1'],
-            componentIds: [1],
-          ),
-          credentials: IceCredentials(
-            usernameFragment: 'L',
-            password: 'local',
-          ),
+          gatherInput: LiteGatherInput(hosts: ['10.0.0.1'], componentIds: [1]),
+          credentials: IceCredentials(usernameFragment: 'L', password: 'local'),
         ),
       );
       final session = createLiteAgentFromLocalExchange(

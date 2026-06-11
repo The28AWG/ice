@@ -15,10 +15,7 @@ void main() {
   group('resolveRelayBindingPeerAddress', () {
     test('returns source when not via relay', () {
       expect(
-        resolveRelayBindingPeerAddress(
-          viaRelay: false,
-          sourceAddress: peer,
-        ),
+        resolveRelayBindingPeerAddress(viaRelay: false, sourceAddress: peer),
         peer,
       );
     });

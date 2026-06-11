@@ -65,10 +65,7 @@ ScheduledCheck? pickAgentConnectivityCheck({required IceAgentState state}) {
   if (initial != null) {
     return initial;
   }
-  return pickNextScheduledCheck(
-    state: scheduler,
-    localRole: state.localRole,
-  );
+  return pickNextScheduledCheck(state: scheduler, localRole: state.localRole);
 }
 
 /// Переводит пару в In-Progress перед отправкой check (§6.1.4.2).
@@ -120,8 +117,7 @@ IceAgentState applyAgentBindingResponse({
 /// Коррелирует STUN response с pending check через RTO tracker (§7.2.5 R1).
 CorrelatedBindingResponseInput? correlateAgentBindingResponse(
   BindingCorrelationRequest request,
-) =>
-    correlateBindingResponse(request);
+) => correlateBindingResponse(request);
 
 /// Обрабатывает correlated Binding response (§7.2.5).
 IceAgentState applyAgentCorrelatedBindingResponse({

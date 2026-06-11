@@ -69,12 +69,12 @@ Future<FullGatherResult> gatherCandidates(FullGatherInput input) async {
 }
 
 Future<({List<Candidate> candidates, Map<Candidate, ServerCandidateMeta> meta})>
-    _gatherServerCandidates(
-  FullGatherInput input,
-  List<Candidate> hosts,
-) async {
+_gatherServerCandidates(FullGatherInput input, List<Candidate> hosts) async {
   if (input.transport == null) {
-    return (candidates: <Candidate>[], meta: <Candidate, ServerCandidateMeta>{});
+    return (
+      candidates: <Candidate>[],
+      meta: <Candidate, ServerCandidateMeta>{},
+    );
   }
   final work = planGatherWork(
     GatherWorkPlan(
@@ -86,11 +86,7 @@ Future<({List<Candidate> candidates, Map<Candidate, ServerCandidateMeta> meta})>
     ),
   );
   final serverResult = await gatherServerCandidates(
-    ServerGatherInput(
-      work: work,
-      transport: input.transport!,
-      ta: input.ta,
-    ),
+    ServerGatherInput(work: work, transport: input.transport!, ta: input.ta),
   );
   return (candidates: serverResult.candidates, meta: serverResult.meta);
 }

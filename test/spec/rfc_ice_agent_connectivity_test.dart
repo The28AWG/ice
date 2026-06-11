@@ -41,14 +41,18 @@ void main() {
     );
     return IceAgent.bootstrap.beginConnectivityChecks(
       state: state,
-      remoteByStream: {'s1': [remote]},
+      remoteByStream: {
+        's1': [remote],
+      },
     );
   }
 
   group('IceAgent.pickNextConnectivityCheck', () {
     test('returns initial waiting pair (§6.1.4.2)', () {
       final state = preparedState();
-      final scheduled = IceAgent.scheduling.pickNextConnectivityCheck(state: state);
+      final scheduled = IceAgent.scheduling.pickNextConnectivityCheck(
+        state: state,
+      );
 
       expect(scheduled, isNotNull);
       expect(scheduled!.streamId, 's1');
@@ -59,7 +63,9 @@ void main() {
   group('IceAgent.applyBindingResponse', () {
     test('success updates checklist and valid list (§7.2.5)', () {
       var state = preparedState();
-      final scheduled = IceAgent.scheduling.pickNextConnectivityCheck(state: state)!;
+      final scheduled = IceAgent.scheduling.pickNextConnectivityCheck(
+        state: state,
+      )!;
       state = IceAgent.scheduling.markConnectivityCheckInProgress(
         state: state,
         scheduled: scheduled,
@@ -198,7 +204,11 @@ void main() {
         state,
         AgentStateCopy(
           lists: AgentListsCopy(
-            validListSet: ValidListSet(lists: {'s1': ValidList(pairs: [nominated])}),
+            validListSet: ValidListSet(
+              lists: {
+                's1': ValidList(pairs: [nominated]),
+              },
+            ),
           ),
         ),
       );

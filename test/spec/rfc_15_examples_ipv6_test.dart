@@ -73,10 +73,14 @@ void main() {
 
       expect(setL.checklists.first.pairs, hasLength(1));
       expect(setR.checklists.first.pairs, hasLength(1));
-      expect(setL.checklists.first.pairs.first.local.address.host,
-          Example15_2Ipv6.agentLHost);
-      expect(setL.checklists.first.pairs.first.remote.address.host,
-          Example15_2Ipv6.agentRHost);
+      expect(
+        setL.checklists.first.pairs.first.local.address.host,
+        Example15_2Ipv6.agentLHost,
+      );
+      expect(
+        setL.checklists.first.pairs.first.remote.address.host,
+        Example15_2Ipv6.agentRHost,
+      );
     });
   });
 
@@ -111,14 +115,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: set,
-        validListSet: const ValidListSet(),
-        localCandidates: local,
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: Example15_2Ipv6.rPub1,
-        responseDestination: Example15_2Ipv6.lPub1,
+          pending: pending,
+          checklistSet: set,
+          validListSet: const ValidListSet(),
+          localCandidates: local,
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: Example15_2Ipv6.rPub1,
+          responseDestination: Example15_2Ipv6.lPub1,
         ),
       );
 
@@ -145,11 +149,11 @@ void main() {
       final queue = TriggeredCheckQueue();
       final triggered = scheduleTriggeredCheck(
         TriggeredCheckSchedule(
-        checklistSet: set,
-        streamId: 's1',
-        pair: pairR1,
-        localRole: IceRole.controlled,
-        queue: queue,
+          checklistSet: set,
+          streamId: 's1',
+          pair: pairR1,
+          localRole: IceRole.controlled,
+          queue: queue,
         ),
       );
       final entry = queue.popEntry();
@@ -178,14 +182,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: triggeredSet,
-        validListSet: const ValidListSet(),
-        localCandidates: Example15_2Ipv6.localCandidatesR(),
-        localRole: IceRole.controlled,
-        responsePacket: response,
-        responseSource: Example15_2Ipv6.lPub1,
-        responseDestination: Example15_2Ipv6.rPub1,
+          pending: pending,
+          checklistSet: triggeredSet,
+          validListSet: const ValidListSet(),
+          localCandidates: Example15_2Ipv6.localCandidatesR(),
+          localRole: IceRole.controlled,
+          responsePacket: response,
+          responseSource: Example15_2Ipv6.lPub1,
+          responseDestination: Example15_2Ipv6.rPub1,
         ),
       );
 
@@ -233,14 +237,14 @@ void main() {
 
       final outcome = handleBindingResponse(
         BindingResponseContext(
-        pending: pending,
-        checklistSet: checklistSet,
-        validListSet: validListSet,
-        localCandidates: Example15_2Ipv6.localCandidatesL(),
-        localRole: IceRole.controlling,
-        responsePacket: response,
-        responseSource: Example15_2Ipv6.rPub1,
-        responseDestination: Example15_2Ipv6.lPub1,
+          pending: pending,
+          checklistSet: checklistSet,
+          validListSet: validListSet,
+          localCandidates: Example15_2Ipv6.localCandidatesL(),
+          localRole: IceRole.controlling,
+          responsePacket: response,
+          responseSource: Example15_2Ipv6.rPub1,
+          responseDestination: Example15_2Ipv6.lPub1,
         ),
       );
 

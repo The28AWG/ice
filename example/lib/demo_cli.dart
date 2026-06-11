@@ -11,12 +11,7 @@ import 'package:ice_example/signaling_client.dart';
 import 'package:ice_example/signaling_server.dart';
 
 /// Роль CLI-демо.
-enum DemoRole {
-  signal,
-  caller,
-  answerer,
-  unknown,
-}
+enum DemoRole { signal, caller, answerer, unknown }
 
 /// Параметры запуска из argv.
 final class DemoCliConfig {
@@ -97,11 +92,11 @@ String _resolveSignalUrl({
 }
 
 DemoRole parseDemoRole(String raw) => switch (raw) {
-      'signal' || 'signaling' => DemoRole.signal,
-      'caller' || 'offerer' => DemoRole.caller,
-      'answerer' || 'answer' || 'waiter' => DemoRole.answerer,
-      _ => DemoRole.unknown,
-    };
+  'signal' || 'signaling' => DemoRole.signal,
+  'caller' || 'offerer' => DemoRole.caller,
+  'answerer' || 'answer' || 'waiter' => DemoRole.answerer,
+  _ => DemoRole.unknown,
+};
 
 Future<void> runDemoCli(DemoCliConfig config) async {
   switch (config.role) {

@@ -59,7 +59,10 @@ void main() {
       expect(outcome.sessionState, IceSessionState.running);
       expect(outcome.validListSet.lists, isEmpty);
       expect(outcome.checklistSet.checklists.first.pairs, isEmpty);
-      expect(outcome.checklistSet.checklists.first.state, ChecklistState.running);
+      expect(
+        outcome.checklistSet.checklists.first.state,
+        ChecklistState.running,
+      );
       expect(outcome.triggeredQueues['s1']!.isEmpty, isTrue);
       expect(outcome.schedulerState.initialCheckPerformed, isFalse);
       expect(outcome.preservedSelectedPairs['s1']![1], pair);
@@ -285,10 +288,7 @@ void main() {
       state = await IceAgent.restart.regatherCandidates(
         state: restarted.state,
         input: const FullGatherInput(
-          hostInput: HostGatherInput(
-            hosts: ['10.0.0.1'],
-            componentIds: [1],
-          ),
+          hostInput: HostGatherInput(hosts: ['10.0.0.1'], componentIds: [1]),
         ),
       );
 
@@ -296,73 +296,75 @@ void main() {
       expect(state.localCandidates.first.type, CandidateType.host);
     });
 
-    test('restartAndRegather allows overlapping local addresses (§9 R3)',
-        () async {
-      const sharedHost = '10.0.0.1';
-      var state = IceAgent.bootstrap.createInitialState(
-        IceAgentConfig(
-          streamIds: const ['s1'],
-          localImplementation: IceImplementation.full,
-          peerImplementation: IceImplementation.full,
-          isInitiator: true,
-          localCandidates: [
-            testCandidate(
-              host: sharedHost,
-              port: 5000,
-              componentId: 1,
-              priority: 300,
-              foundation: 'before',
-            ),
-          ],
-        ),
-      );
-      final remote = [
-        testCandidate(
-          host: '192.0.2.1',
-          port: 5000,
-          componentId: 1,
-          priority: 300,
-          foundation: 'r',
-        ),
-      ];
-      state = IceAgent.bootstrap.beginConnectivityChecks(
-        state: state,
-        remoteByStream: {'s1': remote},
-      );
-      final beforeRestart = List<Candidate>.of(state.localCandidates);
-
-      final result = await IceAgent.restart.restartAndRegather(
-        state: state,
-        gatherInput: const FullGatherInput(
-          hostInput: HostGatherInput(
-            hosts: [sharedHost],
-            componentIds: [1],
+    test(
+      'restartAndRegather allows overlapping local addresses (§9 R3)',
+      () async {
+        const sharedHost = '10.0.0.1';
+        var state = IceAgent.bootstrap.createInitialState(
+          IceAgentConfig(
+            streamIds: const ['s1'],
+            localImplementation: IceImplementation.full,
+            peerImplementation: IceImplementation.full,
+            isInitiator: true,
+            localCandidates: [
+              testCandidate(
+                host: sharedHost,
+                port: 5000,
+                componentId: 1,
+                priority: 300,
+                foundation: 'before',
+              ),
+            ],
           ),
-        ),
-      );
+        );
+        final remote = [
+          testCandidate(
+            host: '192.0.2.1',
+            port: 5000,
+            componentId: 1,
+            priority: 300,
+            foundation: 'r',
+          ),
+        ];
+        state = IceAgent.bootstrap.beginConnectivityChecks(
+          state: state,
+          remoteByStream: {'s1': remote},
+        );
+        final beforeRestart = List<Candidate>.of(state.localCandidates);
 
-      expect(
-        countOverlappingCandidateAddresses(
-          previous: beforeRestart,
-          next: result.state.localCandidates,
-        ),
-        greaterThan(0),
-      );
-      expect(result.state.sessionState, IceSessionState.running);
-      expect(result.state.validListSet.lists, isEmpty);
-      expect(
-        result.state.localCredentials.usernameFragment,
-        isNot(state.localCredentials.usernameFragment),
-      );
+        final result = await IceAgent.restart.restartAndRegather(
+          state: state,
+          gatherInput: const FullGatherInput(
+            hostInput: HostGatherInput(hosts: [sharedHost], componentIds: [1]),
+          ),
+        );
 
-      final resumed = IceAgent.bootstrap.beginConnectivityChecks(
-        state: result.state,
-        remoteByStream: {'s1': remote},
-      );
+        expect(
+          countOverlappingCandidateAddresses(
+            previous: beforeRestart,
+            next: result.state.localCandidates,
+          ),
+          greaterThan(0),
+        );
+        expect(result.state.sessionState, IceSessionState.running);
+        expect(result.state.validListSet.lists, isEmpty);
+        expect(
+          result.state.localCredentials.usernameFragment,
+          isNot(state.localCredentials.usernameFragment),
+        );
 
-      expect(resumed.checklistSet.checklists.first.pairs, isNotEmpty);
-      expect(resumed.checklistSet.checklists.first.state, ChecklistState.running);
-    });
+        final resumed = IceAgent.bootstrap.beginConnectivityChecks(
+          state: result.state,
+          remoteByStream: {'s1': remote},
+        );
+
+        expect(resumed.checklistSet.checklists.first.pairs, isNotEmpty);
+        expect(
+          resumed.checklistSet.checklists.first.state,
+          ChecklistState.running,
+        );
+      },
+    );
 
     test('restartAndRegather combines flush and gather (§9)', () async {
       var state = IceAgent.bootstrap.createInitialState(
@@ -386,16 +388,15 @@ void main() {
       final result = await IceAgent.restart.restartAndRegather(
         state: state,
         gatherInput: const FullGatherInput(
-          hostInput: HostGatherInput(
-            hosts: ['10.0.0.2'],
-            componentIds: [1],
-          ),
+          hostInput: HostGatherInput(hosts: ['10.0.0.2'], componentIds: [1]),
         ),
       );
 
       expect(result.state.localCandidates.first.address.host, '10.0.0.2');
-      expect(result.state.localCredentials.usernameFragment,
-          isNot(state.localCredentials.usernameFragment));
+      expect(
+        result.state.localCredentials.usernameFragment,
+        isNot(state.localCredentials.usernameFragment),
+      );
     });
   });
 }

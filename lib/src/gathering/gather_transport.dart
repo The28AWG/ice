@@ -19,11 +19,7 @@ final class TurnAllocateGatherResult {
 }
 
 /// Исход TURN Allocate (§5.1.1.2 — fallback на Binding).
-enum TurnAllocateOutcome {
-  success,
-  resourceExhausted,
-  failed,
-}
+enum TurnAllocateOutcome { success, resourceExhausted, failed }
 
 /// Запрос STUN Binding с host base (§5.1.1.2).
 final class StunBindingGatherRequest {
@@ -49,8 +45,10 @@ final class TurnAllocateGatherRequest {
 
 /// Абстракция STUN/TURN для gathering — без raw Socket (§5.1.1.2).
 abstract interface class GatherTransport {
-  Future<StunBindingGatherResult?> stunBinding(StunBindingGatherRequest request);
+  Future<StunBindingGatherResult?> stunBinding(
+    StunBindingGatherRequest request,
+  );
 
   Future<({TurnAllocateOutcome outcome, TurnAllocateGatherResult? result})>
-      turnAllocate(TurnAllocateGatherRequest request);
+  turnAllocate(TurnAllocateGatherRequest request);
 }

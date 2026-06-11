@@ -47,8 +47,7 @@ ServerRoleConflictResult detectServerRoleConflict({
     return const ServerRoleConflictResult(sendError487: false);
   }
 
-  if (localRole == IceRole.controlling &&
-      requestRole == IceRole.controlling) {
+  if (localRole == IceRole.controlling && requestRole == IceRole.controlling) {
     if (compareIceTiebreakers(localTiebreaker, requestTiebreaker) >= 0) {
       return const ServerRoleConflictResult(sendError487: true);
     }
@@ -75,9 +74,9 @@ ServerRoleConflictResult detectServerRoleConflict({
 
 /// Переключает роль после 487 (§7.2.5.1).
 IceRole switchRoleAfterConflict(IceRole previous) => switch (previous) {
-      IceRole.controlling => IceRole.controlled,
-      IceRole.controlled => IceRole.controlling,
-    };
+  IceRole.controlling => IceRole.controlled,
+  IceRole.controlled => IceRole.controlling,
+};
 
 /// Обрабатывает 487: смена роли, Waiting + triggered queue (§7.2.5.1).
 RoleConflictOutcome handleRoleConflictResponse({
