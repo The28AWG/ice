@@ -2,9 +2,22 @@ import 'package:ice/src/types/candidate_type.dart';
 import 'package:ice/src/types/foundation.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// ICE-кандидат (§4).
+/// ICE-кандидат: адрес транспорта и метаданные для чеклиста.
 ///
-/// RFC 8445 §4 — type, priority, foundation, base, component ID.
+/// RFC 8445 [§4](https://datatracker.ietf.org/doc/html/rfc8445#section-4)
+/// (terminology). Spec: `docs/spec/sections/4_terminology.md`.
+/// Tests: `test/spec/rfc_4_terminology_test.dart`.
+///
+/// ```dart
+/// const candidate = Candidate(
+///   address: TransportAddress(host: '192.0.2.1', port: 9_000),
+///   type: CandidateType.host,
+///   priority: 2_130_706_431,
+///   foundation: Foundation('1'),
+///   base: TransportAddress(host: '192.0.2.1', port: 9_000),
+///   componentId: 1,
+/// );
+/// ```
 final class Candidate {
   const Candidate({
     required this.address,
@@ -24,10 +37,12 @@ final class Candidate {
   final int componentId;
   final TransportAddress? relatedAddress;
 
+  /// Кандидат srflx или prflx (§4).
   bool get isReflexive =>
       type == CandidateType.serverReflexive ||
       type == CandidateType.peerReflexive;
 
+  /// Копия с переопределёнными полями.
   Candidate copyWith({
     TransportAddress? address,
     CandidateType? type,
@@ -58,6 +73,7 @@ final class Candidate {
           componentId == other.componentId &&
           relatedAddress == other.relatedAddress;
 
+  /// Хеш по полям кандидата.
   @override
   int get hashCode => Object.hash(
     address,

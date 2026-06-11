@@ -4,7 +4,13 @@ import 'package:ice/src/types/candidate_type.dart';
 import 'package:ice/src/types/foundation.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// Обнаруживает peer-reflexive local candidate (§7.2.5.3.1).
+/// Обнаруживает новый local peer-reflexive candidate по mapped address.
+///
+/// RFC 8445
+/// [§7.2.5.3.1](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.3.1).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 Candidate? discoverPeerReflexiveCandidate({
   required TransportAddress mappedAddress,
   required List<Candidate> localCandidates,
@@ -28,6 +34,12 @@ Candidate? discoverPeerReflexiveCandidate({
 }
 
 /// Возвращает local candidate для mapped address (известный или prflx).
+///
+/// RFC 8445
+/// [§7.2.5.3.1](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.3.1).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 Candidate resolveLocalCandidateForMapped({
   required TransportAddress mappedAddress,
   required List<Candidate> localCandidates,
@@ -49,7 +61,12 @@ Candidate resolveLocalCandidateForMapped({
   return prflx!;
 }
 
-/// Вход remote prflx discovery (§7.3.1.3).
+/// Вход remote peer-reflexive discovery при приёме STUN request.
+///
+/// RFC 8445
+/// [§7.3.1.3](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.3).
+///
+/// Spec: `docs/spec/sections/7_3_stun_server.md`.
 final class RemotePrflxDiscovery {
   const RemotePrflxDiscovery({
     required this.sourceAddress,
@@ -66,7 +83,13 @@ final class RemotePrflxDiscovery {
   final int foundationCounter;
 }
 
-/// Обучает remote peer-reflexive candidate (§7.3.1.3).
+/// Обучает remote peer-reflexive candidate по source address запроса.
+///
+/// RFC 8445
+/// [§7.3.1.3](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.3).
+///
+/// Spec: `docs/spec/sections/7_3_stun_server.md`.
+/// Tests: `test/spec/rfc_7_3_stun_server_test.dart`.
 Candidate? learnRemotePeerReflexiveCandidate(RemotePrflxDiscovery input) {
   for (final candidate in input.remoteCandidates) {
     if (candidate.address == input.sourceAddress) {

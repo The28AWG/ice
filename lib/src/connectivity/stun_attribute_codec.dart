@@ -2,7 +2,13 @@ import 'dart:typed_data';
 
 import 'package:ice/src/connectivity/stun_constants.dart';
 
-/// Кодирует STUN attribute TLV (RFC 5389).
+/// Кодирует STUN attribute TLV (type, length, value, padding).
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Spec: `docs/spec/sections/7_1_stun_extensions.md`.
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Uint8List encodeStunAttribute(int type, Uint8List value) {
   final paddedLength = (value.length + 3) & ~3;
   final buffer = BytesBuilder()
@@ -18,6 +24,12 @@ Uint8List encodeStunAttribute(int type, Uint8List value) {
   return buffer.toBytes();
 }
 
+/// Кодирует STUN attribute с 32-bit unsigned big-endian value.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Uint8List encodeUint32Attribute(int type, int value) {
   final bytes = Uint8List(4)
     ..[0] = (value >> 24) & 0xFF
@@ -27,6 +39,12 @@ Uint8List encodeUint32Attribute(int type, int value) {
   return encodeStunAttribute(type, bytes);
 }
 
+/// Кодирует STUN attribute с 64-bit unsigned big-endian value.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Uint8List encodeUint64Attribute(int type, int value) {
   final bytes = Uint8List(8)
     ..[0] = (value >> 56) & 0xFF
@@ -40,14 +58,30 @@ Uint8List encodeUint64Attribute(int type, int value) {
   return encodeStunAttribute(type, bytes);
 }
 
+/// Кодирует STUN attribute без value (length 0).
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Uint8List encodeEmptyAttribute(int type) =>
     encodeStunAttribute(type, Uint8List(0));
 
-/// Декодирует uint32 BE из attribute value.
+/// Декодирует uint32 big-endian из STUN attribute value.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 int decodeUint32(Uint8List value) =>
     (value.first << 24) | (value[1] << 16) | (value[2] << 8) | value[3];
 
-/// Декодирует uint64 BE из attribute value.
+/// Декодирует uint64 big-endian из STUN attribute value.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 int decodeUint64(Uint8List value) =>
     (value.first << 56) |
     (value[1] << 48) |
@@ -59,6 +93,12 @@ int decodeUint64(Uint8List value) =>
     value[7];
 
 /// Парсит STUN attributes из сообщения (после 20-byte header).
+///
+/// RFC 5389
+/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6).
+///
+/// Spec: `docs/spec/sections/7_1_stun_extensions.md`.
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Map<int, Uint8List> decodeStunAttributes(Uint8List message) {
   final result = <int, Uint8List>{};
   var offset = 20;
@@ -77,6 +117,13 @@ Map<int, Uint8List> decodeStunAttributes(Uint8List message) {
   return result;
 }
 
+/// Возвращает true для ICE-specific STUN attributes.
+///
+/// RFC 8445
+/// [§16](https://datatracker.ietf.org/doc/html/rfc8445#section-16).
+///
+/// Spec: `docs/spec/sections/16_stun_attributes.md`.
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 bool isIceAttribute(int type) =>
     type == StunAttributeType.priority ||
     type == StunAttributeType.useCandidate ||

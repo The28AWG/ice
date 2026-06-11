@@ -3,8 +3,15 @@ import 'package:ice/src/keepalive/stun_keepalive.dart';
 import 'package:ice/src/types/candidate_pair.dart';
 import 'package:ice/src/types/ice_session_state.dart';
 
-/// Менеджер STUN keepalives (§11).
+/// Менеджер STUN keepalives на selected pairs (§11).
+///
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
+///
+/// Spec: `docs/spec/sections/11_keepalives.md`.
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 final class KeepaliveManager {
+  /// Создаёт менеджер с [KeepaliveConfig] (§11).
   KeepaliveManager({KeepaliveConfig config = const KeepaliveConfig()})
     : _tr = config.resolvedTr();
 
@@ -27,6 +34,7 @@ final class KeepaliveManager {
     _lastPacketAt[_pairKey(pair)] = now;
   }
 
+  /// Обновляет session state; при Failed останавливает keepalives (§11).
   void setSessionState(IceSessionState state) {
     _sessionState = state;
     if (state == IceSessionState.failed) {

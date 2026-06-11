@@ -17,7 +17,10 @@ import 'package:ice/src/types/ice_credentials.dart';
 import 'package:ice/src/types/ice_implementation.dart';
 import 'package:ice/src/types/ice_session_state.dart';
 
-/// Конфигурация full ICE agent (§6).
+/// Параметры создания full ICE agent до connectivity checks.
+///
+/// RFC 8445 [§6.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.1).
+/// Tests: `test/spec/rfc_ice_agent_test.dart`.
 final class IceAgentConfig {
   const IceAgentConfig({
     required this.streamIds,
@@ -54,7 +57,10 @@ CheckSchedulerState _initialSchedulerState(List<String> streamIds) {
   );
 }
 
-/// Создаёт начальное состояние до обмена remote candidates (§6).
+/// Создаёт начальное [IceAgentState] до обмена remote candidates.
+///
+/// RFC 8445 [§6.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.1).
+/// Tests: `test/spec/rfc_ice_agent_test.dart`.
 IceAgentState createAgentInitialState(IceAgentConfig config) {
   final role = determineInitialRole(
     localImplementation: config.localImplementation,
@@ -81,7 +87,10 @@ IceAgentState createAgentInitialState(IceAgentConfig config) {
   );
 }
 
-/// Строит checklists после получения remote candidates (§6.1.2).
+/// Строит checklists после получения remote candidates.
+///
+/// RFC 8445 [§6.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2).
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 IceAgentState beginAgentConnectivityChecks({
   required IceAgentState state,
   required Map<String, List<Candidate>> remoteByStream,

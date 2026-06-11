@@ -11,6 +11,10 @@ example/pubspec.lock
 build/
 example/build/
 
+# Generated API docs (dart doc); see tool/generate_api_docs.sh
+docs/api/
+doc/
+
 # Test / tooling
 coverage/
 .packages

@@ -7,11 +7,32 @@ import 'package:ice/src/types/candidate.dart';
 import 'package:ice/src/types/foundation.dart';
 import 'package:ice/src/types/transport_protocol.dart';
 
-/// IP stack профиль lite-хоста (§5.2).
-enum LiteIpStack { ipv4Only, ipv6Only, dual }
+/// IP stack профиль lite host candidate.
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
+enum LiteIpStack {
+  /// Только IPv4 host candidates.
+  ipv4Only,
 
-/// Вход lite gathering (§5.2).
+  /// Только IPv6 host candidates.
+  ipv6Only,
+
+  /// Dual-stack (IPv4 + IPv6).
+  dual,
+}
+
+/// Вход lite gathering.
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Spec: `docs/spec/sections/5_2_lite_gathering.md`.
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
 final class LiteGatherInput {
+  /// Создаёт параметры lite gathering.
   const LiteGatherInput({
     required this.hosts,
     required this.componentIds,
@@ -23,28 +44,58 @@ final class LiteGatherInput {
     this.hostFilter = const HostGatherFilterPolicy(),
   });
 
+  /// Host addresses для gathering.
   final List<String> hosts;
+
+  /// Component IDs (RTP/RTCP).
   final List<int> componentIds;
+
+  /// Port для host candidates.
   final int port;
+
+  /// RTCP muxed (single port per component).
   final bool rtcpMuxed;
+
+  /// IP stack profile.
   final LiteIpStack ipStack;
+
+  /// Prefer IPv4 для default candidate в dual-stack.
   final bool preferIpv4Default;
+
+  /// Transport protocol.
   final TransportProtocol protocol;
+
+  /// Host address filter policy.
   final HostGatherFilterPolicy hostFilter;
 }
 
-/// Результат lite gathering (§5.2).
+/// Результат lite gathering.
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
 final class LiteGatherResult {
+  /// Создаёт результат lite gathering.
   const LiteGatherResult({
     required this.candidates,
     required this.defaultCandidates,
   });
 
+  /// Все lite host candidates.
   final List<Candidate> candidates;
+
+  /// Default candidate per component ID.
   final Map<int, Candidate> defaultCandidates;
 }
 
-/// Назначает foundation: разный per IP, одинаковый для одного IP (§5.2).
+/// Назначает foundation: разный per IP, одинаковый для одного IP.
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Spec: `docs/spec/sections/5_2_lite_gathering.md`.
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
 Map<String, Foundation> assignLiteFoundations(List<String> hosts) {
   final foundations = <String, Foundation>{};
   var index = 0;
@@ -55,7 +106,12 @@ Map<String, Foundation> assignLiteFoundations(List<String> hosts) {
   return foundations;
 }
 
-/// Не более одного host на IP family (§5.2).
+/// Выбирает не более одного host на IP family.
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
 List<String> selectLiteHostsPerFamily(List<String> hosts) {
   String? ipv4;
   String? ipv6;
@@ -76,7 +132,13 @@ List<String> selectLiteHostsPerFamily(List<String> hosts) {
   return selected;
 }
 
-/// localPref для lite host (§5.2 R6/R7).
+/// localPref для lite host candidate (RFC 6724 precedence).
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2)
+/// (R6/R7).
+///
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
 int liteLocalPreferenceForHost(String host, LiteIpStack stack) {
   if (stack == LiteIpStack.ipv4Only) {
     return 65535;
@@ -84,7 +146,21 @@ int liteLocalPreferenceForHost(String host, LiteIpStack stack) {
   return computeRfc6724LocalPreference(host);
 }
 
-/// Собирает host candidates для lite (§5.2).
+/// Собирает host candidates для lite ICE agent.
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Spec: `docs/spec/sections/5_2_lite_gathering.md`.
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
+///
+/// ```dart
+/// final result = gatherLiteCandidates(LiteGatherInput(
+///   hosts: ['192.0.2.1', '2001:db8::1'],
+///   componentIds: [1],
+///   ipStack: LiteIpStack.dual,
+/// ));
+/// ```
 LiteGatherResult gatherLiteCandidates(LiteGatherInput input) {
   final filtered = filterGatherableHosts(input.hosts, policy: input.hostFilter);
   final selected = selectLiteHostsPerFamily(filtered);
@@ -114,7 +190,12 @@ LiteGatherResult gatherLiteCandidates(LiteGatherInput input) {
   return LiteGatherResult(candidates: candidates, defaultCandidates: defaults);
 }
 
-/// Default candidate per component (§5.2).
+/// Выбирает default candidate per component.
+///
+/// RFC 8445
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Tests: `test/spec/rfc_5_2_lite_gathering_test.dart`.
 Candidate? selectLiteDefaultCandidate({
   required List<Candidate> candidates,
   required int componentId,

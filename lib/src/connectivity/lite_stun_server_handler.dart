@@ -18,7 +18,12 @@ import 'package:ice/src/types/ice_implementation.dart';
 import 'package:ice/src/types/ice_role.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// Вход lite USE-CANDIDATE (§7.3.2).
+/// Вход lite USE-CANDIDATE на controlled agent.
+///
+/// RFC 8445
+/// [§7.3.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.2).
+///
+/// Spec: `docs/spec/sections/7_3_2_lite_server.md`.
 final class LiteUseCandidateInput {
   const LiteUseCandidateInput({
     required this.receivedOn,
@@ -35,7 +40,14 @@ final class LiteUseCandidateInput {
   final bool viaRelay;
 }
 
-/// Результат lite USE-CANDIDATE (§7.3.2, §8.2).
+/// Результат lite USE-CANDIDATE (nomination + ICE conclusion).
+///
+/// RFC 8445
+/// [§7.3.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.2),
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Spec: `docs/spec/sections/7_3_2_lite_server.md`.
+/// Tests: `test/spec/rfc_7_3_2_lite_server_test.dart`.
 final class LiteUseCandidateResult {
   const LiteUseCandidateResult({
     required this.state,
@@ -48,14 +60,26 @@ final class LiteUseCandidateResult {
   final LiteConclusionOutcome conclusion;
 }
 
-/// Проверяет условия lite USE-CANDIDATE (§7.3.2).
+/// Проверяет условия обработки lite USE-CANDIDATE.
+///
+/// RFC 8445
+/// [§7.3.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.2).
+///
+/// Spec: `docs/spec/sections/7_3_2_lite_server.md`.
+/// Tests: `test/spec/rfc_7_3_2_lite_server_test.dart`.
 bool shouldHandleLiteUseCandidate({
   required bool useCandidate,
   required bool acceptNomination,
   required bool isControlled,
 }) => useCandidate && acceptNomination && isControlled;
 
-/// Обрабатывает USE-CANDIDATE на lite controlled agent (§7.3.2).
+/// Обрабатывает USE-CANDIDATE на lite controlled agent.
+///
+/// RFC 8445
+/// [§7.3.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.2).
+///
+/// Spec: `docs/spec/sections/7_3_2_lite_server.md`.
+/// Tests: `test/spec/rfc_7_3_2_lite_server_test.dart`.
 LiteUseCandidateResult? handleLiteUseCandidate({
   required LiteUseCandidateInput input,
   required StunServerState state,
@@ -124,7 +148,13 @@ Candidate _buildLiteRemoteCandidate({
   componentId: componentId,
 );
 
-/// Lite USE-CANDIDATE ветка входящего Binding (§7.3.2).
+/// Lite USE-CANDIDATE ветка входящего Binding request.
+///
+/// RFC 8445
+/// [§7.3.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.2).
+///
+/// Spec: `docs/spec/sections/7_3_2_lite_server.md`.
+/// Tests: `test/spec/rfc_7_3_2_lite_server_test.dart`.
 StunServerBindingOutcome? tryLiteIncomingBinding(
   StunServerState state,
   ({

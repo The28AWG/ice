@@ -8,6 +8,13 @@ import 'package:ice/src/types/ice_mismatch.dart';
 /// Параметры ICE для обмена между агентами (§5.3).
 ///
 /// Кодирование в SDP и т.п. — ответственность ICE usage layer.
+///
+/// RFC 8445
+/// [§4](https://datatracker.ietf.org/doc/html/rfc8445#section-4),
+/// [§5.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.3).
+///
+/// Spec: `docs/spec/sections/5_3_candidate_exchange.md`.
+/// Tests: `test/spec/rfc_5_3_candidate_exchange_test.dart`.
 final class IceParameters {
   const IceParameters({
     required this.candidates,
@@ -49,6 +56,7 @@ final class IceParameters {
     }
   }
 
+  /// Peer объявил опцию ice2 (§5.3).
   bool get supportsIce2 => options.contains(ice2Option);
 
   /// Peer сообщил об ICE mismatch (§5.4).

@@ -8,20 +8,38 @@ import 'package:ice/src/types/checklist_state.dart';
 import 'package:ice/src/types/ice_session_state.dart';
 import 'package:ice/src/types/pair_state.dart';
 
-/// Результат cleanup после nomination (§8.1.2).
+/// Результат cleanup checklist после nomination.
+///
+/// RFC 8445
+/// [§8.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.2).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 final class NominationCleanupOutcome {
+  /// Создаёт outcome cleanup после nomination.
   const NominationCleanupOutcome({
     required this.checklistSet,
     required this.triggeredQueues,
     this.cancelledInProgress = const [],
   });
 
+  /// Обновлённый checklist set.
   final ChecklistSet checklistSet;
+
+  /// Triggered check queues per stream.
   final Map<String, TriggeredCheckQueue> triggeredQueues;
+
+  /// In-Progress пары, отменённые при nomination.
   final List<CandidatePair> cancelledInProgress;
 }
 
-/// Удаляет пары component из checklist и triggered queue (§8.1.2).
+/// Удаляет пары component из checklist и triggered queue.
+///
+/// RFC 8445
+/// [§8.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.2).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 NominationCleanupOutcome onPairNominated({
   required ChecklistSet checklistSet,
   required Map<String, TriggeredCheckQueue> triggeredQueues,
@@ -56,7 +74,13 @@ NominationCleanupOutcome onPairNominated({
   );
 }
 
-/// Завершает checklist когда все components nominated (§8.1.2).
+/// Завершает checklist когда все components nominated.
+///
+/// RFC 8445
+/// [§8.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.2).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 Checklist concludeChecklistIfNominated({
   required Checklist checklist,
   required ValidList validList,
@@ -75,7 +99,12 @@ Checklist concludeChecklistIfNominated({
   return checklist.copyWith(state: ChecklistState.completed);
 }
 
-/// Применяет conclude ко всем checklists.
+/// Применяет conclude ко всем checklists в set.
+///
+/// RFC 8445
+/// [§8.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.2).
+///
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 ChecklistSet concludeChecklistSet({
   required ChecklistSet checklistSet,
   required ValidListSet validListSet,
@@ -90,7 +119,12 @@ ChecklistSet concludeChecklistSet({
   return ChecklistSet(checklists: checklists);
 }
 
-/// ICE session state после nomination (§8.1.2).
+/// Вычисляет ICE session state после nomination.
+///
+/// RFC 8445
+/// [§8.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.2).
+///
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 IceSessionState computeSessionStateAfterNomination(ChecklistSet set) =>
     computeIceSessionState(set);
 

@@ -5,8 +5,13 @@ import 'package:ice/src/nomination/controlled_nomination_scope.dart';
 import 'package:ice/src/nomination/ice_conclusion.dart';
 import 'package:ice/src/types/candidate_pair.dart';
 
-/// Результат controlled nomination на сервере (§7.3.1.5, §8.1.2).
+/// Результат controlled nomination на STUN server.
+///
+/// RFC 8445
+/// [§7.3.1.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.5),
+/// [§8.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.2).
 final class ControlledNominationOutcome {
+  /// Создаёт outcome controlled nomination.
   const ControlledNominationOutcome({
     required this.checklistSet,
     required this.validListSet,
@@ -14,13 +19,26 @@ final class ControlledNominationOutcome {
     this.cancelledInProgress = const [],
   });
 
+  /// Обновлённый checklist set.
   final ChecklistSet checklistSet;
+
+  /// Обновлённый valid list set.
   final ValidListSet validListSet;
+
+  /// Triggered check queues.
   final Map<String, TriggeredCheckQueue> triggeredQueues;
+
+  /// Отменённые In-Progress пары.
   final List<CandidatePair> cancelledInProgress;
 }
 
-/// Находит valid pair для checklist pair (§7.3.1.5).
+/// Находит valid pair, соответствующий checklist pair.
+///
+/// RFC 8445
+/// [§7.3.1.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.5).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 CandidatePair? findValidPairForNomination({
   required ValidList validList,
   required CandidatePair checklistPair,
@@ -34,7 +52,13 @@ CandidatePair? findValidPairForNomination({
   return null;
 }
 
-/// USE-CANDIDATE + pair Succeeded → nominated на valid list (§7.3.1.5).
+/// USE-CANDIDATE + pair Succeeded → nominated на valid list.
+///
+/// RFC 8445
+/// [§7.3.1.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.5).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 ControlledNominationOutcome? applyImmediateControlledNomination(
   ControlledNominationScope scope,
   CandidatePair checklistPair,
@@ -50,7 +74,14 @@ ControlledNominationOutcome? applyImmediateControlledNomination(
   return finalizeControlledNomination(scope, validPair);
 }
 
-/// Nominated flag + ICE conclusion для component (§7.3.1.5, §8.1.2).
+/// Nominated flag + ICE conclusion для component.
+///
+/// RFC 8445
+/// [§7.3.1.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.5),
+/// [§8.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.2).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 ControlledNominationOutcome finalizeControlledNomination(
   ControlledNominationScope scope,
   CandidatePair validPair,

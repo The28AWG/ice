@@ -13,6 +13,7 @@ final class Checklist {
   final List<CandidatePair> pairs;
   final ChecklistState state;
 
+  /// Копия с переопределёнными полями.
   Checklist copyWith({
     String? streamId,
     List<CandidatePair>? pairs,

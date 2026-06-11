@@ -6,19 +6,35 @@ import 'package:ice/src/connectivity/stun_constants.dart';
 import 'package:ice/src/types/transport_address.dart';
 
 /// Распарсенный STUN Binding response.
+///
+/// RFC 5389
+/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6).
 final class StunBindingResponse {
+  /// Создаёт результат парсинга Binding response.
   const StunBindingResponse({
     required this.isSuccess,
     this.mappedAddress,
     this.errorCode,
   });
 
+  /// True для success response.
   final bool isSuccess;
+
+  /// XOR-MAPPED-ADDRESS или MAPPED-ADDRESS из success response.
   final TransportAddress? mappedAddress;
+
+  /// ERROR-CODE из error response.
   final int? errorCode;
 }
 
-/// Парсит Binding success/error response (RFC 5389).
+/// Парсит STUN Binding success или error response.
+///
+/// RFC 5389
+/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6),
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Spec: `docs/spec/sections/7_2_stun_client.md`.
+/// Tests: `test/spec/rfc_7_2_stun_client_test.dart`.
 StunBindingResponse parseStunBindingResponse(Uint8List message) {
   if (message.length < 20) {
     return const StunBindingResponse(isSuccess: false);
@@ -51,6 +67,12 @@ StunBindingResponse parseStunBindingResponse(Uint8List message) {
   return StunBindingResponse(isSuccess: true, mappedAddress: mapped);
 }
 
+/// Декодирует XOR-MAPPED-ADDRESS из STUN response.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 TransportAddress decodeXorMappedAddress(
   Uint8List value,
   Uint8List transactionId,
@@ -80,10 +102,21 @@ TransportAddress decodeXorMappedAddress(
   return decodeMappedAddressValue(raw);
 }
 
+/// Декодирует legacy MAPPED-ADDRESS (non-XOR) из attribute value.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 TransportAddress decodeMappedAddress(Uint8List value) =>
     decodeMappedAddressValue(value);
 
-/// Кодирует XOR-MAPPED-ADDRESS для тестов (RFC 5389 §15).
+/// Кодирует XOR-MAPPED-ADDRESS attribute для тестов и fixtures.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Uint8List encodeXorMappedAddress(
   TransportAddress address,
   Uint8List transactionId,
@@ -109,11 +142,21 @@ Uint8List encodeXorMappedAddress(
   return encodeStunAttribute(StunAttributeType.xorMappedAddress, raw);
 }
 
-/// Парсит STUN message class из первого байта типа (RFC 5389).
+/// Парсит STUN message class из первого байта message type.
+///
+/// RFC 5389
+/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 int parseStunMessageClass(int typeHighByte) =>
     ((typeHighByte & 0x01) << 1) | ((typeHighByte & 0x10) >> 4);
 
 /// Строит минимальный success Binding response для тестов.
+///
+/// RFC 5389
+/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6).
+///
+/// Tests: `test/spec/rfc_7_2_stun_client_test.dart`.
 Uint8List buildTestBindingSuccessResponse({
   required Uint8List transactionId,
   required TransportAddress mappedAddress,

@@ -10,6 +10,12 @@ import 'package:ice/src/types/ice_role.dart';
 import 'package:ice/src/types/transport_address.dart';
 
 /// Путь отправки данных: base local → remote (§12.1).
+///
+/// RFC 8445
+/// [§12.1](https://datatracker.ietf.org/doc/html/rfc8445#section-12.1).
+///
+/// Spec: `docs/spec/sections/12_data_handling.md`.
+/// Tests: `test/spec/rfc_12_data_handling_test.dart`.
 final class DataSendPath {
   const DataSendPath({
     required this.pair,
@@ -23,10 +29,17 @@ final class DataSendPath {
   final TransportAddress destination;
   final TurnDataTransportMode? turnTransportMode;
 
+  /// Отправка через TURN relay (local candidate type relayed) (§12.1).
   bool get viaRelay => pair.local.type == CandidateType.relayed;
 }
 
 /// Контекст отправки для одного component (§12).
+///
+/// RFC 8445
+/// [§12](https://datatracker.ietf.org/doc/html/rfc8445#section-12).
+///
+/// Spec: `docs/spec/sections/12_data_handling.md`.
+/// Tests: `test/spec/rfc_12_data_handling_test.dart`.
 final class DataSendContext {
   const DataSendContext({
     required this.componentId,
@@ -50,6 +63,11 @@ final class DataSendContext {
 }
 
 /// Можно ли отправлять данные для stream (§12.1, §12.1.1).
+///
+/// RFC 8445
+/// [§12.1](https://datatracker.ietf.org/doc/html/rfc8445#section-12.1).
+///
+/// Tests: `test/spec/rfc_12_data_handling_test.dart`.
 bool canSendForStream(DataSendContext context) {
   if (context.implementation == IceImplementation.lite) {
     for (final componentId in context.streamComponentIds) {
@@ -67,6 +85,12 @@ bool canSendForStream(DataSendContext context) {
 }
 
 /// Разрешает пару и адреса для отправки (§12.1).
+///
+/// RFC 8445
+/// [§12.1](https://datatracker.ietf.org/doc/html/rfc8445#section-12.1).
+///
+/// Spec: `docs/spec/sections/12_data_handling.md`.
+/// Tests: `test/spec/rfc_12_data_handling_test.dart`.
 DataSendPath? resolveSendPath(DataSendContext context) {
   if (!canSendForStream(context)) {
     return null;

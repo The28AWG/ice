@@ -11,14 +11,24 @@ import 'package:ice/src/types/candidate_pair.dart';
 import 'package:ice/src/types/ice_session_state.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// Результат periodic keepalive tick (§11).
+/// Результат periodic keepalive tick.
+///
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
 final class KeepaliveTickResult {
   const KeepaliveTickResult({required this.paths});
 
   final List<KeepaliveSendPath> paths;
 }
 
-/// Извлекает nominated pairs из valid lists (§11 R5).
+/// Извлекает nominated pairs из valid lists.
+///
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11)
+/// (R5).
+///
+/// Spec: `docs/spec/sections/11_keepalives.md`.
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 List<CandidatePair> extractNominatedPairs(ValidListSet validListSet) {
   final pairs = <CandidatePair>[];
   for (final list in validListSet.lists.values) {
@@ -31,7 +41,10 @@ List<CandidatePair> extractNominatedPairs(ValidListSet validListSet) {
   return pairs;
 }
 
-/// Вход keepalive tick (§11).
+/// Вход keepalive tick.
+///
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
 final class KeepaliveTickInput {
   const KeepaliveTickInput({
     required this.manager,
@@ -48,10 +61,15 @@ final class KeepaliveTickInput {
   final List<CandidatePair> selectedPairs;
 }
 
-/// Вход candidate binding refresh (§5.1.1.4, §11 R10).
+/// Вход candidate binding refresh tick.
 ///
 /// [turnCredentials] / [turnLifetimeSeconds] — только для
 /// [runCandidateBindingRefreshTick].
+///
+/// RFC 8445
+/// [§5.1.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.4),
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11)
+/// (R10).
 final class CandidateBindingRefreshInput {
   const CandidateBindingRefreshInput({
     required this.state,
@@ -72,7 +90,13 @@ final class CandidateBindingRefreshInput {
   final int? turnLifetimeSeconds;
 }
 
-/// Выполняет один keepalive tick без Timer (§11).
+/// Выполняет один keepalive tick без Timer.
+///
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
+///
+/// Spec: `docs/spec/sections/11_keepalives.md`.
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 KeepaliveTickResult runKeepaliveTick(KeepaliveTickInput input) {
   input.manager.setSessionState(input.sessionState);
   if (input.selectedPairs.isNotEmpty) {
@@ -89,7 +113,12 @@ KeepaliveTickResult runKeepaliveTick(KeepaliveTickInput input) {
   return KeepaliveTickResult(paths: due);
 }
 
-/// Keepalive tick для [IceAgentState] (§11).
+/// Keepalive tick для [IceAgentState].
+///
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
+///
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 KeepaliveTickResult tickAgentKeepalives({
   required KeepaliveManager manager,
   required IceAgentState state,
@@ -121,12 +150,21 @@ List<CandidatePair> _validPairs(ValidListSet validListSet) {
   return pairs;
 }
 
-/// Состояние refresh для srflx/relay bindings (§5.1.1.4, §11 R10).
+/// Состояние refresh для srflx/relay bindings.
+///
+/// RFC 8445
+/// [§5.1.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.4),
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
 final class CandidateBindingTickState {
   final Map<String, DateTime> lastRefreshAt = {};
 }
 
-/// Tick refresh для gathering keepalive targets (§5.1.1.4).
+/// Tick refresh для gathering keepalive targets.
+///
+/// RFC 8445
+/// [§5.1.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.4).
+///
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 List<GatherKeepaliveTarget> tickCandidateBindingRefreshes(
   CandidateBindingRefreshInput input,
 ) {
@@ -157,14 +195,25 @@ List<GatherKeepaliveTarget> tickCandidateBindingRefreshes(
 String _bindingKey(GatherKeepaliveTarget target) =>
     '${target.candidate.address}:${target.refreshServer}';
 
-/// Результат candidate binding refresh tick (§5.1.1.4, §11 R10).
+/// Результат candidate binding refresh tick.
+///
+/// RFC 8445
+/// [§5.1.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.4),
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
 final class CandidateBindingRefreshTickResult {
   const CandidateBindingRefreshTickResult({required this.paths});
 
   final List<CandidateBindingRefreshPath> paths;
 }
 
-/// Tick + wire-пакеты для srflx/TURN refresh (§11 R10).
+/// Tick + wire-пакеты для srflx/TURN binding refresh.
+///
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11)
+/// (R10).
+///
+/// Spec: `docs/spec/sections/11_keepalives.md`.
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 CandidateBindingRefreshTickResult runCandidateBindingRefreshTick(
   CandidateBindingRefreshInput input,
 ) {

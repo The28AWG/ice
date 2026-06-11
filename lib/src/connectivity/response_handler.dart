@@ -17,7 +17,12 @@ import 'package:ice/src/types/checklist_state.dart';
 
 export 'package:ice/src/connectivity/binding_response_context.dart';
 
-/// Вход ICMP failure на connectivity check (§7.2.5.2.2).
+/// Контекст hard ICMP failure на connectivity check.
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
 final class BindingIcmpFailureContext {
   const BindingIcmpFailureContext({
     required this.pending,
@@ -34,7 +39,13 @@ final class BindingIcmpFailureContext {
   final bool processIcmpErrors;
 }
 
-/// Обрабатывает hard ICMP error (§7.2.5.2.2).
+/// Обрабатывает hard ICMP error: pair Failed при совпадении embedded UDP.
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 BindingResponseOutcome handleBindingIcmpFailure(BindingIcmpFailureContext ctx) {
   if (!ctx.processIcmpErrors ||
       !validateIcmpErrorForPendingCheck(icmp: ctx.icmp, pending: ctx.pending)) {
@@ -53,7 +64,13 @@ BindingResponseOutcome handleBindingIcmpFailure(BindingIcmpFailureContext ctx) {
   );
 }
 
-/// Обрабатывает timeout (§7.2.5.2.3).
+/// Обрабатывает transaction timeout: In-Progress → Failed.
+///
+/// RFC 8445
+/// [§7.2.5.2.3](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.3).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 BindingResponseOutcome handleBindingTimeout({
   required PendingConnectivityCheck pending,
   required ChecklistSet checklistSet,
@@ -67,7 +84,14 @@ BindingResponseOutcome handleBindingTimeout({
   ),
 );
 
-/// Обрабатывает Binding response (§7.2.5).
+/// Обрабатывает STUN Binding response: success, failure или role conflict.
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5);
+/// STUN parsing — RFC 5389 / RFC 8445 §16.
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 BindingResponseOutcome handleBindingResponse(BindingResponseContext ctx) {
   if (!_transactionMatches(ctx)) {
     return _unchanged(ctx);
@@ -161,7 +185,13 @@ BindingResponseOutcome _fail(BindingResponseContext ctx) =>
       ),
     );
 
-/// Failure path: checklist Failed + valid list cleanup (§7.2.5.2).
+/// Failure path: pair Failed, valid list cleanup, checklist state update.
+///
+/// RFC 8445
+/// [§7.2.5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 BindingResponseOutcome applyBindingCheckFailure(
   BindingCheckFailureContext ctx,
 ) {

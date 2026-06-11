@@ -74,12 +74,25 @@ dart run :ice_demo answerer --bind loopback --signal ws://127.0.0.1:8765
 dart run :ice_demo caller --bind loopback --signal ws://127.0.0.1:8765
 ```
 
+## Documentation
+
+Public API uses dartdoc with RFC section links, spec notes, and test references.
+See [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) for the comment template.
+
+```bash
+./tool/generate_api_docs.sh             # HTML API docs → docs/api/
+dart run tool/check_doc_coverage.dart   # gaps in dartdoc / RFC / tests
+```
+
+Структура: [`docs/`](docs/README.md) (spec, RFC, гайды) + `docs/api/` (сгенерированный reference).
+
 ## Development
 
 ```bash
 dart pub get
 dart test
 dcm analyze lib test
+dart run tool/check_doc_coverage.dart --fail-on=error
 ```
 
 See [AGENTS.md](AGENTS.md) for contributor conventions and RFC workflow.

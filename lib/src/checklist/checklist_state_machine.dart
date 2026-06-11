@@ -2,7 +2,14 @@ import 'package:ice/src/checklist/checklist.dart';
 import 'package:ice/src/types/checklist_state.dart';
 import 'package:ice/src/types/pair_state.dart';
 
-/// Вычисляет состояние checklist (§6.1.2.1).
+/// Вычисляет состояние checklist по состояниям пар и nomination.
+///
+/// RFC 8445
+/// [§6.1.2.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.1):
+/// Running, Failed или Completed.
+///
+/// Spec: `docs/spec/sections/6_1_2_1_checklist_state.md`.
+/// Tests: `test/spec/rfc_6_1_2_1_checklist_state_test.dart`.
 ChecklistState computeChecklistState(Checklist checklist) {
   final components = _componentIds(checklist);
   if (components.isEmpty) {
@@ -71,6 +78,12 @@ bool _allPairsFailedForComponent(Checklist checklist, int componentId) {
   return hasPair;
 }
 
-/// Обновляет состояние checklist по текущим парам.
+/// Обновляет [Checklist.state] по текущим состояниям пар.
+///
+/// RFC 8445
+/// [§6.1.2.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.1).
+///
+/// Spec: `docs/spec/sections/6_1_2_1_checklist_state.md`.
+/// Tests: `test/spec/rfc_6_1_2_1_checklist_state_test.dart`.
 Checklist updateChecklistState(Checklist checklist) =>
     checklist.copyWith(state: computeChecklistState(checklist));

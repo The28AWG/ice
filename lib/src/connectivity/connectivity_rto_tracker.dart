@@ -55,12 +55,14 @@ final class ConnectivityRtoTracker {
     return expired;
   }
 
+  /// Все in-flight checks с активным RTO (§14.3).
   Iterable<PendingConnectivityCheck> get pendingChecks sync* {
     for (final entry in _entries) {
       yield entry.pending;
     }
   }
 
+  /// Ищет pending check по STUN transaction ID (§14.3).
   PendingConnectivityCheck? findByTransactionId(Uint8List transactionId) {
     for (final entry in _entries) {
       if (_bytesEqual(entry.pending.transactionId, transactionId)) {
@@ -70,6 +72,7 @@ final class ConnectivityRtoTracker {
     return null;
   }
 
+  /// Удаляет pending check после ответа или timeout (§14.3).
   void remove(PendingConnectivityCheck pending) {
     final kept = <PendingCheckRtoEntry>[];
     for (final entry in _entries) {
@@ -83,6 +86,7 @@ final class ConnectivityRtoTracker {
       ..addAll(kept);
   }
 
+  /// Очищает все pending checks (например после restart).
   void clear() {
     _entries.clear();
   }

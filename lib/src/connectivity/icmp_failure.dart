@@ -3,7 +3,12 @@ import 'dart:typed_data';
 import 'package:ice/src/connectivity/pending_connectivity_check.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// ICMP hard error для connectivity check (§7.2.5.2.2).
+/// ICMP hard error, полученный при connectivity check.
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
 final class ConnectivityIcmpError {
   const ConnectivityIcmpError({
     required this.type,
@@ -16,7 +21,13 @@ final class ConnectivityIcmpError {
   final Uint8List payloadAfterHeader;
 }
 
-/// Embedded UDP из ICMP payload (IPv4, RFC 792).
+/// Embedded UDP datagram из ICMP error payload (IPv4).
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2);
+/// embedded IP/UDP header format — RFC 792.
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
 final class EmbeddedUdpDatagram {
   const EmbeddedUdpDatagram({required this.source, required this.destination});
 
@@ -24,11 +35,24 @@ final class EmbeddedUdpDatagram {
   final TransportAddress destination;
 }
 
-/// Type 3 codes 2–4 — hard destination unreachable (§7.2.5.2.2).
+/// Type 3 codes 2–4 — hard destination unreachable для ICE.
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 bool isHardIcmpDestinationUnreachable({required int type, required int code}) =>
     type == 3 && (code == 2 || code == 3 || code == 4);
 
-/// Парсит embedded IPv4/UDP из ICMP error payload.
+/// Парсит embedded IPv4/UDP header из ICMP error payload.
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2);
+/// IPv4 header — RFC 792.
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 EmbeddedUdpDatagram? parseEmbeddedUdpV4(Uint8List payloadAfterIcmpHeader) {
   if (payloadAfterIcmpHeader.length < 28) {
     return null;
@@ -50,7 +74,14 @@ EmbeddedUdpDatagram? parseEmbeddedUdpV4(Uint8List payloadAfterIcmpHeader) {
   );
 }
 
-/// Валидирует ICMP error для pending check (§7.2.5.2.2, §19).
+/// Валидирует ICMP error для pending connectivity check.
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2),
+/// §19 (ICMP processing).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 bool validateIcmpErrorForPendingCheck({
   required ConnectivityIcmpError icmp,
   required PendingConnectivityCheck pending,

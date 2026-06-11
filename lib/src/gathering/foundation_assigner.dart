@@ -4,7 +4,13 @@ import 'package:ice/src/types/foundation.dart';
 import 'package:ice/src/types/transport_address.dart';
 import 'package:ice/src/types/transport_protocol.dart';
 
-/// Ключ foundation (§5.1.1.3).
+/// Ключ foundation для группировки кандидатов gathering.
+///
+/// RFC 8445
+/// [§5.1.1.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.3).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 String gatheringFoundationKey({
   required CandidateType type,
   required String baseHost,
@@ -12,14 +18,25 @@ String gatheringFoundationKey({
   String? serverHost,
 }) => '${type.name}:$baseHost:${serverHost ?? ''}:${protocol.name}';
 
-/// Метаданные server-кандидата для foundation (§5.1.1.3).
+/// Метаданные server-кандидата для foundation assignment.
+///
+/// RFC 8445
+/// [§5.1.1.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.3).
 final class ServerCandidateMeta {
+  /// Создаёт метаданные STUN/TURN server для foundation key.
   const ServerCandidateMeta({this.server});
 
+  /// STUN/TURN server address (для srflx/relayed).
   final TransportAddress? server;
 }
 
-/// Назначает foundation кандидатам gathering (§5.1.1.3).
+/// Назначает foundation кандидатам после gathering.
+///
+/// RFC 8445
+/// [§5.1.1.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.3).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 List<Candidate> assignGatheringFoundations(
   List<Candidate> candidates,
   Map<Candidate, ServerCandidateMeta> meta,

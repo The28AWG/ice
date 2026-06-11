@@ -8,7 +8,14 @@ import 'package:ice/src/types/candidate.dart';
 import 'package:ice/src/types/candidate_pair.dart';
 import 'package:ice/src/types/ice_role.dart';
 
-/// Формирует candidate pairs (§6.1.2.2).
+/// Формирует candidate pairs из local и remote кандидатов.
+///
+/// RFC 8445
+/// [§6.1.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.2):
+/// одна component ID и совместимое семейство адресов.
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 List<CandidatePair> formCandidatePairs({
   required List<Candidate> local,
   required List<Candidate> remote,
@@ -31,7 +38,13 @@ List<CandidatePair> formCandidatePairs({
   return pairs;
 }
 
-/// Заменяет reflexive local на base (§6.1.2.4).
+/// Заменяет reflexive local-кандидата на его base address.
+///
+/// RFC 8445
+/// [§6.1.2.4](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.4).
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 CandidatePair replaceReflexiveWithBase(CandidatePair pair) {
   final local = pair.local;
   if (!local.isReflexive) {
@@ -41,7 +54,13 @@ CandidatePair replaceReflexiveWithBase(CandidatePair pair) {
   return pair.copyWith(local: local.copyWith(address: baseAddress));
 }
 
-/// Удаляет redundant пары после сортировки по priority (§6.1.2.4).
+/// Удаляет redundant пары после сортировки по pair priority.
+///
+/// RFC 8445
+/// [§6.1.2.4](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.4).
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 List<CandidatePair> pruneRedundantPairs(List<CandidatePair> sortedPairs) {
   final result = <CandidatePair>[];
   for (final pair in sortedPairs) {
@@ -62,7 +81,13 @@ List<CandidatePair> pruneRedundantPairs(List<CandidatePair> sortedPairs) {
   return result;
 }
 
-/// Ограничивает число пар в checklist set (§6.1.2.5).
+/// Ограничивает число пар в checklist set до [ChecklistConfig.maxPairs].
+///
+/// RFC 8445
+/// [§6.1.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.5).
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 ChecklistSet enforcePairLimit({
   required ChecklistSet set,
   required IceRole localRole,
@@ -124,6 +149,13 @@ ChecklistSet _removeLowestPriorityPair(ChecklistSet set, IceRole localRole) {
   return (bestChecklist, bestPair);
 }
 
+/// Помечает default local/remote пары флагом [CandidatePair.isDefault].
+///
+/// RFC 8445
+/// [§6.1.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.2).
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 List<CandidatePair> markDefaultPairs({
   required List<CandidatePair> pairs,
   required Map<int, Candidate> localDefaults,
@@ -144,7 +176,12 @@ List<CandidatePair> markDefaultPairs({
   return result;
 }
 
-/// Вход построения checklist (§6.1.2).
+/// Вход построения одного checklist для data stream.
+///
+/// RFC 8445
+/// [§6.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2).
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
 final class ChecklistBuildInput {
   const ChecklistBuildInput({
     required this.streamId,
@@ -163,7 +200,13 @@ final class ChecklistBuildInput {
   final Map<int, Candidate> remoteDefaults;
 }
 
-/// Строит один checklist (§6.1.2).
+/// Строит один checklist: pairs, сортировка, pruning, default flags.
+///
+/// RFC 8445
+/// [§6.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2).
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 Checklist buildChecklist(ChecklistBuildInput input) {
   var pairs = formCandidatePairs(local: input.local, remote: input.remote);
   pairs = orderPairsByPriority(pairs: pairs, localRole: input.localRole);
@@ -176,7 +219,15 @@ Checklist buildChecklist(ChecklistBuildInput input) {
   return Checklist(streamId: input.streamId, pairs: pairs);
 }
 
-/// Строит checklist set с limit и инициализацией состояний пар.
+/// Строит checklist set: pairs, limit, инициализация состояний пар.
+///
+/// RFC 8445
+/// [§6.1.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.2):
+/// формирование пар для каждого data stream, затем §6.1.2.5 limit и
+/// §6.1.2.6 initial pair states.
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 ChecklistSet buildChecklistSet({
   required List<ChecklistStreamInput> streams,
   required IceRole localRole,
@@ -202,7 +253,12 @@ ChecklistSet buildChecklistSet({
   return initializePairStates(set: set, localRole: localRole);
 }
 
-/// Входные данные для одного data stream.
+/// Входные данные одного data stream при построении checklist set.
+///
+/// RFC 8445
+/// [§6.1.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.2).
+///
+/// Spec: `docs/spec/sections/6_1_2_2_forming_pairs.md`.
 final class ChecklistStreamInput {
   const ChecklistStreamInput({
     required this.streamId,

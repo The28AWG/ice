@@ -10,7 +10,12 @@ import 'package:ice/src/types/ice_role.dart';
 import 'package:ice/src/types/pair_state.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// Планирование triggered check (§7.3.1.4).
+/// Планирование triggered check при приёме STUN Binding request.
+///
+/// RFC 8445
+/// [§7.3.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.4).
+///
+/// Spec: `docs/spec/sections/7_3_1_4_triggered_checks.md`.
 final class TriggeredCheckSchedule {
   const TriggeredCheckSchedule({
     required this.checklistSet,
@@ -29,7 +34,12 @@ final class TriggeredCheckSchedule {
   final bool pendingControlledNomination;
 }
 
-/// Контекст обработки существующей пары (§7.3.1.4).
+/// Контекст обработки существующей пары при triggered check.
+///
+/// RFC 8445
+/// [§7.3.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.4).
+///
+/// Spec: `docs/spec/sections/7_3_1_4_triggered_checks.md`.
 final class TriggeredExistingPairContext {
   const TriggeredExistingPairContext({
     required this.checklistSet,
@@ -46,7 +56,12 @@ final class TriggeredExistingPairContext {
   final bool pendingControlledNomination;
 }
 
-/// Результат triggered-check scheduling (§7.3.1.4).
+/// Результат triggered-check scheduling.
+///
+/// RFC 8445
+/// [§7.3.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.4).
+///
+/// Spec: `docs/spec/sections/7_3_1_4_triggered_checks.md`.
 final class TriggeredCheckOutcome {
   const TriggeredCheckOutcome({
     required this.checklistSet,
@@ -61,7 +76,13 @@ final class TriggeredCheckOutcome {
   final bool nothingToDo;
 }
 
-/// Строит пару для triggered check (§7.3.1.4).
+/// Строит candidate pair для triggered check по адресу приёма.
+///
+/// RFC 8445
+/// [§7.3.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.4).
+///
+/// Spec: `docs/spec/sections/7_3_1_4_triggered_checks.md`.
+/// Tests: `test/spec/rfc_7_3_1_4_triggered_checks_test.dart`.
 CandidatePair? constructTriggeredPair({
   required List<Candidate> localCandidates,
   required Candidate remoteCandidate,
@@ -79,7 +100,13 @@ CandidatePair? constructTriggeredPair({
   return CandidatePair(local: local, remote: remoteCandidate);
 }
 
-/// Находит local candidate (host/relay, never srflx) по адресу приёма.
+/// Находит local candidate (host/relay, never srflx/prflx) по адресу приёма.
+///
+/// RFC 8445
+/// [§7.3.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.4).
+///
+/// Spec: `docs/spec/sections/7_3_1_4_triggered_checks.md`.
+/// Tests: `test/spec/rfc_7_3_1_4_triggered_checks_test.dart`.
 Candidate? findLocalCandidateForReceived({
   required List<Candidate> localCandidates,
   required TransportAddress receivedOn,
@@ -104,7 +131,13 @@ Candidate? findLocalCandidateForReceived({
   return null;
 }
 
-/// Планирует triggered check по state пары (§7.3.1.4).
+/// Планирует triggered check по state пары и enqueue в triggered queue.
+///
+/// RFC 8445
+/// [§7.3.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3.1.4).
+///
+/// Spec: `docs/spec/sections/7_3_1_4_triggered_checks.md`.
+/// Tests: `test/spec/rfc_7_3_1_4_triggered_checks_test.dart`.
 TriggeredCheckOutcome scheduleTriggeredCheck(TriggeredCheckSchedule schedule) {
   final checklistIndex = schedule.checklistSet.checklists.indexWhere(
     (c) => c.streamId == schedule.streamId,

@@ -3,7 +3,14 @@ import 'dart:typed_data';
 import 'package:ice/src/types/address_family.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// Парсит IPv6 в 8 hextets (RFC 5952 input).
+/// Парсит IPv6-строку в 8 hextets для STUN address encoding.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15)
+/// (MAPPED-ADDRESS / XOR-MAPPED-ADDRESS value layout).
+///
+/// Spec: `docs/spec/sections/7_1_stun_extensions.md`.
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 List<int> parseIpv6Hextets(String host) {
   final lower = host.toLowerCase();
   if (!lower.contains('::')) {
@@ -39,7 +46,12 @@ List<int> _hextetsFromParts(List<String> parts) {
   return hextets;
 }
 
-/// Форматирует hextets в IPv6 строку с `::` compression.
+/// Форматирует 8 hextets в каноническую IPv6-строку с `::` compression.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 String formatIpv6Hextets(List<int> hextets) {
   var bestStart = -1;
   var bestLen = 0;
@@ -79,7 +91,13 @@ String formatIpv6Hextets(List<int> hextets) {
   return '$left::$right';
 }
 
-/// Кодирует MAPPED-ADDRESS value (RFC 5389 §15).
+/// Кодирует STUN MAPPED-ADDRESS attribute value.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Spec: `docs/spec/sections/16_stun_attributes.md`.
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Uint8List encodeMappedAddressValue(TransportAddress address) {
   if (addressFamily(address.host) == AddressFamily.ipv4) {
     final parts = address.host.split('.');
@@ -108,7 +126,13 @@ Uint8List encodeMappedAddressValue(TransportAddress address) {
   return value;
 }
 
-/// Декодирует MAPPED-ADDRESS value (RFC 5389 §15).
+/// Декодирует STUN MAPPED-ADDRESS attribute value.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Spec: `docs/spec/sections/16_stun_attributes.md`.
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 TransportAddress decodeMappedAddressValue(Uint8List value) {
   final port = ((value[2] << 8) | value[3]) & 0xFFFF;
   if (value[1] == 0x01) {
@@ -125,7 +149,12 @@ TransportAddress decodeMappedAddressValue(Uint8List value) {
   return TransportAddress(host: '::', port: port);
 }
 
-/// XOR-маска для IPv6 XOR-MAPPED-ADDRESS (RFC 5389).
+/// XOR-маска для IPv6 XOR-MAPPED-ADDRESS (magic cookie + transaction ID).
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_16_stun_attributes_test.dart`.
 Uint8List xorMappedAddressMask(int cookie, Uint8List transactionId) {
   final mask = Uint8List(16);
   mask[0] = (cookie >> 24) & 0xFF;

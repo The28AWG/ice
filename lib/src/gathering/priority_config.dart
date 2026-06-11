@@ -2,6 +2,12 @@ import 'package:ice/src/errors/ice_exception.dart';
 import 'package:ice/src/types/candidate_type.dart';
 
 /// RECOMMENDED type preference values (§5.1.2.2).
+///
+/// RFC 8445
+/// [§5.1.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.2.2).
+///
+/// Spec: `docs/spec/sections/5_1_2_1_priority_formula.md`.
+/// Tests: `test/spec/rfc_5_1_2_1_priority_formula_test.dart`.
 final class TypePreferenceDefaults {
   const TypePreferenceDefaults({
     this.host = 126,
@@ -17,6 +23,7 @@ final class TypePreferenceDefaults {
 
   static const recommended = TypePreferenceDefaults();
 
+  /// Type preference для типа кандидата (§5.1.2.2).
   int forType(CandidateType type) => switch (type) {
     CandidateType.host => host,
     CandidateType.peerReflexive => peerReflexive,

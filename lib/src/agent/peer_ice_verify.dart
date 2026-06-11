@@ -30,6 +30,8 @@ PeerIceVerifyResult verifyPeerIceSupport(IceParameters peer) {
 }
 
 /// MUST: peer ICE support перед lite processing (§6.2).
+///
+/// Tests: `test/spec/rfc_6_2_lite_processing_test.dart`.
 void requirePeerIceSupport(IceParameters peer) {
   final result = verifyPeerIceSupport(peer);
   if (!result.supported) {

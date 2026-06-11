@@ -11,7 +11,12 @@ import 'package:ice/src/types/ice_role.dart';
 export 'package:ice/src/connectivity/stun_binding_request.dart'
     show ConnectivityBindingRequest;
 
-/// Состояние планировщика connectivity checks (§6.1.4).
+/// Состояние планировщика connectivity checks.
+///
+/// RFC 8445
+/// [§6.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4).
+///
+/// Spec: `docs/spec/sections/6_1_4_scheduling.md`.
 final class CheckSchedulerState {
   CheckSchedulerState({
     required this.set,
@@ -26,7 +31,13 @@ final class CheckSchedulerState {
   bool initialCheckPerformed;
 }
 
-/// Создаёт состояние планировщика для checklist set.
+/// Создаёт состояние планировщика с triggered-очередями per stream.
+///
+/// RFC 8445
+/// [§6.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4).
+///
+/// Spec: `docs/spec/sections/6_1_4_scheduling.md`.
+/// Tests: `test/spec/rfc_6_1_4_scheduling_test.dart`.
 CheckSchedulerState createCheckSchedulerState(ChecklistSet set) {
   final streamIds = <String>[];
   for (final checklist in set.checklists) {
@@ -38,7 +49,14 @@ CheckSchedulerState createCheckSchedulerState(ChecklistSet set) {
   );
 }
 
-/// Выбирает следующую пару для check (§6.1.4.2).
+/// Выбирает следующую пару для ordinary или triggered check.
+///
+/// RFC 8445
+/// [§6.1.4.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4.2):
+/// round-robin по checklists, triggered queue имеет приоритет.
+///
+/// Spec: `docs/spec/sections/6_1_4_scheduling.md`.
+/// Tests: `test/spec/rfc_6_1_4_scheduling_test.dart`.
 ScheduledCheck? pickNextScheduledCheck({
   required CheckSchedulerState state,
   required IceRole localRole,
@@ -98,7 +116,13 @@ ScheduledCheck? _tryPickScheduledAtIndex({
   );
 }
 
-/// Первый check сразу после init (§6.1.4.2).
+/// Первый connectivity check сразу после инициализации checklist.
+///
+/// RFC 8445
+/// [§6.1.4.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4.2).
+///
+/// Spec: `docs/spec/sections/6_1_4_scheduling.md`.
+/// Tests: `test/spec/rfc_6_1_4_scheduling_test.dart`.
 ScheduledCheck? pickInitialScheduledCheck({
   required CheckSchedulerState state,
   required IceRole localRole,
@@ -112,7 +136,14 @@ ScheduledCheck? pickInitialScheduledCheck({
   return check;
 }
 
-/// Выполняет scheduled check: обновляет state machine и отправляет STUN.
+/// Выполняет scheduled check: Waiting → In-Progress и отправка STUN Binding.
+///
+/// RFC 8445
+/// [§6.1.4](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4):
+/// state transition §6.1.2.6, STUN request §7.2.2.
+///
+/// Spec: `docs/spec/sections/6_1_4_scheduling.md`.
+/// Tests: `test/spec/rfc_6_1_4_scheduling_test.dart`.
 Future<void> performScheduledCheck({
   required CheckSchedulerState state,
   required ScheduledCheck scheduled,
@@ -140,7 +171,13 @@ Future<void> performScheduledCheck({
   );
 }
 
-/// Обработка Ta tick (§6.1.4.2).
+/// Обработка Ta timer tick: pick и perform следующего check.
+///
+/// RFC 8445
+/// [§6.1.4.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4.2).
+///
+/// Spec: `docs/spec/sections/6_1_4_scheduling.md`.
+/// Tests: `test/spec/rfc_6_1_4_scheduling_test.dart`.
 Future<ScheduledCheck?> onTaTick({
   required CheckSchedulerState state,
   required IceRole localRole,

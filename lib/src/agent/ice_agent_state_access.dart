@@ -14,7 +14,10 @@ extension IceAgentStateAccess on IceAgentState {
   Map<String, TriggeredCheckQueue> get triggeredQueues => lists.triggeredQueues;
 }
 
-/// Применяет [AgentStateCopy] к состоянию agent.
+/// Применяет [AgentStateCopy] к состоянию agent (§6).
+///
+/// RFC 8445
+/// [§6.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1).
 IceAgentState copyAgentState(IceAgentState state, AgentStateCopy patch) =>
     state.copyWith(
       lists: patch.lists == null ? null : _copyLists(state.lists, patch.lists!),

@@ -7,8 +7,15 @@ import 'package:ice/src/connectivity/stun_constants.dart';
 import 'package:ice/src/connectivity/stun_response_parser.dart';
 import 'package:ice/src/connectivity/stun_wire_finalize.dart';
 
-/// Параметры TURN Refresh (RFC 5766 §7).
+/// Параметры TURN Refresh request.
+///
+/// RFC 5766
+/// [§7](https://datatracker.ietf.org/doc/html/rfc5766#section-7);
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11)
+/// (R10).
 final class TurnRefreshRequest {
+  /// Создаёт параметры TURN Refresh.
   const TurnRefreshRequest({
     required this.username,
     required this.password,
@@ -16,13 +23,28 @@ final class TurnRefreshRequest {
     this.transactionId,
   });
 
+  /// TURN username (long-term credential).
   final String username;
+
+  /// TURN password.
   final String password;
+
+  /// Requested allocation lifetime (seconds).
   final int? lifetimeSeconds;
+
+  /// Optional fixed transaction ID (тесты).
   final Uint8List? transactionId;
 }
 
-/// Строит TURN Refresh request с MI + FINGERPRINT (RFC 5766 §7, §11 R10).
+/// Строит TURN Refresh request с MESSAGE-INTEGRITY и FINGERPRINT.
+///
+/// RFC 5766
+/// [§7](https://datatracker.ietf.org/doc/html/rfc5766#section-7);
+/// RFC 8445
+/// [§11](https://datatracker.ietf.org/doc/html/rfc8445#section-11).
+///
+/// Spec: `docs/spec/sections/11_keepalives.md`.
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 Uint8List buildTurnRefreshRequest(TurnRefreshRequest request) {
   final txId = request.transactionId ?? _randomTransactionId();
   final attributes = <List<int>>[
@@ -57,7 +79,12 @@ Uint8List buildTurnRefreshRequest(TurnRefreshRequest request) {
   );
 }
 
-/// Проверяет STUN method Refresh (RFC 5766).
+/// Проверяет, является ли пакет TURN Refresh request.
+///
+/// RFC 5766
+/// [§7](https://datatracker.ietf.org/doc/html/rfc5766#section-7).
+///
+/// Tests: `test/spec/rfc_11_keepalives_test.dart`.
 bool isTurnRefreshRequest(Uint8List message) {
   if (message.length < 2) {
     return false;

@@ -1,0 +1,51 @@
+# Конфигурация tool/check_doc_coverage.dart
+#
+# Запуск: dart run tool/check_doc_coverage.dart
+# Отчёт: dart run tool/check_doc_coverage.dart --report=markdown > doc_coverage.md
+
+public_entry: lib/ice.dart
+
+# Префиксы путей, где API обязан ссылаться на RFC 8445.
+rfc_modules:
+  - lib/src/gathering/
+  - lib/src/checklist/
+  - lib/src/connectivity/
+  - lib/src/nomination/
+  - lib/src/restart/
+  - lib/src/keepalive/
+  - lib/src/agent/
+
+# Типы/модули без прямой привязки к процедурам RFC — только summary.
+rfc_exempt:
+  - lib/src/types/
+  - lib/src/errors/
+  - lib/src/transport/
+
+# Не проверять (внутренние хелперы, сгенерированные файлы).
+exclude_paths:
+  - lib/src/connectivity/stun_crc32.dart
+
+# Игнорировать private и @visibleForTesting.
+skip_private: true
+
+# Поля record/data-классов не требуют отдельного dartdoc (достаточно класса).
+check_fields: false
+
+# Файлы внутреннего состояния — только классы и функции верхнего уровня.
+light_touch_paths:
+  - lib/src/agent/agent_state_copy.dart
+  - lib/src/agent/ice_agent_state.dart
+  - lib/src/agent/ice_agent_lists_state.dart
+  - lib/src/agent/ice_agent_data.dart
+  - lib/src/agent/lite_agent_data.dart
+
+requirements:
+  summary_min_length: 12
+  rfc_pattern: 'RFC 8445'
+  test_path_pattern: 'test/(spec|unit)/'
+
+severity:
+  missing_doc: error
+  short_summary: warning
+  missing_rfc: warning
+  missing_test_link: info

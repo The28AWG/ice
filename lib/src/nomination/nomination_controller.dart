@@ -6,15 +6,31 @@ import 'package:ice/src/types/candidate_pair.dart';
 import 'package:ice/src/types/ice_role.dart';
 import 'package:ice/src/types/pair_state.dart';
 
-/// План nomination check с USE-CANDIDATE (§8.1.1).
+/// План nomination connectivity check с USE-CANDIDATE.
+///
+/// RFC 8445
+/// [§8.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.1).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 final class NominationPlan {
+  /// Создаёт план nomination check.
   const NominationPlan({required this.streamId, required this.pair});
 
+  /// Media stream ID.
   final String streamId;
+
+  /// Candidate pair для nomination (Waiting + USE-CANDIDATE).
   final CandidatePair pair;
 }
 
-/// Выбирает valid pair для nomination (§8.1.1).
+/// Выбирает valid pair для nomination (highest pair priority).
+///
+/// RFC 8445
+/// [§8.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.1).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 CandidatePair? selectPairForNomination({
   required ValidList validList,
   required int componentId,
@@ -47,6 +63,11 @@ CandidatePair? selectPairForNomination({
 }
 
 /// Следующий component без nomination в valid list.
+///
+/// RFC 8445
+/// [§8.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.1).
+///
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 int? nextComponentForNomination(ValidList validList) {
   for (final componentId in validList.componentIds()) {
     if (!validList.hasNominatedForComponent(componentId)) {
@@ -56,7 +77,13 @@ int? nextComponentForNomination(ValidList validList) {
   return null;
 }
 
-/// Готовит nomination: enqueue triggered + USE-CANDIDATE (§8.1.1).
+/// Готовит nomination: enqueue triggered check + USE-CANDIDATE.
+///
+/// RFC 8445
+/// [§8.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.1).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 NominationPlan? prepareNomination({
   required String streamId,
   required ValidList validList,
@@ -82,7 +109,14 @@ NominationPlan? prepareNomination({
   return NominationPlan(streamId: streamId, pair: waiting);
 }
 
-/// Selected pair при aggressive nomination (§8.1.1, RFC 5245).
+/// Разрешает selected pair при aggressive nomination.
+///
+/// RFC 8445
+/// [§8.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-8.1.1);
+/// RFC 5245 (ICE-2 option).
+///
+/// Spec: `docs/spec/sections/8_1_nominating.md`.
+/// Tests: `test/spec/rfc_8_1_nominating_test.dart`.
 CandidatePair? resolveSelectedPair({
   required ValidList validList,
   required int componentId,

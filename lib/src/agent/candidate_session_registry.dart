@@ -1,6 +1,12 @@
 import 'package:ice/src/types/candidate.dart';
 
-/// Учёт использования local candidate несколькими ICE-сессиями (§8.3.1, forking).
+/// Учёт использования local candidate несколькими ICE-сессиями (§8.3.1).
+///
+/// RFC 8445
+/// [§8.3.1](https://datatracker.ietf.org/doc/html/rfc8445#section-8.3.1).
+///
+/// Spec: `docs/spec/sections/8_3_freeing_candidates.md`.
+/// Tests: `test/spec/rfc_8_3_freeing_candidates_test.dart`.
 final class CandidateSessionRegistry {
   final Map<String, Set<String>> _sessionsByKey = {};
 

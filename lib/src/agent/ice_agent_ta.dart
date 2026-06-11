@@ -15,7 +15,10 @@ import 'package:ice/src/types/candidate_pair.dart';
 
 export 'package:ice/src/agent/agent_connectivity_check_input.dart';
 
-/// Результат отправки connectivity check через agent.
+/// Результат отправки connectivity check через agent (§14).
+///
+/// RFC 8445
+/// [§14](https://datatracker.ietf.org/doc/html/rfc8445#section-14).
 final class IceAgentCheckOutcome {
   const IceAgentCheckOutcome({
     required this.state,
@@ -42,6 +45,10 @@ final class IceAgentTaTickResult {
 }
 
 /// Первый check + sync RTO tracker N (§6.1.4.2, §14.3).
+///
+/// RFC 8445
+/// [§14.3](https://datatracker.ietf.org/doc/html/rfc8445#section-14.3).
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 Future<IceAgentCheckOutcome?> runAgentInitialConnectivityCheckWithSync(
   AgentConnectivityCheckInput input,
 ) {
@@ -50,6 +57,10 @@ Future<IceAgentCheckOutcome?> runAgentInitialConnectivityCheckWithSync(
 }
 
 /// Первый check сразу после init, без ожидания Ta (§6.1.4.2).
+///
+/// RFC 8445
+/// [§14.2](https://datatracker.ietf.org/doc/html/rfc8445#section-14.2).
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 Future<IceAgentCheckOutcome?> runAgentInitialConnectivityCheck(
   AgentConnectivityCheckInput input,
 ) async {
@@ -64,6 +75,10 @@ Future<IceAgentCheckOutcome?> runAgentInitialConnectivityCheck(
 }
 
 /// Ta tick: следующий scheduled check, если Ta due (§6.1.4.2, §14.2).
+///
+/// RFC 8445
+/// [§14.2](https://datatracker.ietf.org/doc/html/rfc8445#section-14.2).
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 Future<IceAgentTaTickResult> runAgentTaConnectivityCheck(
   AgentConnectivityCheckInput input,
 ) async {
@@ -114,6 +129,10 @@ IceAgentState applyAgentRtoTimeouts({
 }
 
 /// Синхронизирует RTO tracker с checklist set (§14.3).
+///
+/// RFC 8445
+/// [§14.3](https://datatracker.ietf.org/doc/html/rfc8445#section-14.3).
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 void syncRtoTrackerTotalChecks({
   required ConnectivityRtoTracker tracker,
   required IceAgentState state,

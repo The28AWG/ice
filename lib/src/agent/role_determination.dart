@@ -5,6 +5,12 @@ import 'package:ice/src/types/ice_role.dart';
 export 'package:ice/src/agent/role_restart_input.dart';
 
 /// Начальная роль агента (§6.1.1).
+///
+/// RFC 8445
+/// [§6.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.1).
+///
+/// Spec: `docs/spec/sections/6_1_1_role.md`.
+/// Tests: `test/spec/rfc_6_1_1_role_test.dart`.
 IceRole determineInitialRole({
   required IceImplementation localImplementation,
   required IceImplementation peerImplementation,
@@ -22,6 +28,12 @@ IceRole determineInitialRole({
 }
 
 /// Нужно ли пересчитать роль при ICE restart (§6.1.1, §9).
+///
+/// RFC 8445
+/// [§6.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.1),
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Tests: `test/spec/rfc_6_1_1_role_test.dart`, `test/spec/rfc_9_restart_test.dart`.
 bool mayRedetermineRoleOnRestart(RoleRedeterminationContext context) {
   if (context.roleConflictOccurred) {
     return true;
@@ -39,6 +51,12 @@ bool mayRedetermineRoleOnRestart(RoleRedeterminationContext context) {
 }
 
 /// Роль после restart: сохранить или пересчитать (§6.1.1, §9).
+///
+/// RFC 8445
+/// [§6.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.1),
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 IceRole resolveRoleOnRestart(RoleRestartInput input) {
   if (input.peerRequestedRedetermination ||
       mayRedetermineRoleOnRestart(

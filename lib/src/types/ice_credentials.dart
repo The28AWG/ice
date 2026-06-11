@@ -4,6 +4,13 @@ import 'dart:math';
 import 'package:ice/src/errors/ice_exception.dart';
 
 /// Username fragment и password для connectivity checks (§5.3).
+///
+/// RFC 8445
+/// [§4](https://datatracker.ietf.org/doc/html/rfc8445#section-4),
+/// [§5.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.3).
+///
+/// Spec: `docs/spec/sections/5_3_candidate_exchange.md`.
+/// Tests: `test/spec/rfc_5_3_candidate_exchange_test.dart`.
 final class IceCredentials {
   const IceCredentials({
     required this.usernameFragment,

@@ -10,8 +10,10 @@ final class TaTimer {
   Duration _ta;
   DateTime? _lastTickAt;
 
+  /// Текущее значение Ta pacing timer (§14.2).
   Duration get ta => _ta;
 
+  /// Обновляет Ta после измерения RTT (§14.2).
   void setTa(Duration value) {
     _ta = value;
   }

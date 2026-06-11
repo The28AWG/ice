@@ -9,6 +9,7 @@ Dart-библиотека Interactive Connectivity Establishment. **Единст
 3. Реализовать **только** запрошенный раздел; не смешивать соседние процедуры.
 4. Добавить/обновить тесты с привязкой к тому же разделу RFC.
 5. Пройти проверку spec-compliance (чеклист в spec-файле).
+6. Добавить dartdoc по шаблону из `docs/DOCUMENTATION.md`; прогнать `dart run tool/check_doc_coverage.dart`.
 
 ## Структура пакета
 
@@ -38,7 +39,7 @@ test/
 |---------|-------|
 | Файл | ≤ 250 LOC (без комментариев) |
 | Класс | 1 публичный тип на файл; исключение: `sealed` + подтипы в одном файле |
-| Метод | ≤ 40 LOC, ≤ 4 параметра (см. правило input-классов ниже) |
+| Метод | ≤ 40 SLOC (тело без dartdoc), ≤ 4 параметра (см. правило input-классов ниже) |
 | Цикломатическая сложность | ≤ 12 |
 | Вложенность | ≤ 4 |
 | Наследование | только `sealed`/`enum`; поведение — композиция и делегаты |
@@ -79,6 +80,8 @@ Input-класс **не** решает LOC, complexity и coupling — для э
 dart test
 dcm analyze lib test
 dcm calculate-metrics --reporter=console lib
+dart run tool/check_doc_coverage.dart --fail-on=error
+./tool/generate_api_docs.sh   # HTML → docs/api/
 ```
 
 ## Запрещено

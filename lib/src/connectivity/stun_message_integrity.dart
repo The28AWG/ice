@@ -5,15 +5,28 @@ import 'package:crypto/crypto.dart';
 import 'package:ice/src/connectivity/stun_constants.dart';
 import 'package:ice/src/connectivity/stun_crc32.dart';
 
-/// Позиция MESSAGE-INTEGRITY в STUN-сообщении.
+/// Позиция MESSAGE-INTEGRITY attribute в STUN-сообщении.
+///
+/// RFC 5389
+/// [§15.4](https://datatracker.ietf.org/doc/html/rfc5389#section-15.4).
 final class MessageIntegrityLocation {
+  /// Создаёт позицию MESSAGE-INTEGRITY в wire-пакете.
   const MessageIntegrityLocation({required this.offset, required this.value});
 
+  /// Смещение attribute TLV в сообщении.
   final int offset;
+
+  /// 20-byte HMAC-SHA1 value.
   final Uint8List value;
 }
 
-/// Ищет MESSAGE-INTEGRITY attribute (RFC 5389 §15.4).
+/// Ищет MESSAGE-INTEGRITY attribute в STUN-сообщении.
+///
+/// RFC 5389
+/// [§15.4](https://datatracker.ietf.org/doc/html/rfc5389#section-15.4).
+///
+/// Spec: `docs/spec/sections/7_3_stun_server.md`.
+/// Tests: `test/spec/rfc_7_3_stun_server_test.dart`.
 MessageIntegrityLocation? findMessageIntegrityAttribute(Uint8List message) {
   var offset = 20;
   while (offset + 4 <= message.length) {
@@ -38,7 +51,15 @@ MessageIntegrityLocation? findMessageIntegrityAttribute(Uint8List message) {
   return null;
 }
 
-/// Проверяет MESSAGE-INTEGRITY short-term credential (§7.3, RFC 5389 §15.4).
+/// Проверяет MESSAGE-INTEGRITY short-term credential.
+///
+/// RFC 5389
+/// [§15.4](https://datatracker.ietf.org/doc/html/rfc5389#section-15.4);
+/// RFC 8445
+/// [§7.3](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3).
+///
+/// Spec: `docs/spec/sections/7_3_stun_server.md`.
+/// Tests: `test/spec/rfc_7_3_stun_server_test.dart`.
 bool verifyStunMessageIntegrity({
   required Uint8List message,
   required String password,
@@ -61,7 +82,15 @@ bool verifyStunMessageIntegrity({
   return _bytesEqual(expected, location.value);
 }
 
-/// Проверяет FINGERPRINT (RFC 5389 §15.5, §7.3).
+/// Проверяет FINGERPRINT attribute.
+///
+/// RFC 5389
+/// [§15.5](https://datatracker.ietf.org/doc/html/rfc5389#section-15.5);
+/// RFC 8445
+/// [§7.3](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3).
+///
+/// Spec: `docs/spec/sections/7_3_stun_server.md`.
+/// Tests: `test/spec/rfc_7_3_stun_server_test.dart`.
 bool verifyStunFingerprint(Uint8List message) {
   var offset = 20;
   int? fingerprintOffset;
@@ -100,9 +129,16 @@ bool verifyStunFingerprint(Uint8List message) {
   return computed == received;
 }
 
-/// Аутентификация входящего Binding request (§7.2.2, §7.3).
+/// Аутентифицирует входящий Binding request на STUN server.
 ///
 /// Password = local agent password (peer signs with receiver's password).
+///
+/// RFC 8445
+/// [§7.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.2),
+/// [§7.3](https://datatracker.ietf.org/doc/html/rfc8445#section-7.3).
+///
+/// Spec: `docs/spec/sections/7_3_stun_server.md`.
+/// Tests: `test/spec/rfc_7_3_stun_server_test.dart`.
 bool verifyIncomingBindingRequestAuth({
   required Uint8List packet,
   required String localPassword,
@@ -110,9 +146,16 @@ bool verifyIncomingBindingRequestAuth({
     verifyStunMessageIntegrity(message: packet, password: localPassword) &&
     verifyStunFingerprint(packet);
 
-/// Аутентификация Binding response на клиенте (§7.2.2, §7.2.5).
+/// Аутентифицирует Binding response на STUN client.
 ///
 /// Password = peer password (тот же, что в исходящем request).
+///
+/// RFC 8445
+/// [§7.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.2),
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5).
+///
+/// Spec: `docs/spec/sections/7_2_stun_client.md`.
+/// Tests: `test/spec/rfc_7_2_stun_client_test.dart`.
 bool verifyOutgoingBindingResponseAuth({
   required Uint8List packet,
   required String remotePassword,
@@ -120,12 +163,23 @@ bool verifyOutgoingBindingResponseAuth({
     verifyStunMessageIntegrity(message: packet, password: remotePassword) &&
     verifyStunFingerprint(packet);
 
-/// Нужна ли проверка MI (после получения answer / remote password).
+/// Нужна ли проверка MESSAGE-INTEGRITY после получения answer.
+///
+/// RFC 8445
+/// [§7.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.2).
+///
+/// Tests: `test/spec/rfc_7_2_stun_client_test.dart`.
 bool shouldVerifyBindingRequestAuth({
   required bool peerAnswerReceived,
   String? remotePassword,
 }) => peerAnswerReceived && remotePassword != null && remotePassword.isNotEmpty;
 
+/// Вычисляет MESSAGE-INTEGRITY HMAC-SHA1.
+///
+/// RFC 5389
+/// [§15.4](https://datatracker.ietf.org/doc/html/rfc5389#section-15.4).
+///
+/// Tests: `test/spec/rfc_7_3_stun_server_test.dart`.
 Uint8List computeStunMessageIntegrity(List<int> message, List<int> key) {
   final hmac = Hmac(sha1, key);
   return Uint8List.fromList(hmac.convert(message).bytes);

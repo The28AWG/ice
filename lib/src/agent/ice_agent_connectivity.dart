@@ -39,6 +39,9 @@ final class AgentBindingIcmpFailureInput {
 }
 
 /// Вход для обработки Binding response через [IceAgent].
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5).
 final class IceAgentBindingResponseInput {
   const IceAgentBindingResponseInput({
     required this.pending,
@@ -55,7 +58,11 @@ final class IceAgentBindingResponseInput {
   final String? remotePassword;
 }
 
-/// Выбирает следующий scheduled check (§6.1.4.2).
+/// Выбирает следующий scheduled connectivity check (§6.1.4.2).
+///
+/// RFC 8445
+/// [§6.1.4.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4.2).
+/// Tests: `test/spec/rfc_ice_agent_connectivity_test.dart`.
 ScheduledCheck? pickAgentConnectivityCheck({required IceAgentState state}) {
   final scheduler = state.schedulerState;
   final initial = pickInitialScheduledCheck(
@@ -69,6 +76,10 @@ ScheduledCheck? pickAgentConnectivityCheck({required IceAgentState state}) {
 }
 
 /// Переводит пару в In-Progress перед отправкой check (§6.1.4.2).
+///
+/// RFC 8445
+/// [§6.1.4.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.4.2).
+/// Tests: `test/spec/rfc_ice_agent_connectivity_test.dart`.
 IceAgentState markAgentCheckInProgress({
   required IceAgentState state,
   required ScheduledCheck scheduled,
@@ -94,6 +105,10 @@ IceAgentState markAgentCheckInProgress({
 }
 
 /// Обрабатывает Binding response и обновляет agent state (§7.2.5).
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5).
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 IceAgentState applyAgentBindingResponse({
   required IceAgentState state,
   required IceAgentBindingResponseInput input,
@@ -115,11 +130,19 @@ IceAgentState applyAgentBindingResponse({
 }
 
 /// Коррелирует STUN response с pending check через RTO tracker (§7.2.5 R1).
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5).
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 CorrelatedBindingResponseInput? correlateAgentBindingResponse(
   BindingCorrelationRequest request,
 ) => correlateBindingResponse(request);
 
 /// Обрабатывает correlated Binding response (§7.2.5).
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5).
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 IceAgentState applyAgentCorrelatedBindingResponse({
   required IceAgentState state,
   required CorrelatedBindingResponseInput input,
@@ -142,6 +165,10 @@ IceAgentState applyAgentCorrelatedBindingResponse({
 }
 
 /// Обрабатывает hard ICMP error (§7.2.5.2.2).
+///
+/// RFC 8445
+/// [§7.2.5.2.2](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.2).
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 IceAgentState applyAgentBindingIcmpFailure(AgentBindingIcmpFailureInput input) {
   final outcome = handleBindingIcmpFailure(
     BindingIcmpFailureContext(
@@ -158,6 +185,10 @@ IceAgentState applyAgentBindingIcmpFailure(AgentBindingIcmpFailureInput input) {
 }
 
 /// Обрабатывает timeout connectivity check (§7.2.5.2.3).
+///
+/// RFC 8445
+/// [§7.2.5.2.3](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.2.3).
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 IceAgentState applyAgentBindingTimeout({
   required IceAgentState state,
   required PendingConnectivityCheck pending,

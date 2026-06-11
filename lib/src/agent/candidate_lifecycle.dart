@@ -39,7 +39,13 @@ bool canReleaseLocalCandidate({
   return !selectedLocals.contains(candidate);
 }
 
-/// Srflx освобождается неявно через keepalive (§8.3.1).
+/// Srflx освобождается неявно при остановке keepalive (§8.3.1).
+///
+/// RFC 8445
+/// [§8.3.1](https://datatracker.ietf.org/doc/html/rfc8445#section-8.3.1).
+///
+/// Spec: `docs/spec/sections/8_3_freeing_candidates.md`.
+/// Tests: `test/spec/rfc_8_3_freeing_candidates_test.dart`.
 bool releaseServerReflexiveByKeepaliveStop(CandidateType type) =>
     type == CandidateType.serverReflexive;
 

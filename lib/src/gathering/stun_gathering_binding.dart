@@ -7,14 +7,35 @@ import 'package:ice/src/connectivity/stun_response_parser.dart';
 import 'package:ice/src/keepalive/gather_binding_refresh.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// STUN ALTERNATE-SERVER (RFC 5389) — игнорируется при gathering (§5.1.1.2).
+/// STUN ALTERNATE-SERVER attribute — игнорируется при gathering.
+///
+/// RFC 5389; RFC 8445
+/// [§5.1.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.2).
 const int stunAlternateServerAttribute = 0x8023;
 
-/// Unauthenticated Binding для gathering (§5.1.1.2, RFC 5389).
+/// Строит unauthenticated STUN Binding request для gathering.
+///
+/// RFC 5389
+/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6);
+/// RFC 8445
+/// [§5.1.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.2).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 Uint8List buildGatherStunBindingRequest({Uint8List? transactionId}) =>
     buildGatherBindingRefreshRequest(transactionId: transactionId);
 
-/// Парсит mapped address; поддерживает XOR и legacy MAPPED (RFC 5389 §7.2.3).
+/// Парсит mapped address из gathering Binding response.
+///
+/// Поддерживает XOR-MAPPED-ADDRESS и legacy MAPPED-ADDRESS.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15);
+/// RFC 8445
+/// [§5.1.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.2).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 TransportAddress? parseGatherBindingMappedAddress(Uint8List message) {
   final parsed = parseStunBindingResponse(message);
   if (!parsed.isSuccess) {
@@ -23,7 +44,12 @@ TransportAddress? parseGatherBindingMappedAddress(Uint8List message) {
   return parsed.mappedAddress;
 }
 
-/// Success response с legacy MAPPED-ADDRESS для тестов backwards-compat.
+/// Строит success response с legacy MAPPED-ADDRESS для backwards-compat тестов.
+///
+/// RFC 5389
+/// [§15](https://datatracker.ietf.org/doc/html/rfc5389#section-15).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 Uint8List buildLegacyGatherBindingResponse({
   required Uint8List transactionId,
   required TransportAddress mappedAddress,

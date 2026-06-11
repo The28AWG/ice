@@ -4,10 +4,23 @@ import 'package:ice/src/types/address_family.dart';
 import 'package:ice/src/types/candidate_pair.dart';
 import 'package:ice/src/types/ice_role.dart';
 
-/// RFC 6724 precedence (§2.1, Table 1).
+/// RFC 6724 precedence (§2.1, Table 1) как local preference.
+///
+/// RFC 6724
+/// [§2.1](https://datatracker.ietf.org/doc/html/rfc6724#section-2.1);
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2)
+/// (lite-to-lite pair selection).
+///
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 int rfc6724Precedence(String host) => computeRfc6724LocalPreference(host);
 
-/// RFC 6724 label (§2.1, Table 1).
+/// RFC 6724 label (§2.1, Table 1) для address comparison.
+///
+/// RFC 6724
+/// [§2.1](https://datatracker.ietf.org/doc/html/rfc6724#section-2.1).
+///
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 int rfc6724Label(String host) {
   if (addressFamily(host) == AddressFamily.ipv4) {
     return 4;
@@ -18,6 +31,14 @@ int rfc6724Label(String host) {
 /// Сравнивает адреса по default address selection (RFC 6724 §2.1).
 ///
 /// Отрицательный результат — [a] предпочтительнее [b].
+///
+/// RFC 6724
+/// [§2.1](https://datatracker.ietf.org/doc/html/rfc6724#section-2.1);
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Spec: `docs/spec/sections/8_2_lite_concluding.md`.
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 int compareRfc6724Addresses(String a, String b) {
   final precA = rfc6724Precedence(a);
   final precB = rfc6724Precedence(b);
@@ -27,7 +48,14 @@ int compareRfc6724Addresses(String a, String b) {
   return rfc6724Label(a).compareTo(rfc6724Label(b));
 }
 
-/// Выбирает lite-to-lite пару по RFC 6724, затем pair priority (§8.2 R4).
+/// Выбирает lite-to-lite пару по RFC 6724, затем pair priority.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2)
+/// (R4).
+///
+/// Spec: `docs/spec/sections/8_2_lite_concluding.md`.
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 CandidatePair pickLitePairByRfc6724({
   required List<CandidatePair> pairs,
   required IceRole localRole,

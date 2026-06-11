@@ -4,11 +4,21 @@ import 'package:ice/src/types/candidate.dart';
 import 'package:ice/src/types/candidate_pair.dart';
 import 'package:ice/src/types/ice_role.dart';
 
-/// Pair priority (§6.1.2.3).
+/// Вычисляет pair priority по приоритетам кандидатов controlling и controlled.
 ///
-/// RFC 8445 §6.1.2.3:
-/// `pair priority = 2^32*MIN(G,D) + 2*MAX(G,D) + (G>D?1:0)`
-/// G — priority кандидата controlling, D — controlled.
+/// RFC 8445
+/// [§6.1.2.3](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.3):
+/// `pair priority = 2^32*MIN(G,D) + 2*MAX(G,D) + (G>D?1:0)`.
+///
+/// Spec: `docs/spec/sections/6_1_2_3_pair_priority.md`.
+/// Tests: `test/spec/rfc_6_1_2_3_pair_priority_test.dart`.
+///
+/// ```dart
+/// final priority = computePairPriority(
+///   controllingPriority: 2_130_706_431,
+///   controlledPriority: 1_000,
+/// );
+/// ```
 int computePairPriority({
   required int controllingPriority,
   required int controlledPriority,
@@ -21,7 +31,12 @@ int computePairPriority({
   return (min << 32) + (max << 1) + gGreater;
 }
 
-/// Pair priority для локального агента с известной ролью.
+/// Вычисляет pair priority, выбирая G/D по [IceRole] локального агента.
+///
+/// RFC 8445
+/// [§6.1.2.3](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.3).
+///
+/// Tests: `test/spec/rfc_6_1_2_3_pair_priority_test.dart`.
 int computePairPriorityForRole({
   required Candidate local,
   required Candidate remote,
@@ -35,9 +50,13 @@ int computePairPriorityForRole({
   );
 }
 
-/// Сортирует пары по убыванию pair priority (§6.1.2.3).
+/// Сортирует пары по убыванию pair priority.
 ///
+/// RFC 8445
+/// [§6.1.2.3](https://datatracker.ietf.org/doc/html/rfc8445#section-6.1.2.3).
 /// При равном priority порядок стабилен (сохраняется исходный).
+///
+/// Tests: `test/spec/rfc_6_1_2_3_pair_priority_test.dart`.
 List<CandidatePair> orderPairsByPriority({
   required List<CandidatePair> pairs,
   required IceRole localRole,
@@ -71,7 +90,12 @@ List<CandidatePair> orderPairsByPriority({
   return result;
 }
 
-/// Пересортировка пар после смены роли (§7.2.5.1 NOTE).
+/// Пересортировывает пары во всех чеклистах после смены роли агента.
+///
+/// RFC 8445 [§7.2.5.1](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.1)
+/// (NOTE: reorder checklist).
+///
+/// Tests: `test/spec/rfc_7_2_5_1_role_conflict_test.dart`.
 ChecklistSet resortChecklistSetForRole({
   required ChecklistSet set,
   required IceRole localRole,

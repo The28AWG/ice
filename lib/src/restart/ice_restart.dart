@@ -16,6 +16,12 @@ import 'package:ice/src/types/pair_state.dart';
 import 'package:ice/src/types/preserved_selected_pairs.dart';
 
 /// Входные данные ICE restart (§9).
+///
+/// RFC 8445
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Spec: `docs/spec/sections/9_restart.md`.
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 final class IceRestartInput {
   const IceRestartInput({
     required this.streamIds,
@@ -47,6 +53,12 @@ final class IceRestartInput {
 }
 
 /// Результат ICE restart (§9).
+///
+/// RFC 8445
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Spec: `docs/spec/sections/9_restart.md`.
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 final class IceRestartOutcome {
   const IceRestartOutcome({
     required this.newCredentials,
@@ -74,6 +86,11 @@ final class IceRestartOutcome {
 }
 
 /// Считает совпадающие transport-адреса local candidates (§9 R3).
+///
+/// RFC 8445
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 int countOverlappingCandidateAddresses({
   required List<Candidate> previous,
   required List<Candidate> next,
@@ -96,6 +113,11 @@ String _candidateAddressKey(Candidate candidate) =>
     '${candidate.componentId}';
 
 /// Собирает пары In-Progress для отмены транзакций (§9).
+///
+/// RFC 8445
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 List<CandidatePair> collectInProgressPairs(ChecklistSet set) {
   final pairs = <CandidatePair>[];
   for (final checklist in set.checklists) {
@@ -109,6 +131,11 @@ List<CandidatePair> collectInProgressPairs(ChecklistSet set) {
 }
 
 /// Генерирует новые credentials, отличные от предыдущих (§9).
+///
+/// RFC 8445
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 IceCredentials rotateIceCredentials(IceCredentials previous) {
   for (var attempt = 0; attempt < 8; attempt++) {
     final next = IceCredentials.generate();
@@ -124,6 +151,12 @@ IceCredentials rotateIceCredentials(IceCredentials previous) {
 }
 
 /// Сбрасывает ICE state для restart (§9).
+///
+/// RFC 8445
+/// [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+///
+/// Spec: `docs/spec/sections/9_restart.md`.
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 IceRestartOutcome performIceRestart(IceRestartInput input) {
   final newCredentials = rotateIceCredentials(input.localCredentials);
   final localRole = resolveRoleOnRestart(

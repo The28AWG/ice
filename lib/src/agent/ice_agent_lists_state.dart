@@ -15,9 +15,11 @@ final class IceAgentListsState {
   final ValidListSet validListSet;
   final CheckSchedulerState schedulerState;
 
+  /// Triggered-check очереди по stream из scheduler state (§6.1.4.1).
   Map<String, TriggeredCheckQueue> get triggeredQueues =>
       schedulerState.triggeredQueues;
 
+  /// Копия с переопределёнными полями.
   IceAgentListsState copyWith({
     ChecklistSet? checklistSet,
     ValidListSet? validListSet,

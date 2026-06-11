@@ -24,9 +24,11 @@ final class InFlightCheckRegistry {
     return pending;
   }
 
+  /// Помечен ли check как отменённый без failure (§7.3.1.4).
   bool isCancelled(PendingConnectivityCheck pending) =>
       _cancelled.contains(_pendingKey(pending));
 
+  /// Снимает пару из реестра после завершения check (§7.3.1.4).
   void clear(PendingConnectivityCheck pending) {
     _active.remove(_pairKey(pending.streamId, pending.pair));
     _cancelled.remove(_pendingKey(pending));

@@ -11,6 +11,12 @@ import 'package:ice/src/types/candidate_type.dart';
 import 'package:ice/src/types/transport_address.dart';
 
 /// Вход full gathering (§5.1.1).
+///
+/// RFC 8445
+/// [§5.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 final class FullGatherInput {
   const FullGatherInput({
     required this.hostInput,
@@ -32,6 +38,11 @@ final class FullGatherInput {
 }
 
 /// Результат full gathering (§5.1.1).
+///
+/// RFC 8445
+/// [§5.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 final class FullGatherResult {
   const FullGatherResult({
     required this.candidates,
@@ -43,6 +54,12 @@ final class FullGatherResult {
 }
 
 /// Оркестрация gathering: host → STUN/TURN → foundation → prune (§5.1.1).
+///
+/// RFC 8445
+/// [§5.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 Future<FullGatherResult> gatherCandidates(FullGatherInput input) async {
   final hosts = gatherHostCandidates(input.hostInput);
   final serverPart = await _gatherServerCandidates(input, hosts);

@@ -2,6 +2,12 @@ import 'package:ice/src/types/candidate.dart';
 import 'package:ice/src/types/transport_address.dart';
 
 /// Уникальные endpoints для приёма STUN/data после exchange (§5.3 R5).
+///
+/// RFC 8445
+/// [§5.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.3).
+///
+/// Spec: `docs/spec/sections/5_3_candidate_exchange.md`.
+/// Tests: `test/spec/rfc_5_3_candidate_exchange_test.dart`.
 Set<TransportAddress> requiredReceiveEndpoints(
   List<Candidate> localCandidates,
 ) {
@@ -16,6 +22,11 @@ Set<TransportAddress> requiredReceiveEndpoints(
 }
 
 /// Проверяет готовность transport layer слушать все endpoints (§5.3 R5).
+///
+/// RFC 8445
+/// [§5.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.3).
+///
+/// Tests: `test/spec/rfc_5_3_candidate_exchange_test.dart`.
 bool isReceiveReadyAfterExchange({
   required List<Candidate> localCandidates,
   required Set<TransportAddress> listeningOn,
@@ -33,6 +44,11 @@ bool isReceiveReadyAfterExchange({
 }
 
 /// Endpoints без активного listener (§5.3 R5).
+///
+/// RFC 8445
+/// [§5.3](https://datatracker.ietf.org/doc/html/rfc8445#section-5.3).
+///
+/// Tests: `test/spec/rfc_5_3_candidate_exchange_test.dart`.
 List<TransportAddress> missingReceiveEndpoints({
   required List<Candidate> localCandidates,
   required Set<TransportAddress> listeningOn,

@@ -1,9 +1,13 @@
 import 'package:ice/src/types/candidate.dart';
 import 'package:ice/src/types/pair_state.dart';
 
-/// Пара local + remote кандидатов (§4).
+/// Пара local + remote кандидатов для connectivity checks (§4).
 ///
-/// RFC 8445 §4 — candidate pair for connectivity checks.
+/// RFC 8445
+/// [§4](https://datatracker.ietf.org/doc/html/rfc8445#section-4).
+///
+/// Spec: `docs/spec/sections/4_terminology.md`.
+/// Tests: `test/spec/rfc_6_1_2_2_forming_pairs_test.dart`.
 final class CandidatePair {
   const CandidatePair({
     required this.local,
@@ -19,6 +23,7 @@ final class CandidatePair {
   final bool nominated;
   final bool isDefault;
 
+  /// Копия с переопределёнными полями.
   CandidatePair copyWith({
     Candidate? local,
     Candidate? remote,
@@ -43,6 +48,7 @@ final class CandidatePair {
           nominated == other.nominated &&
           isDefault == other.isDefault;
 
+  /// Хеш по полям пары.
   @override
   int get hashCode => Object.hash(local, remote, state, nominated, isDefault);
 }

@@ -1,7 +1,14 @@
 import 'package:ice/src/gathering/host_gather_filter_policy.dart';
 import 'package:ice/src/types/address_family.dart';
 
-/// Loopback MUST NOT быть кандидатом (§5.1.1.1, §5.2).
+/// Loopback MUST NOT быть host candidate.
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1),
+/// [§5.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.2).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 bool isLoopbackHost(String host) {
   final lower = host.toLowerCase();
   if (lower == '127.0.0.1' || lower == '::1') {
@@ -10,7 +17,12 @@ bool isLoopbackHost(String host) {
   return lower.startsWith('127.');
 }
 
-/// IPv4-compatible IPv6 (deprecated, §5.1.1.1).
+/// IPv4-compatible IPv6 (deprecated) — MUST NOT gather.
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 bool isIpv4CompatibleIpv6(String host) {
   final lower = host.split('%').first.toLowerCase();
   if (!lower.contains(':') || !lower.contains('.')) {
@@ -19,13 +31,23 @@ bool isIpv4CompatibleIpv6(String host) {
   return !lower.startsWith('::ffff:');
 }
 
-/// IPv4-mapped IPv6 (§5.1.1.1).
+/// IPv4-mapped IPv6 (`::ffff:`) detection.
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 bool isIpv4MappedIpv6(String host) {
   final lower = host.split('%').first.toLowerCase();
   return lower.startsWith('::ffff:');
 }
 
-/// Deprecated site-local unicast fec0::/10 (§5.1.1.1).
+/// Deprecated site-local unicast fec0::/10 — MUST NOT gather.
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 bool isIpv6SiteLocal(String host) {
   final lower = host.split('%').first.toLowerCase();
   final first = lower.split(':').first;
@@ -37,6 +59,12 @@ bool isIpv6SiteLocal(String host) {
 }
 
 /// Privacy/temporary IPv6 по U/L bit IID (RFC 4941) или явной метке.
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 bool isIpv6PrivacyHost(String host, {Set<String> knownPrivacy = const {}}) {
   if (knownPrivacy.contains(host)) {
     return true;
@@ -60,7 +88,12 @@ bool _interfaceIdIsTrivial(List<int> bytes) {
   return bytes[15] <= 1;
 }
 
-/// /64 prefix для правил privacy (RFC 7721).
+/// /64 prefix для правил privacy address tracking (RFC 7721).
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 String? ipv6NetworkPrefix64(String host) {
   final hextets = _expandIpv6Hextets(host.split('%').first.toLowerCase());
   if (hextets == null || hextets.length < 4) {
@@ -72,7 +105,13 @@ String? ipv6NetworkPrefix64(String host) {
       '${hextets[3].toRadixString(16)}';
 }
 
-/// Можно ли включать host в candidates (§5.1.1.1).
+/// Проверяет, можно ли включать host address в candidates.
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 bool isGatherableHostAddress(
   String host, {
   HostGatherFilterPolicy policy = const HostGatherFilterPolicy(),
@@ -99,7 +138,13 @@ bool isGatherableHostAddress(
   return true;
 }
 
-/// Фильтрует host-адреса для gathering (§5.1.1.1).
+/// Фильтрует host-адреса для gathering по RFC 8445 правилам.
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 List<String> filterGatherableHosts(
   List<String> hosts, {
   HostGatherFilterPolicy policy = const HostGatherFilterPolicy(),

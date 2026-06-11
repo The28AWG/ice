@@ -4,7 +4,12 @@ import 'package:ice/src/connectivity/pending_connectivity_check.dart';
 import 'package:ice/src/connectivity/stun_transaction_id.dart';
 import 'package:ice/src/types/transport_address.dart';
 
-/// Вход correlated Binding response (§7.2.5).
+/// Коррелированный Binding response и matching pending check.
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5) R1.
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
 final class CorrelatedBindingResponseInput {
   const CorrelatedBindingResponseInput({
     required this.pending,
@@ -21,7 +26,14 @@ final class CorrelatedBindingResponseInput {
   final String? remotePassword;
 }
 
-/// Находит pending check по transaction ID (§7.2.5 R1).
+/// Находит pending check по STUN transaction ID из response.
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5) R1;
+/// transaction ID — RFC 5389.
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 PendingConnectivityCheck? findPendingByTransactionId({
   required Iterable<PendingConnectivityCheck> pendingChecks,
   required Uint8List responsePacket,
@@ -38,7 +50,12 @@ PendingConnectivityCheck? findPendingByTransactionId({
   return null;
 }
 
-/// Запрос корреляции Binding response (§7.2.5).
+/// Запрос корреляции входящего STUN Binding response.
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
 final class BindingCorrelationRequest {
   const BindingCorrelationRequest({
     required this.pendingChecks,
@@ -55,7 +72,13 @@ final class BindingCorrelationRequest {
   final String? remotePassword;
 }
 
-/// Коррелирует STUN response с pending check (§7.2.5).
+/// Коррелирует STUN Binding response с pending connectivity check.
+///
+/// RFC 8445
+/// [§7.2.5](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5) R1.
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 CorrelatedBindingResponseInput? correlateBindingResponse(
   BindingCorrelationRequest request,
 ) {

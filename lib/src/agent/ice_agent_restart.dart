@@ -34,6 +34,9 @@ final class IceAgentRestartResult {
 }
 
 /// Выполняет ICE restart: flush state, новые credentials (§9).
+///
+/// RFC 8445 [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 IceAgentRestartResult performAgentRestart({
   required IceAgentState state,
   IceAgentRestartOptions options = const IceAgentRestartOptions(),
@@ -100,6 +103,9 @@ IceAgentState _stateAfterAgentRestart({
 );
 
 /// Re-gather full local candidates после restart (§9).
+///
+/// RFC 8445 [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 Future<IceAgentState> regatherFullCandidates({
   required IceAgentState state,
   required FullGatherInput input,
@@ -109,6 +115,9 @@ Future<IceAgentState> regatherFullCandidates({
 }
 
 /// Re-gather lite local candidates после restart (§9).
+///
+/// RFC 8445 [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 IceAgentState regatherLiteCandidatesAfterRestart({
   required IceAgentState state,
   required LiteGatherInput input,
@@ -118,6 +127,9 @@ IceAgentState regatherLiteCandidatesAfterRestart({
 }
 
 /// Restart + full re-gather в одном вызове (§9).
+///
+/// RFC 8445 [§9](https://datatracker.ietf.org/doc/html/rfc8445#section-9).
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 Future<IceAgentRestartResult> restartAndRegatherFull({
   required IceAgentState state,
   IceAgentRestartOptions options = const IceAgentRestartOptions(),
@@ -134,6 +146,11 @@ Future<IceAgentRestartResult> restartAndRegatherFull({
   );
 }
 
+/// Сохраняет nominated пары из valid lists для ICE restart (§9.1).
+///
+/// RFC 8445
+/// [§9.1](https://datatracker.ietf.org/doc/html/rfc8445#section-9.1).
+/// Tests: `test/spec/rfc_9_restart_test.dart`.
 PreservedSelectedPairs selectedPairsFromValidLists(ValidListSet validListSet) {
   final selected = <String, Map<int, CandidatePair>>{};
   for (final entry in validListSet.lists.entries) {

@@ -83,14 +83,18 @@ dcm:
       - test/spec/**
   metrics:
     # ICE: протокольный код — строже дефолтов metrics-recommended
+    #
+    # Метод ≤ 40 строк кода: source-lines-of-code (SLOC) — тело без dartdoc.
+    # lines-of-code (LOC) включает /// и не подходит для лимита с документацией;
+    # см. https://dcm.dev/docs/metrics/function/lines-of-code/
     source-lines-of-code:
-      threshold: 250
+      threshold: 40
       entries:
         - threshold: 150
           paths:
             - '.*lib/src/types/.*'
     lines-of-code:
-      threshold: 40
+      threshold: 65
     number-of-parameters:
       threshold: 4
     cyclomatic-complexity:

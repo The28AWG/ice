@@ -3,7 +3,15 @@ import 'package:ice/src/connectivity/valid_list.dart';
 import 'package:ice/src/types/checklist_state.dart';
 import 'package:ice/src/types/pair_state.dart';
 
-/// Обновляет checklist state по valid list (§7.2.5.4).
+/// Вычисляет checklist state по valid list и terminal pair states.
+///
+/// RFC 8445
+/// [§7.2.5.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.4):
+/// Completed когда valid pair per component; Failed когда все terminal без
+/// valid pair per component.
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 ChecklistState computeChecklistStateFromValidList({
   required Checklist checklist,
   required ValidList validList,
@@ -40,7 +48,13 @@ ChecklistState computeChecklistStateFromValidList({
   return checklist.state;
 }
 
-/// Применяет §7.2.5.4 к checklist.
+/// Применяет §7.2.5.4: обновляет [Checklist.state] по valid list.
+///
+/// RFC 8445
+/// [§7.2.5.4](https://datatracker.ietf.org/doc/html/rfc8445#section-7.2.5.4).
+///
+/// Spec: `docs/spec/sections/7_2_5_response.md`.
+/// Tests: `test/spec/rfc_7_2_5_response_test.dart`.
 Checklist applyValidListChecklistState({
   required Checklist checklist,
   required ValidList validList,

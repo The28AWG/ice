@@ -8,6 +8,12 @@ import 'package:ice/src/types/ice_role.dart';
 import 'package:ice/src/types/ice_session_state.dart';
 
 /// Состояние lite ICE-агента (§6.2).
+///
+/// RFC 8445
+/// [§6.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.2).
+///
+/// Spec: `docs/spec/sections/6_2_lite_processing.md`.
+/// Tests: `test/spec/rfc_6_2_lite_processing_test.dart`.
 final class LiteIceAgentState {
   const LiteIceAgentState({
     required this.role,
@@ -21,6 +27,7 @@ final class LiteIceAgentState {
   final IceSessionState sessionState;
   final bool peerSupportsIce;
 
+  /// Копия с переопределёнными полями.
   LiteIceAgentState copyWith({
     IceRole? role,
     IceImplementation? peerImplementation,
@@ -33,6 +40,7 @@ final class LiteIceAgentState {
     peerSupportsIce: peerSupportsIce ?? this.peerSupportsIce,
   );
 
+  /// Peer реализует lite ICE (§6.2).
   bool get peerIsLite => peerImplementation == IceImplementation.lite;
 
   /// Lite не отправляет connectivity checks (§6.2, §7).
@@ -40,6 +48,12 @@ final class LiteIceAgentState {
 }
 
 /// Lite ICE agent — processing без checklist scheduler (§6.2).
+///
+/// RFC 8445
+/// [§6.2](https://datatracker.ietf.org/doc/html/rfc8445#section-6.2).
+///
+/// Spec: `docs/spec/sections/6_2_lite_processing.md`.
+/// Tests: `test/spec/rfc_6_2_lite_processing_test.dart`.
 final class LiteIceAgent {
   const LiteIceAgent();
 

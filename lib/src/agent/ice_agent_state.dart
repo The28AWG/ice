@@ -34,6 +34,7 @@ final class IceAgentState {
   final Map<String, List<Candidate>> remoteCandidatesByStream;
   final PreservedSelectedPairs preservedSelectedPairs;
 
+  /// Копия с переопределёнными полями.
   IceAgentState copyWith({
     IceAgentListsState? lists,
     IceCredentials? localCredentials,

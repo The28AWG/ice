@@ -8,6 +8,12 @@ import 'package:ice/src/types/foundation.dart';
 import 'package:ice/src/types/transport_address.dart';
 
 /// Результат server gathering (§5.1.1.2).
+///
+/// RFC 8445
+/// [§5.1.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.2).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 final class ServerGatherResult {
   const ServerGatherResult({required this.candidates, required this.meta});
 
@@ -16,6 +22,11 @@ final class ServerGatherResult {
 }
 
 /// Вход server gathering (§5.1.1.2).
+///
+/// RFC 8445
+/// [§5.1.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.2).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 final class ServerGatherInput {
   const ServerGatherInput({
     required this.work,
@@ -33,6 +44,12 @@ final class ServerGatherInput {
 }
 
 /// Собирает srflx/relayed через [GatherTransport] (§5.1.1.2).
+///
+/// RFC 8445
+/// [§5.1.1.2](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.2).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 Future<ServerGatherResult> gatherServerCandidates(
   ServerGatherInput input,
 ) async {

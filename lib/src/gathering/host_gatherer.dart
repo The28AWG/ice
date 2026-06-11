@@ -8,6 +8,12 @@ import 'package:ice/src/types/transport_address.dart';
 import 'package:ice/src/types/transport_protocol.dart';
 
 /// Вход host gathering (§5.1.1.1).
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Spec: `docs/spec/sections/5_1_1_gathering.md`.
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 final class HostGatherInput {
   const HostGatherInput({
     required this.hosts,
@@ -27,6 +33,11 @@ final class HostGatherInput {
 }
 
 /// Собирает host candidates (§5.1.1.1).
+///
+/// RFC 8445
+/// [§5.1.1.1](https://datatracker.ietf.org/doc/html/rfc8445#section-5.1.1.1).
+///
+/// Tests: `test/spec/rfc_5_1_1_gathering_test.dart`.
 List<Candidate> gatherHostCandidates(HostGatherInput input) {
   final hosts = filterGatherableHosts(input.hosts, policy: input.hostFilter);
   final componentIds = _resolveComponentIds(input);

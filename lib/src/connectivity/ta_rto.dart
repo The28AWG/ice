@@ -1,22 +1,44 @@
 import 'package:ice/src/checklist/checklist_set.dart';
 import 'package:ice/src/types/pair_state.dart';
 
-/// Ta и RTO для ICE (§14).
+/// Ta и RTO таймеры ICE (transaction pacing и retransmission).
+///
+/// RFC 8445
+/// [§14](https://datatracker.ietf.org/doc/html/rfc8445#section-14).
+///
+/// Spec: `docs/spec/sections/14_ta_rto.md`.
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 
-/// RFC 8445 §14.2 — default Ta 50ms.
+/// Default Ta — 50 ms.
+///
+/// RFC 8445
+/// [§14.2](https://datatracker.ietf.org/doc/html/rfc8445#section-14.2).
 const defaultTa = Duration(milliseconds: 50);
 
-/// RFC 8445 §14.3 — minimum RTO 500ms.
+/// Minimum RTO — 500 ms.
+///
+/// RFC 8445
+/// [§14.3](https://datatracker.ietf.org/doc/html/rfc8445#section-14.3).
 const minRto = Duration(milliseconds: 500);
 
-/// Выбирает max(local, remote) proposed Ta (§14.2).
+/// Выбирает max(local, remote) proposed Ta.
+///
+/// RFC 8445
+/// [§14.2](https://datatracker.ietf.org/doc/html/rfc8445#section-14.2).
+///
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 Duration resolveTa({Duration? local, Duration? remote}) {
   final localTa = local ?? defaultTa;
   final remoteTa = remote ?? defaultTa;
   return localTa > remoteTa ? localTa : remoteTa;
 }
 
-/// Gathering RTO (§14.3).
+/// Вычисляет gathering RTO.
+///
+/// RFC 8445
+/// [§14.3](https://datatracker.ietf.org/doc/html/rfc8445#section-14.3).
+///
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 Duration computeGatheringRto(Duration ta, int numSrflxRelayCandidates) {
   final ms = ta.inMilliseconds * numSrflxRelayCandidates;
   if (ms < minRto.inMilliseconds) {
@@ -25,7 +47,12 @@ Duration computeGatheringRto(Duration ta, int numSrflxRelayCandidates) {
   return Duration(milliseconds: ms);
 }
 
-/// Connectivity check RTO (§14.3).
+/// Вычисляет connectivity check RTO.
+///
+/// RFC 8445
+/// [§14.3](https://datatracker.ietf.org/doc/html/rfc8445#section-14.3).
+///
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 Duration computeCheckRto({
   required Duration ta,
   required int totalChecks,
@@ -40,7 +67,12 @@ Duration computeCheckRto({
   return Duration(milliseconds: ms);
 }
 
-/// N — общее число connectivity checks в checklist set (§14.3).
+/// N — общее число connectivity checks в checklist set.
+///
+/// RFC 8445
+/// [§14.3](https://datatracker.ietf.org/doc/html/rfc8445#section-14.3).
+///
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 int countTotalConnectivityChecks(ChecklistSet set) {
   var count = 0;
   for (final checklist in set.checklists) {
@@ -49,7 +81,12 @@ int countTotalConnectivityChecks(ChecklistSet set) {
   return count;
 }
 
-/// Считает Waiting/In-Progress пары в checklist set.
+/// Считает Waiting и In-Progress пары в checklist set.
+///
+/// RFC 8445
+/// [§14.3](https://datatracker.ietf.org/doc/html/rfc8445#section-14.3).
+///
+/// Tests: `test/spec/rfc_14_ta_rto_test.dart`.
 ({int waiting, int inProgress}) countActivePairs(ChecklistSet set) {
   var waiting = 0;
   var inProgress = 0;

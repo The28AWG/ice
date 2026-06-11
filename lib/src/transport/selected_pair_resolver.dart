@@ -5,7 +5,13 @@ import 'package:ice/src/types/checklist_state.dart';
 
 export 'package:ice/src/transport/selected_pair_query.dart';
 
-/// Разрешает selected pair для component (§12.1).
+/// Разрешает selected pair для component (data channel routing).
+///
+/// RFC 8445
+/// [§12.1](https://datatracker.ietf.org/doc/html/rfc8445#section-12.1).
+///
+/// Spec: `docs/spec/sections/12_data_handling.md`.
+/// Tests: `test/spec/rfc_12_data_handling_test.dart`.
 CandidatePair? resolveSelectedPairForComponent(SelectedPairQuery query) {
   if (query.checklistState == ChecklistState.running) {
     return query.previousSelectedFromRestart;
@@ -21,7 +27,13 @@ CandidatePair? resolveSelectedPairForComponent(SelectedPairQuery query) {
   return null;
 }
 
-/// Все components stream имеют selected pair (§12.1).
+/// Проверяет, что все components stream имеют selected pair.
+///
+/// RFC 8445
+/// [§12.1](https://datatracker.ietf.org/doc/html/rfc8445#section-12.1).
+///
+/// Spec: `docs/spec/sections/12_data_handling.md`.
+/// Tests: `test/spec/rfc_12_data_handling_test.dart`.
 bool hasSelectedPairsForAllComponents(StreamSelectedPairQuery query) {
   for (final componentId in query.componentIds) {
     final selected = resolveSelectedPairForComponent(

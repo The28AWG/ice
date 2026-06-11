@@ -11,7 +11,13 @@ import 'package:ice/src/types/checklist_state.dart';
 import 'package:ice/src/types/ice_role.dart';
 import 'package:ice/src/types/ice_session_state.dart';
 
-/// Результат lite ICE conclusion (§8.2).
+/// Результат lite ICE conclusion.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Spec: `docs/spec/sections/8_2_lite_concluding.md`.
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 final class LiteConclusionOutcome {
   const LiteConclusionOutcome({
     required this.validListSet,
@@ -26,10 +32,27 @@ final class LiteConclusionOutcome {
   final IceSessionState sessionState;
 }
 
-/// Тип peer для lite-агента (§8.2).
-enum LitePeerKind { full, lite }
+/// Тип peer для lite ICE agent.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
+enum LitePeerKind {
+  /// Full ICE peer.
+  full,
 
-/// Проверяет допустимость lite-to-lite pairing (§8.2).
+  /// Lite ICE peer.
+  lite,
+}
+
+/// Проверяет допустимость lite-to-lite pairing.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Spec: `docs/spec/sections/8_2_lite_concluding.md`.
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 bool canLitePairCandidates(Candidate local, Candidate remote) {
   if (local.componentId != remote.componentId) {
     return false;
@@ -40,7 +63,12 @@ bool canLitePairCandidates(Candidate local, Candidate remote) {
   return canPairAddresses(local.address.host, remote.address.host);
 }
 
-/// Формирует пары lite-to-lite без connectivity checks (§8.2).
+/// Формирует пары lite-to-lite без connectivity checks.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 List<CandidatePair> formLiteToLitePairs({
   required List<Candidate> local,
   required List<Candidate> remote,
@@ -57,7 +85,12 @@ List<CandidatePair> formLiteToLitePairs({
   return pairs;
 }
 
-/// Группирует пары по component ID.
+/// Группирует lite-to-lite пары по component ID.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 Map<int, List<CandidatePair>> groupLitePairsByComponent(
   List<CandidatePair> pairs,
 ) {
@@ -69,7 +102,14 @@ Map<int, List<CandidatePair>> groupLitePairsByComponent(
   return groups;
 }
 
-/// Выбирает пару для component (§8.2, RFC 6724 default address selection).
+/// Выбирает пару для component (RFC 6724 + pair priority).
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2);
+/// RFC 6724
+/// [§2.1](https://datatracker.ietf.org/doc/html/rfc6724#section-2.1).
+///
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 CandidatePair? pickLiteToLitePair(
   List<CandidatePair> pairs,
   IceRole localRole,
@@ -83,7 +123,13 @@ CandidatePair? pickLiteToLitePair(
   return pickLitePairByRfc6724(pairs: pairs, localRole: localRole);
 }
 
-/// Завершает lite-to-lite без connectivity checks (§8.2).
+/// Завершает lite-to-lite ICE без connectivity checks.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Spec: `docs/spec/sections/8_2_lite_concluding.md`.
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 LiteConclusionOutcome concludeLiteToLite({
   required String streamId,
   required List<Candidate> local,
@@ -116,7 +162,13 @@ LiteConclusionOutcome concludeLiteToLite({
   );
 }
 
-/// Lite + full: nomination принята → nominated → Completed (§8.2).
+/// Lite + full: nomination принята → nominated → Completed.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Spec: `docs/spec/sections/8_2_lite_concluding.md`.
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 LiteConclusionOutcome onLiteFullNominationAccepted({
   required String streamId,
   required ValidListSet validListSet,
@@ -140,7 +192,12 @@ LiteConclusionOutcome onLiteFullNominationAccepted({
   );
 }
 
-/// Проверяет готовность lite+full к Completed (§8.2).
+/// Проверяет готовность lite+full session к Completed.
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+///
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 bool isLiteFullSessionComplete({
   required ValidList validList,
   required Set<int> componentIds,

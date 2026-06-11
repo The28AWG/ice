@@ -38,8 +38,10 @@ final class LiteAgentSession {
   final IceCredentials? remoteCredentials;
   final Map<int, Candidate> defaultCandidates;
 
+  /// Состояние ICE-сессии из agent state (§6.2).
   IceSessionState get sessionState => agentState.sessionState;
 
+  /// Копия с переопределёнными полями.
   LiteAgentSession copyWith({
     bool? isInitiator,
     LiteIceAgentState? agentState,
@@ -173,7 +175,11 @@ _applyLitePeerExchange({
   return (updated, agentState, conclusion);
 }
 
-/// Применяет lite conclusion (lite+lite или lite+full nomination).
+/// Применяет lite conclusion (lite+lite или lite+full nomination) (§8.2).
+///
+/// RFC 8445
+/// [§8.2](https://datatracker.ietf.org/doc/html/rfc8445#section-8.2).
+/// Tests: `test/spec/rfc_8_2_lite_concluding_test.dart`.
 LiteAgentSession applyLiteConclusionToSession({
   required LiteAgentSession session,
   required LiteConclusionOutcome conclusion,

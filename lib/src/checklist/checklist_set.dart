@@ -6,6 +6,7 @@ final class ChecklistSet {
 
   final List<Checklist> checklists;
 
+  /// Суммарное число пар во всех checklists (§4).
   int get totalPairs {
     var count = 0;
     for (final checklist in checklists) {
@@ -14,6 +15,7 @@ final class ChecklistSet {
     return count;
   }
 
+  /// Копия с переопределёнными полями.
   ChecklistSet copyWith({List<Checklist>? checklists}) =>
       ChecklistSet(checklists: checklists ?? this.checklists);
 }
