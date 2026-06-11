@@ -60,6 +60,14 @@ final class DataSendContext {
   final Set<String> iceOptions;
   final Set<int> streamComponentIds;
   final CandidatePair? previousSelected;
+
+  StreamSelectedPairQuery get streamQuery => StreamSelectedPairQuery(
+    validList: validList,
+    componentIds: streamComponentIds,
+    checklistState: checklistState,
+    localRole: localRole,
+    iceOptions: iceOptions,
+  );
 }
 
 /// Можно ли отправлять данные для stream (§12.1, §12.1.1).
@@ -78,7 +86,7 @@ bool canSendForStream(DataSendContext context) {
     return context.streamComponentIds.isNotEmpty;
   }
 
-  if (!hasSelectedPairsForAllComponents(_streamQuery(context))) {
+  if (!hasSelectedPairsForAllComponents(context.streamQuery)) {
     return context.validList.hasValidPairForComponent(context.componentId);
   }
   return true;
@@ -115,7 +123,7 @@ DataSendPath? resolveSendPath(DataSendContext context) {
 }
 
 CandidatePair? _resolveSendPair(DataSendContext context) {
-  if (hasSelectedPairsForAllComponents(_streamQuery(context))) {
+  if (hasSelectedPairsForAllComponents(context.streamQuery)) {
     return resolveSelectedPairForComponent(
       SelectedPairQuery(
         validList: context.validList,
@@ -149,12 +157,3 @@ CandidatePair? _pickValidPairForSend(DataSendContext context) {
   }
   return best;
 }
-
-StreamSelectedPairQuery _streamQuery(DataSendContext context) =>
-    StreamSelectedPairQuery(
-      validList: context.validList,
-      componentIds: context.streamComponentIds,
-      checklistState: context.checklistState,
-      localRole: context.localRole,
-      iceOptions: context.iceOptions,
-    );
