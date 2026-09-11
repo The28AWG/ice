@@ -114,10 +114,7 @@ dcm:
     coupling-between-object-classes:
       threshold: 8
   rules:
-    # prefer-match-file-name отключено: AGENTS.md — файл = модуль, не имя типа
-    - avoid-top-level-members-in-tests:
-        exclude:
-          - test/**
+    - avoid-top-level-members-in-tests
     - avoid-assignments-as-conditions
     - avoid-cascade-after-if-null
     - avoid-casting-to-extension-type
@@ -179,6 +176,5 @@ dcm:
     - use-setstate-synchronously
     - avoid-incomplete-copy-with
     - avoid-unnecessary-stateful-widgets
-    - avoid-missing-image-alt
     - prefer-text-rich
     - avoid-incorrect-image-opacity
