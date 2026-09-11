@@ -11,13 +11,19 @@ library;
 /// STUN method codes.
 ///
 /// RFC 5389
-/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6).
+/// [§6](https://datatracker.ietf.org/doc/html/rfc5389#section-6);
+/// RFC 8656
+/// [§17](https://datatracker.ietf.org/doc/html/rfc8656#section-17)
+/// (TURN methods).
 abstract final class StunMethod {
   /// Binding method (0x001).
   static const binding = 0x001;
 
-  /// Refresh method (0x003, TURN).
-  static const refresh = 0x003;
+  /// Allocate method (0x003, TURN).
+  static const allocate = 0x003;
+
+  /// Refresh method (0x004, TURN).
+  static const refresh = 0x004;
 }
 
 /// STUN message class (request / indication / success / error).

@@ -265,6 +265,9 @@ void main() {
         ),
       );
 
+      // RFC 8656 §17 — Refresh method 0x004 → request type 0x0004
+      expect(packet[0], 0x00);
+      expect(packet[1], StunMethod.refresh);
       expect(isTurnRefreshRequest(packet), isTrue);
       expect(
         verifyStunMessageIntegrity(message: packet, password: 'turn-pass'),
